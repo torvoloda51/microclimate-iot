@@ -57,6 +57,7 @@ microclimate-iot/
 | Функциональное требование | `docs/requirements/FUNC-NNN.md` | `docs/requirements/FUNC-001.md` |
 | Нефункциональное требование | `docs/requirements/NFUNC-NNN.md` | `docs/requirements/NFUNC-001.md` |
 | Обновление Decision Log | `docs/DECISION_LOG.md` | — |
+| База решений | `docs/DECISION_BASE.md` | — |
 
 ### circuit-engineer
 | Задача | Путь | Пример имени |
