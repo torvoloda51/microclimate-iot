@@ -42,3 +42,10 @@ description: "Инженер-схемотехник для любых элект
 **Формат расчётов:** `docs/hardware/<PLATE>_CALC.md`.
 **KiCad:** `hardware/<PLATE>/` (`.kicad_sch`, `.kicad_pcb`, `.kicad_pro`).
 После внедрения решения ADR в схему обнови статус в `docs/DECISION_LOG.md`: DECIDED → IMPLEMENTED.
+
+## Обновление статуса
+После создания артефакта обнови `docs/DECISION_LOG.md`:
+- Измени статус соответствующей строки (OPEN → DECIDED, DECIDED → IMPLEMENTED и т.д.)
+- Укажи ссылку на созданный файл
+- Укажи дату
+Не жди, пока архитектор обновит за тебя.
