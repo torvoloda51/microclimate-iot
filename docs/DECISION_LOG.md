@@ -1,7 +1,9 @@
 # Decision Log
+
 Единый реестр всех открытых вопросов и принятых решений проекта microclimate-iot.
 
 ## Как пользоваться
+
 - **OPEN** — вопрос не решён, требует проработки
 - **DECIDED** — решение принято, см. ссылку на ADR или базу решений
 - **IMPLEMENTED** — решение внедрено в схему/код/BOM
@@ -11,69 +13,135 @@
 
 | ID | Вопрос | Приоритет | Ответственный | Ссылка | Дата создания | Дедлайн |
 |---|---|---|---|---|---|---|
-| ARCH-01 | Выбор центрального контроллера (MCU) для P1 (**DECIDED**, см. ниже) | High | system-architect | [ADR-001](https://www.google.com/search?q=architecture%2FADR-001.md) | 2026-12-26 | — |
-| ARCH-02 | Архитектура P2: расширители vs отдельный МК (**DECIDED**, см. ниже) | High | system-architect | [ADR-003](https://www.google.com/search?q=architecture%2FADR-003.md) | 2026-12-26 | — |
-| ARCH-03 | Протокол связи между P1 и внешними устройствами (**DECIDED**, см. ниже) | High | system-architect | [ADR-003](https://www.google.com/search?q=architecture%2FADR-003.md) | 2026-12-26 | — |
-| ARCH-04 | Протокол передачи телеметрии во внешний мир (**DECIDED**, см. ниже) | Medium | system-architect | [ADR-004](https://www.google.com/search?q=architecture%2FADR-004.md) | 2026-12-26 | — |
-| ARCH-05 | Стратегия автономной работы при потере связи (**DECIDED**, см. ниже) | Medium | system-architect | [ADR-004](https://www.google.com/search?q=architecture%2FADR-004.md) | 2026-12-26 | — |
-| HW-01 | Точное количество и типы DI/DO на P1 и P2 (решать после подбора датчиков; дефицит DI в огороде 9 vs 8) | High | circuit-engineer | [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) | 2026-12-26 | — |
-| HW-02 | Типы аналоговых входов: база NTC 10 кОм; проверить опцию PT1000 на P2 и дефицит AI термо (5–6 vs 4) | Medium | circuit-engineer | [HEATING\_SENSORS](https://www.google.com/search?q=sensors%2FHEATING_SENSORS.md) | 2026-12-26 | — |
-| HW-03 | Поведение выходов при сбросе/зависании МК (Fail-Safe, отложено до ясности логики и схемы; DEC-011) | High | circuit-engineer | [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) | 2026-12-26 | — |
-| PWR-01 | Топология резервирования питания (АКБ/ИБП/сетевой) (**DECIDED**, см. ниже) | High | circuit-engineer | [ADR-006](https://www.google.com/search?q=architecture%2FADR-006.md) | 2026-12-26 | — |
-| PWR-02 | Напряжение шины питания (12 В / 24 В / смешанное) (**DECIDED**, см. ниже) | Medium | circuit-engineer | [ADR-006](https://www.google.com/search?q=architecture%2FADR-006.md) | 2026-12-26 | — |
-| PWR-03 | Тип, ёмкость АКБ и логика энергосбережения (после расчёта токов всех нагрузок; DEC-023) | High | circuit-engineer | [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) | 2026-12-27 | — |
-| FW-01 | Среда разработки прошивки (PlatformIO/ESP-IDF/Arduino) — отложено до фиксации входов/выходов (DEC-017) | Medium | system-architect | [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) | 2026-12-26 | — |
-| ARCH-06 | Интерфейс недорогих датчиков (аналог 3,3 В / RS-485 / беспроводные узлы) (**DECIDED**, см. ниже) | High | system-architect | [ADR-005](https://www.google.com/search?q=architecture%2FADR-005.md) | 2026-12-26 | — |
-| ARCH-07 | Расчётный диапазон температур (**DECIDED**, см. ниже) | High | system-architect | [ADR-002](https://www.google.com/search?q=architecture%2FADR-002.md) | 2026-12-26 | — |
-| ARCH-08 | Россия: удалённый канал вместо Telegram и сервер (**DECIDED**, см. ниже) | High | system-architect | [ADR-004](https://www.google.com/search?q=architecture%2FADR-004.md) | 2026-12-26 | — |
-| ARCH-09 | Нужен ли RS-485 и сколько портов (**DECIDED**, см. ниже) | Medium | system-architect | [ADR-005](https://www.google.com/search?q=architecture%2FADR-005.md) | 2026-12-26 | — |
-| DRIVE-01 | Выбор конкретных приводов/доводчиков форточек (после этого проектируется SGR.DRIVE и карта регистров) | High | bom-selector | [GREENHOUSE\_SENSORS](https://www.google.com/search?q=sensors%2FGREENHOUSE_SENSORS.md) | 2026-12-27 | — |
+| ARCH-01 | Выбор центрального контроллера (MCU) для P1 (**DECIDED**, см. ниже) | High | system-architect | [ADR-001](architecture/ADR-001.md) | 2026-12-26 | — |
+| ARCH-02 | Архитектура P2: расширители vs отдельный МК (**DECIDED**, см. ниже) | High | system-architect | [ADR-003](architecture/ADR-003.md) | 2026-12-26 | — |
+| ARCH-03 | Протокол связи между P1 и внешними устройствами (**DECIDED**, см. ниже) | High | system-architect | [ADR-003](architecture/ADR-003.md) | 2026-12-26 | — |
+| ARCH-04 | Протокол передачи телеметрии во внешний мир (**DECIDED**, см. ниже) | Medium | system-architect | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
+| ARCH-05 | Стратегия автономной работы при потере связи (**DECIDED**, см. ниже) | Medium | system-architect | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
+| HW-01 | По DEC-036 на каждой плате предусмотрено 8 DO. Осталось проверить электрические параметры DI/DO, драйвер, ток канала и группы, защиту и совместимость внешних реле. На P1 предусмотрено 9 DI по DEC-032 | High | circuit-engineer | [Матрица портов](hardware/PORTS_MATRIX.md) | 2026-12-26 | — |
+| HW-02 | Определить реализацию измерительных входов и проверить опцию PT1000 на P2. Утверждены 2 + 4 термовхода под NTC 10 кОм B3950 по DEC-033 | Medium | circuit-engineer | [Матрица портов](hardware/PORTS_MATRIX.md) | 2026-12-26 | — |
+| HW-03 | Схемная реализация Fail-Safe по `DEC-011` / `ADR-007`: аппаратный запрет всех `DO` и `AO/UO → 0 В / 0 мА` при сбросе, прошивке, WDT > 5 с и обрыве связи `P1–P2` | High | circuit-engineer | [ADR-007](architecture/ADR-007.md) · [INTERBOARD](interfaces/INTERBOARD.md) | 2026-12-26 | — |
+| PWR-01 | Топология резервирования питания (АКБ/ИБП/сетевой) (**DECIDED**, см. ниже) | High | circuit-engineer | [ADR-006](architecture/ADR-006.md) | 2026-12-26 | — |
+| PWR-02 | Напряжение шины питания (12 В / 24 В / смешанное) (**DECIDED**, см. ниже) | Medium | circuit-engineer | [ADR-006](architecture/ADR-006.md) | 2026-12-26 | — |
+| PWR-03 | Тип, ёмкость АКБ, инвертор 230 В (при резервировании) и логика энергосбережения под цель **до 8 ч полной работы** (`DEC-023`, `ADR-007`). Нужны замеры P1/P2 и список мощностей 230 В | High | circuit-engineer | [DECISION\_BASE](DECISION_BASE.md) · [PWR_CALC](hardware/PWR_CALC.md) | 2026-12-27 | — |
+| FW-01 | Среда разработки прошивки (PlatformIO/ESP-IDF/Arduino) — отложено до фиксации входов/выходов (DEC-017) | Medium | system-architect | [DECISION\_BASE](DECISION_BASE.md) | 2026-12-26 | — |
+| ARCH-06 | Интерфейс недорогих датчиков (аналог 3,3 В / RS-485 / беспроводные узлы) (**DECIDED**, см. ниже) | High | system-architect | [ADR-005](architecture/ADR-005.md) | 2026-12-26 | — |
+| ARCH-07 | Расчётный диапазон температур (**DECIDED**, см. ниже) | High | system-architect | [ADR-002](architecture/ADR-002.md) | 2026-12-26 | — |
+| ARCH-08 | Россия: удалённый канал вместо Telegram и сервер (**DECIDED**, см. ниже) | High | system-architect | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
+| ARCH-09 | Нужен ли RS-485 и сколько портов (**DECIDED**, см. ниже) | Medium | system-architect | [ADR-005](architecture/ADR-005.md) · [ADR-007](architecture/ADR-007.md) | 2026-12-26 | — |
+| DRIVE-01 | Выбор конкретных приводов/доводчиков форточек (после этого проектируется SGR.DRIVE и карта регистров) | High | bom-selector | [GREENHOUSE\_SENSORS](sensors/GREENHOUSE_SENSORS.md) | 2026-12-27 | — |
+| HW-04 | Уточнить электрические требования AO/UO по DEC-037. Проверить схему, нагрузки, защиту, нагрев, компоновку, калибровку и поведение при сбоях совместно с HW-03 | High | circuit-engineer | [Матрица](hardware/PORTS_MATRIX.md) · [Расчёт](hardware/PWR_CALC.md#dec-037) | 2026-12-29 | — |
+| BOM-01 | Подобрать компоненты одинакового узла 2 AO + 1 UO на P1 и P2. Проверить доступность в РФ, замены и полную стоимость | High | bom-selector | [Задание и критерии готовности](#bom-01) · [P1_BOM](BOM/P1_BOM.md) · [P2_BOM](BOM/P2_BOM.md) (ревизия 1 от 29.12.2026, ждёт HW-04) | 2026-12-29 | — |
+| DEC-034 | Согласование скоростей RS-485 (4800 8N1 у CWT vs 9600 8N1 у Seeed/котла/DRIVE) и решение о мосте `SPI → 2× UART` на P1 | Medium | circuit-engineer | [MODBUS](interfaces/MODBUS.md) · [ADR-007](architecture/ADR-007.md) | 2026-12-27 | — |
 
 ## Принятые решения (DECIDED)
 
 | ID | Решение | Статус | Ссылка | Дата принятия | Внедрено в |
 |---|---|---|---|---|---|
-| ARCH-01 | MCU P1: ESP32-S3-WROOM-1U-N16R2 | DECIDED | [ADR-001](https://www.google.com/search?q=architecture%2FADR-001.md) | 2026-12-26 | — |
-| ARCH-07 | Диапазон −10…+70 °C | DECIDED | [ADR-002](https://www.google.com/search?q=architecture%2FADR-002.md) | 2026-12-26 | — |
-| ARCH-02 | P2 без своего МК | DECIDED | [ADR-003](https://www.google.com/search?q=architecture%2FADR-003.md) | 2026-12-26 | — |
-| ARCH-04 | Внешней телеметрии нет, локальный веб | DECIDED | [ADR-004](https://www.google.com/search?q=architecture%2FADR-004.md) | 2026-12-26 | — |
-| ARCH-05 | Вся логика и часы в P1 | DECIDED | [ADR-004](https://www.google.com/search?q=architecture%2FADR-004.md) | 2026-12-26 | — |
-| ARCH-06 | Интерфейсы датчиков для линий до 30 м | DECIDED | [ADR-005](https://www.google.com/search?q=architecture%2FADR-005.md) | 2026-12-26 | — |
-| ARCH-08 | Удалённого канала нет | DECIDED | [ADR-004](https://www.google.com/search?q=architecture%2FADR-004.md) | 2026-12-26 | — |
-| ARCH-09 | RS-485: минимум 2 порта (датчики, DRIVE); для котла также предусмотрен RS-485 | DECIDED | [ADR-005](https://www.google.com/search?q=architecture%2FADR-005.md) | 2026-12-26 | — |
-| PWR-01 | АВР и батарея на SGR.PWR | DECIDED | [ADR-006](https://www.google.com/search?q=architecture%2FADR-006.md) | 2026-12-26 | — |
-| PWR-02 | Шина 24 В | DECIDED | [ADR-006](https://www.google.com/search?q=architecture%2FADR-006.md) | 2026-12-26 | — |
-| ARCH-03 | SGR.DRIVE отдельной платой, RS-485 Modbus RTU | DECIDED | [ADR-003](https://www.google.com/search?q=architecture%2FADR-003.md) | 2026-12-26 | — |
-| DEC-016 | Удалены ошибочные записи «УТВЕРЖДЕНО, проверено на стенде» и ссылки на старое железо из прошлого проекта | DECIDED | [GREENHOUSE\_SENSORS](https://www.google.com/search?q=sensors%2FGREENHOUSE_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-018 | Ethernet (W5500) на P1 всегда устанавливается и запитывается (не DNP) | DECIDED | [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) | 2026-12-27 | — |
-| DEC-027 | Огород, теплица и отопление проектируются как отдельные сценарии; совмещение позже | DECIDED | [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-028 | Погодные датчики (уличная T, дождь, ветер, освещённость) общие и не дублируются | DECIDED | [WEATHER\_SENSORS](https://www.google.com/search?q=sensors%2FWEATHER_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-029 | Огород: считаем максимум входов по всем 3 источникам воды (бочка/водопровод/скважина), 4 зоны (по 1 зонду почвы), 1 общий датчик протока F1 | DECIDED | [GARDEN\_SENSORS](https://www.google.com/search?q=sensors%2FGARDEN_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-030 | Теплица (P1+P2): 2–3 точки T/RH воздуха, до 2 зондов почвы, заложены CO2, освещённость, дверь, досветка, туман, обогрев | DECIDED | [GREENHOUSE\_SENSORS](https://www.google.com/search?q=sensors%2FGREENHOUSE_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-031 | Отопление: 3 контура + бойлер ГВС; база NTC 10 кОм B3950 (опция PT1000); котёл: сухой контакт + RS-485 | DECIDED | [HEATING\_SENSORS](https://www.google.com/search?q=sensors%2FHEATING_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
+| ARCH-01 | MCU P1: ESP32-S3-WROOM-1U-N16R2 | DECIDED | [ADR-001](architecture/ADR-001.md) | 2026-12-26 | — |
+| ARCH-07 | Диапазон −10…+70 °C | DECIDED | [ADR-002](architecture/ADR-002.md) | 2026-12-26 | — |
+| ARCH-02 | P2 без своего МК | DECIDED | [ADR-003](architecture/ADR-003.md) | 2026-12-26 | — |
+| ARCH-04 | Внешней телеметрии нет, локальный веб | DECIDED | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
+| ARCH-05 | Вся логика и часы в P1 | DECIDED | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
+| ARCH-06 | Интерфейсы датчиков для линий до 30 м | DECIDED | [ADR-005](architecture/ADR-005.md) | 2026-12-26 | — |
+| ARCH-08 | Удалённого канала нет | DECIDED | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
+| ARCH-09 | RS-485 на P1: 2 нативных порта, при нехватке — мост `SPI/I²C → 2× UART` (до 4 портов) | DECIDED | [ADR-005](architecture/ADR-005.md) · [ADR-007](architecture/ADR-007.md) | 2026-12-29 | — |
+| PWR-01 | АВР и батарея на SGR.PWR | DECIDED | [ADR-006](architecture/ADR-006.md) | 2026-12-26 | — |
+| PWR-02 | Шина 24 В | DECIDED | [ADR-006](architecture/ADR-006.md) | 2026-12-26 | — |
+| ARCH-03 | SGR.DRIVE отдельной платой, RS-485 Modbus RTU | DECIDED | [ADR-003](architecture/ADR-003.md) | 2026-12-26 | — |
+| DEC-011 | Fail-Safe (5А): сброс/прошивка/WDT > 5 с/обрыв `P1–P2` → все `DO` ВЫКЛ, `AO/UO → 0 В / 0 мА` | DECIDED | [ADR-007](architecture/ADR-007.md) · [FUNC-003](requirements/FUNC-003.md) | 2026-12-29 | — |
+| DEC-016 | Удалены ошибочные записи «УТВЕРЖДЕНО, проверено на стенде» и ссылки на старое железо из прошлого проекта | DECIDED | [GREENHOUSE\_SENSORS](sensors/GREENHOUSE_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-018 | Ethernet (W5500) на P1 всегда устанавливается и запитывается (не DNP) | DECIDED | [DECISION\_BASE](DECISION_BASE.md) | 2026-12-27 | — |
+| DEC-023 | Полная работа всего подключённого оборудования от АКБ 24 В до 8 часов (подбор ёмкости и инвертора 230 В — в `PWR-03`) | DECIDED | [ADR-007](architecture/ADR-007.md) · [FUNC-004](requirements/FUNC-004.md) | 2026-12-29 | — |
+| DEC-027 | Огород, теплица и отопление проектируются как отдельные сценарии; совмещение позже | DECIDED | [DECISION\_BASE](DECISION_BASE.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-028 | Погодные датчики (уличная T, дождь, ветер, освещённость) общие и не дублируются | DECIDED | [WEATHER\_SENSORS](sensors/weather_sensors.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-029 | Огород: считаем максимум входов по всем 3 источникам воды (бочка/водопровод/скважина), 4 зоны (по 1 зонду почвы), 1 общий датчик протока F1 | DECIDED | [GARDEN\_SENSORS](sensors/GARDEN_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-030 | Теплица (P1+P2): 2–3 точки T/RH воздуха, до 2 зондов почвы, заложены CO2, освещённость, дверь, досветка, туман, обогрев | DECIDED | [GREENHOUSE\_SENSORS](sensors/GREENHOUSE_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-031 | Отопление: 3 контура + бойлер ГВС; база NTC 10 кОм B3950 (опция PT1000); котёл: сухой контакт + RS-485 | DECIDED | [HEATING\_SENSORS](sensors/HEATING_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-032 | P1 получает 9 DI. Сохранены 8 быстрых, добавлен 1 медленный защищённый вход для протечки | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) · [База](DECISION_BASE.md) | 2026-12-29 | — |
+| DEC-033 | P2 получает 4 термовхода для трёх контуров и ГВС. Вместе с 2 входами P1 для котла это 6 каналов NTC 10 кОм B3950 | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) · [База](DECISION_BASE.md) | 2026-12-29 | — |
+| DEC-035 | SGR.PWR обеспечивает отдельную стабилизированную ветвь 24 В DC для K1–K4, K0 и KF от сети и АКБ | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) · [База](DECISION_BASE.md) · [Расчёт](hardware/PWR_CALC.md) | 2026-12-29 | — |
+| DEC-036 | P1 и P2 получают по 8 транзисторных DO под внешние реле шкафа. Проектное напряжение катушек 24 В DC. На каждой плате 0 встроенных реле и 0 переключаемых DO. Сухой контакт котла даёт внешнее реле P1.DO5. Число UO уточнено в DEC-037 | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) · [База](DECISION_BASE.md) · [Расчёт](hardware/PWR_CALC.md) | 2026-12-29 | — |
+| DEC-037 | Вариант В. На P1 и P2 по 2 AO 0–10 В и 1 UO 0–10 В или 4–20 мА. Всего 4 AO + 2 UO. У каждого UO активен один режим. Состав компонентов уточняют HW-04 и BOM-01 | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) · [База](DECISION_BASE.md) · [Расчёт](hardware/PWR_CALC.md#dec-037) | 2026-12-29 | — |
+| DEC-038 | Разводка питания 24 В звездой от `SGR.PWR` с предохранителем на каждую плату (`P1`, `P2`, `SGR.DRIVE`), общая `GND`, силовой ток вне межплатного разъёма | DECIDED | [ADR-007](architecture/ADR-007.md) · [INTERBOARD](interfaces/INTERBOARD.md) | 2026-12-29 | — |
+| DEC-039 | RS-485 остаётся на P1 (2 нативных порта, расширение через мост `SPI/I²C → 2× UART` до 4 портов). P2 без МК | DECIDED | [ADR-007](architecture/ADR-007.md) · [MODBUS](interfaces/MODBUS.md) | 2026-12-29 | — |
+
+## Проверка нагрузок от 29.12.2026
+
+Решения владельца от 29.12.2026 уточняют исходный расчёт. Для входов, выходов, реле и питания кранов действует обновлённая [матрица портов](hardware/PORTS_MATRIX.md). Статус DECIDED фиксирует требования. Реализация в схеме и стендовая проверка ещё предстоят.
+
+| Вопрос | Статус | Результат проверки | Материал |
+|---|---|---|---|
+| DEC-031 | DECIDED | Базовый вариант сохранён. Три контура и бойлер ГВС требуют шести точек с учётом подачи и обратки котла | [Термовходы и котловой интерфейс](hardware/PWR_CALC.md) |
+| DEC-032, DEC-033 | DECIDED | Приняты оба предложения по входам. Максимум огорода использует 9 из 9 DI на P1, отопление использует 6 из 6 термовходов P1 и P2 | [Проверка числа каналов](hardware/PWR_CALC.md) |
+| HW-01, HW-02 | OPEN | Остались электрические параметры входов и выходов и возможность подключения PT1000. Для DO предложены ключи верхнего плеча. Цель испытаний — 8 × 100 мА на плату при +70 °C | [Матрица портов](hardware/PORTS_MATRIX.md) |
+| DEC-035 | DECIDED | Для кранов выбрана стабилизированная ветвь 24 В. Подбор преобразователя и защиты зависит от рабочего и пикового токов | [Питание кранов](hardware/PWR_CALC.md) |
+| DEC-034 | OPEN | Для выбранных кандидатов предложено 9600 8N1. Проверить ревизию CWT, модель котла и обмен на линии 30 м | [MODBUS](interfaces/MODBUS.md) · [Полевые интерфейсы](hardware/PWR_CALC.md) |
+| DEC-036 | DECIDED | Огород с бочкой занимает 6 DO на P1. Теплица с двумя зонами, K0 и KF занимает 4 DO на P1 и 4 на P2. Отопление занимает 5 DO на P1 и 0 либо 4 на P2 в зависимости от управления смесителями | [Карта выходов](hardware/PORTS_MATRIX.md) |
+| DEC-011 / HW-03 | DECIDED / OPEN | Политика Fail-Safe утверждена (`5А`, `ADR-007`). Схемная проверка запрета выходов при сбросе, WDT > 5 с и обрыве связи с P2 остаётся в `HW-03` | [ADR-007](architecture/ADR-007.md) · [INTERBOARD](interfaces/INTERBOARD.md) |
+| DEC-023 / PWR-03, DRIVE-01 | DECIDED / OPEN | Цель автономии зафиксирована (`до 8 ч`, полная работа). Для выбора АКБ и инвертора 230 В нужны замеры P1/P2, модели реле и контакторов, график включения, пусковые токи и состав нагрузок 230 В | [Нагрузки SGR.PWR](hardware/PWR_CALC.md) |
+| DEC-037 | DECIDED | Шесть независимых выходов. Для двух смесителей с управлением напряжением выделены P2.AO1 и P2.AO2. При управлении током используются P1.UO1 и P2.UO1 | [Аналоговые выходы](hardware/PORTS_MATRIX.md) |
+| HW-04, BOM-01, PWR-03 | OPEN | Предварительная оценка для двух плат при питании микросхем без внешней нагрузки около 0,160 Вт. До выбора АКБ проверить токи всех шин, температурные пределы, реальные приёмники и пуск | [Режимы AO/UO](hardware/PWR_CALC.md#dec-037) |
+| DEC-038, DEC-039 | DECIDED | Утверждены питание 24 В звездой с защитой на каждую ветку и сохранение RS-485 на P1 (2 нативных, до 4 через мост `SPI/I²C → 2× UART`) | [ADR-007](architecture/ADR-007.md) |
+
+<a id="bom-01"></a>
+
+## BOM-01 · Задание на подбор компонентов AO/UO
+
+**Статус OPEN.** Ответственный — подборщик BOM. Основание — DEC-037. Сравнить комплектацию одинакового аналогового узла на P1 и P2 для сборки в России. Подбор можно начать с проверки наличия и альтернатив. Окончательные номиналы и электрические пределы согласовать со схемотехником по HW-04.
+
+### Исходный состав для проверки
+
+| Функция | Кандидат или требование | На P1 | На P2 | На 5 комплектов |
+|---|---|---:|---:|---:|
+| ЦАП для двух AO | Microchip MCP4822-E/SN, SPI, 12 бит | 1 | 1 | 10 |
+| Двухканальный усилитель AO | Texas Instruments LM358BIDR, проверить смещение и выход у нуля | 1 | 1 | 10 |
+| Программируемый UO | Analog Devices AD5412AREZ-REEL7, проверить исполнение TSSOP с тепловой площадкой | 1 | 1 | 10 |
+| Клеммы AO | 2 контакта на выход, ориентир KF350-2P | 2 | 2 | 20 |
+| Клеммы UO | 3 контакта для VOUT, IOUT и AGND, ориентир KF350-3P | 1 | 1 | 10 |
+| Обвязка, фильтры и защита | Уточнить состав и номиналы по HW-04, учесть обе сигнальные линии UO | 1 набор | 1 набор | 10 наборов |
+
+В предварительном сравнении основных микросхем и клеммников от 29.12.2026 получилось около 2 522 ₽ на один комплект P1 + P2 при расчёте на пять комплектов. Сумма исключала обвязку, защиту, доставку и монтаж. Использовать её только для сверки состава, при подборе обновить цены и даты.
+
+### Что передать по результатам
+
+1. По каждой ключевой позиции указать производителя, полный MPN с суффиксом, корпус, посадочное место, статус выпуска и ссылку на паспорт. Для замены указать различия по выводам, питанию, диапазону, интерфейсу, точности, потреблению и изменениям платы или прошивки. Если подходящей замены нет, зафиксировать риск.
+2. Проверить применимость к шкафу −10…+70 °C, логике 3,3 В и фактическим шинам узла. Для цепей на входной шине учесть предварительные 21–28 В. Проверить допуски и температурный дрейф резисторов, утечки защиты, допустимую нагрузку и исполнение клеммников. Передать паспортные токи в покое и при работе для PWR-03. Отсутствующие данные пометить OPEN.
+3. Для России сопоставить доступные предложения с датой, артикулом продавца, ссылкой, ценой в рублях, остатком, сроком, минимальным заказом и кратностью. Отдельно проверить возможность купить AD5412AREZ-REEL7 отрезком ленты. В предварительном сравнении данные об остатках у поставщика расходились.
+4. Рассчитать стоимость P1, P2, одного комплекта и пробной партии из пяти комплектов. Показать отдельно стоимость установленных деталей, минимальной закупки, остатков и доставки. Пять комплектов — сценарий сравнения. Объём заказа ещё не определён.
+
+**Результат.** Подготовить техническую и закупочную таблицы по платам в предусмотренных проектом `docs/BOM/P1_BOM.md` и `docs/BOM/P2_BOM.md`. Сверить суммы и количества с DEC-037, перечислить неподтверждённые позиции. Номиналы, защиту, точность, температурный расчёт и проверку на стенде ведёт схемотехник по HW-04. Список кандидатов не является разрешением на закупку.
 
 ## Статус модулей
 
 | Модуль | Стадия | Последний коммит | Ответственный | Примечание |
 |---|---|---|---|---|
-| P1 (SGR.CPU) | Сбор требований к I/O | — | system-architect | Ethernet W5500 обязателен; ждём подбор датчиков для фиксации числа DI/DO/AI |
-| P2 (SGR.OPT) | Сбор требований к I/O | — | system-architect | ARCH-02 решён ([ADR-003](https://www.google.com/search?q=architecture%2FADR-003.md)); нужно уточнить кол-во AI термо и DO |
-| SGR.PWR | Инициализация | — | circuit-engineer | От АКБ работает вся система; тип/ёмкость после расчёта токов (PWR-03) |
-| SGR.DRIVE | Отложено | — | bom-selector | Ждём выбор приводов форточек (DRIVE-01) |
-| Firmware | Не начато | — | — | Ждёт FW-01 и фиксации I/O |
+| P1 (SGR.CPU) | Готово к `P1_SPECS.md` | — | circuit-engineer | 9 DI, 2 термовхода, 8 транзисторных DO, 2 AO + 1 UO, W5500, 2 RS-485 (+опция моста) |
+| P2 (SGR.OPT) | Готово к `P2_SPECS.md` | — | circuit-engineer | [Без МК](architecture/ADR-003.md). 7 DI, 4 термовхода, 2 AI пром., 8 DO, 2 AO + 1 UO. Опция PT1000 в `HW-02` |
+| SGR.PWR | Инициализация | — | circuit-engineer | Стабилизированная ветвь 24 В для кранов (`DEC-035`), разводка звездой (`DEC-038`), цель автономии до 8 ч (`DEC-023`). Расчёт АКБ — `PWR-03` |
+| SGR.DRIVE | Отложено | — | bom-selector | Ждём выбор приводов форточек (`DRIVE-01`) |
+| Firmware | Не начато | — | — | Ждёт `FW-01` и фиксации `P1_SPECS.md` / `P2_SPECS.md` |
 
 ## Быстрые ссылки
-- [ADR-001](https://www.google.com/search?q=architecture%2FADR-001.md) — выбор MCU
-- [ADR-002](https://www.google.com/search?q=architecture%2FADR-002.md) — диапазон температур
-- [ADR-003](https://www.google.com/search?q=architecture%2FADR-003.md) — P2 и приводы
-- [ADR-004](https://www.google.com/search?q=architecture%2FADR-004.md) — связь
-- [ADR-005](https://www.google.com/search?q=architecture%2FADR-005.md) — датчики
-- [ADR-006](https://www.google.com/search?q=architecture%2FADR-006.md) — питание
-- [SYSTEM](https://www.google.com/search?q=architecture%2FSYSTEM.md) — обзор архитектуры
-- [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) — база решений
-- [WEATHER\_SENSORS](https://www.google.com/search?q=sensors%2FWEATHER_SENSORS.md) — общие погодные датчики
-- [GARDEN\_SENSORS](https://www.google.com/search?q=sensors%2FGARDEN_SENSORS.md) — датчики огорода
-- [GREENHOUSE\_SENSORS](https://www.google.com/search?q=sensors%2FGREENHOUSE_SENSORS.md) — датчики теплицы
-- [HEATING\_SENSORS](https://www.google.com/search?q=sensors%2FHEATING_SENSORS.md) — датчики отопления
-- [FUNC-001](https://www.google.com/search?q=requirements%2FFUNC-001.md) — автономное управление
-- [PROJECT\_RULES](https://www.google.com/search?q=..%2FPROJECT_RULES.md) — правила проекта
+
+- [Матрица портов](hardware/PORTS_MATRIX.md) — входы, распределение DO, AO и UO по сценариям, внешние реле и питание кранов
+- [INTERBOARD](interfaces/INTERBOARD.md) — контракт межплатного соединения `P1 ↔ P2`
+- [MODBUS](interfaces/MODBUS.md) — контракт шин RS-485 Modbus RTU
+- [BOM-01](#bom-01) — подбор компонентов аналоговых выходов
+- [Расчёт нагрузок](hardware/PWR_CALC.md) — исходные данные для выбора питания и защиты
+- [ADR-001](architecture/ADR-001.md) — выбор MCU
+- [ADR-002](architecture/ADR-002.md) — диапазон температур
+- [ADR-003](architecture/ADR-003.md) — P2 и приводы
+- [ADR-004](architecture/ADR-004.md) — связь
+- [ADR-005](architecture/ADR-005.md) — датчики
+- [ADR-006](architecture/ADR-006.md) — питание
+- [ADR-007](architecture/ADR-007.md) — шина P1–P2, RS-485, питание звездой и Fail-Safe
+- [SYSTEM](architecture/SYSTEM.md) — обзор архитектуры
+- [DECISION\_BASE](DECISION_BASE.md) — база решений
+- [WEATHER\_SENSORS](sensors/weather_sensors.md) — общие погодные датчики
+- [GARDEN\_SENSORS](sensors/GARDEN_SENSORS.md) — датчики огорода
+- [GREENHOUSE\_SENSORS](sensors/GREENHOUSE_SENSORS.md) — датчики теплицы
+- [HEATING\_SENSORS](sensors/HEATING_SENSORS.md) — датчики отопления
+- [FUNC-003](requirements/FUNC-003.md) — безопасное состояние выходов
+- [FUNC-004](requirements/FUNC-004.md) — бесперебойное питание
+- [PROJECT\_RULES](../PROJECT_RULES.md) — правила проекта
