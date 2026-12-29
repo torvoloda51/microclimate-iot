@@ -39,10 +39,11 @@ microclimate-iot/
 │   ├── SGR.PWR/
 │   └── SGR.DRIVE/
 ├── firmware/                    # Прошивка (от firmware-разработчика)
-│   ├── src/
-│   ├── lib/
+│   ├── main/                    # Проект ESP-IDF (ADR-009)
+│   ├── components/
 │   ├── tests/
-│   └── platformio.ini
+│   ├── sdkconfig.defaults
+│   └── CMakeLists.txt
 └── tests/                       # Интеграционные тесты
 
 ## Карта артефактов
