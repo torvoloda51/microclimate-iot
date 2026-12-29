@@ -18,19 +18,19 @@
 | ARCH-03 | Протокол связи между P1 и внешними устройствами (**DECIDED**, см. ниже) | High | system-architect | [ADR-003](architecture/ADR-003.md) | 2026-12-26 | — |
 | ARCH-04 | Протокол передачи телеметрии во внешний мир (**DECIDED**, см. ниже) | Medium | system-architect | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
 | ARCH-05 | Стратегия автономной работы при потере связи (**DECIDED**, см. ниже) | Medium | system-architect | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
-| HW-01 | По DEC-036 на каждой плате предусмотрено 8 DO. Осталось проверить электрические параметры DI/DO, драйвер, ток канала и группы, защиту и совместимость внешних реле. На P1 предусмотрено 9 DI по DEC-032 | High | circuit-engineer | [Матрица портов](hardware/PORTS_MATRIX.md) | 2026-12-26 | — |
-| HW-02 | Определить реализацию измерительных входов и проверить опцию PT1000 на P2. Утверждены 2 + 4 термовхода под NTC 10 кОм B3950 по DEC-033 | Medium | circuit-engineer | [Матрица портов](hardware/PORTS_MATRIX.md) | 2026-12-26 | — |
-| HW-03 | Схемная реализация Fail-Safe по `DEC-011` / `ADR-007`: аппаратный запрет всех `DO` и `AO/UO → 0 В / 0 мА` при сбросе, прошивке, WDT > 5 с и обрыве связи `P1–P2` | High | circuit-engineer | [ADR-007](architecture/ADR-007.md) · [INTERBOARD](interfaces/INTERBOARD.md) | 2026-12-26 | — |
+| HW-01 | По DEC-036 на каждой плате предусмотрено 8 DO. Осталось проверить электрические параметры DI/DO, драйвер, ток канала и группы, защиту и совместимость внешних реле. На P1 предусмотрено 9 DI по DEC-032 (**DECIDED**, см. ниже) | High | circuit-engineer | [Матрица портов](hardware/PORTS_MATRIX.md) | 2026-12-26 | — |
+| HW-02 | Определить реализацию измерительных входов и проверить опцию PT1000 на P2. Утверждены 2 + 4 термовхода под NTC 10 кОм B3950 по DEC-033 (**DECIDED**, см. ниже) | Medium | circuit-engineer | [Матрица портов](hardware/PORTS_MATRIX.md) | 2026-12-26 | — |
+| HW-03 | Схемная реализация Fail-Safe по `DEC-011` / `ADR-007`: аппаратный запрет всех `DO` и `AO/UO → 0 В / 0 мА` при сбросе, прошивке, WDT > 5 с и обрыве связи `P1–P2` (**DECIDED**, см. ниже) | High | circuit-engineer | [ADR-007](architecture/ADR-007.md) · [INTERBOARD](interfaces/INTERBOARD.md) | 2026-12-26 | — |
 | PWR-01 | Топология резервирования питания (АКБ/ИБП/сетевой) (**DECIDED**, см. ниже) | High | circuit-engineer | [ADR-006](architecture/ADR-006.md) | 2026-12-26 | — |
 | PWR-02 | Напряжение шины питания (12 В / 24 В / смешанное) (**DECIDED**, см. ниже) | Medium | circuit-engineer | [ADR-006](architecture/ADR-006.md) | 2026-12-26 | — |
-| PWR-03 | Тип, ёмкость АКБ, инвертор 230 В (при резервировании) и логика энергосбережения под цель **до 8 ч полной работы** (`DEC-023`, `ADR-007`). Нужны замеры P1/P2 и список мощностей 230 В | High | circuit-engineer | [DECISION\_BASE](DECISION_BASE.md) · [PWR_CALC](hardware/PWR_CALC.md) | 2026-12-27 | — |
+| PWR-03 | Тип, ёмкость АКБ, инвертор 230 В (при резервировании) и логика энергосбережения под цель **до 8 ч полной работы** (`DEC-023`, `ADR-007`). Нужны замеры P1/P2 и список мощностей 230 В. 29.12.2026 выполнена [оценка на 8 ч](hardware/PWR_CALC.md#pwr-03-8h): DC-часть — LiFePO4 25,6 В 20–40 А·ч, 230 В — отдельный ИБП. Остаётся **OPEN** | High | circuit-engineer | [DECISION\_BASE](DECISION_BASE.md) · [PWR_CALC](hardware/PWR_CALC.md) | 2026-12-27 | — |
 | FW-01 | Среда разработки прошивки (PlatformIO/ESP-IDF/Arduino) — отложено до фиксации входов/выходов (DEC-017) | Medium | system-architect | [DECISION\_BASE](DECISION_BASE.md) | 2026-12-26 | — |
 | ARCH-06 | Интерфейс недорогих датчиков (аналог 3,3 В / RS-485 / беспроводные узлы) (**DECIDED**, см. ниже) | High | system-architect | [ADR-005](architecture/ADR-005.md) | 2026-12-26 | — |
 | ARCH-07 | Расчётный диапазон температур (**DECIDED**, см. ниже) | High | system-architect | [ADR-002](architecture/ADR-002.md) | 2026-12-26 | — |
 | ARCH-08 | Россия: удалённый канал вместо Telegram и сервер (**DECIDED**, см. ниже) | High | system-architect | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
 | ARCH-09 | Нужен ли RS-485 и сколько портов (**DECIDED**, см. ниже) | Medium | system-architect | [ADR-005](architecture/ADR-005.md) · [ADR-007](architecture/ADR-007.md) | 2026-12-26 | — |
 | DRIVE-01 | Выбор конкретных приводов/доводчиков форточек (после этого проектируется SGR.DRIVE и карта регистров) | High | bom-selector | [GREENHOUSE\_SENSORS](sensors/GREENHOUSE_SENSORS.md) | 2026-12-27 | — |
-| HW-04 | Уточнить электрические требования AO/UO по DEC-037. Проверить схему, нагрузки, защиту, нагрев, компоновку, калибровку и поведение при сбоях совместно с HW-03 | High | circuit-engineer | [Матрица](hardware/PORTS_MATRIX.md) · [Расчёт](hardware/PWR_CALC.md#dec-037) | 2026-12-29 | — |
+| HW-04 | Уточнить электрические требования AO/UO по DEC-037. Проверить схему, нагрузки, защиту, нагрев, компоновку, калибровку и поведение при сбоях совместно с HW-03 (**DECIDED**, см. ниже) | High | circuit-engineer | [Матрица](hardware/PORTS_MATRIX.md) · [Расчёт](hardware/PWR_CALC.md#dec-037) | 2026-12-29 | — |
 | BOM-01 | Подобрать компоненты одинакового узла 2 AO + 1 UO на P1 и P2. Проверить доступность в РФ, замены и полную стоимость | High | bom-selector | [Задание и критерии готовности](#bom-01) · [P1_BOM](BOM/P1_BOM.md) · [P2_BOM](BOM/P2_BOM.md) (ревизия 1 от 29.12.2026, ждёт HW-04) | 2026-12-29 | — |
 | DEC-034 | Согласование скоростей RS-485 (4800 8N1 у CWT vs 9600 8N1 у Seeed/котла/DRIVE) и решение о мосте `SPI → 2× UART` на P1 | Medium | circuit-engineer | [MODBUS](interfaces/MODBUS.md) · [ADR-007](architecture/ADR-007.md) | 2026-12-27 | — |
 
@@ -65,6 +65,10 @@
 | DEC-037 | Вариант В. На P1 и P2 по 2 AO 0–10 В и 1 UO 0–10 В или 4–20 мА. Всего 4 AO + 2 UO. У каждого UO активен один режим. Состав компонентов уточняют HW-04 и BOM-01 | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) · [База](DECISION_BASE.md) · [Расчёт](hardware/PWR_CALC.md#dec-037) | 2026-12-29 | — |
 | DEC-038 | Разводка питания 24 В звездой от `SGR.PWR` с предохранителем на каждую плату (`P1`, `P2`, `SGR.DRIVE`), общая `GND`, силовой ток вне межплатного разъёма | DECIDED | [ADR-007](architecture/ADR-007.md) · [INTERBOARD](interfaces/INTERBOARD.md) | 2026-12-29 | — |
 | DEC-039 | RS-485 остаётся на P1 (2 нативных порта, расширение через мост `SPI/I²C → 2× UART` до 4 портов). P2 без МК | DECIDED | [ADR-007](architecture/ADR-007.md) · [MODBUS](interfaces/MODBUS.md) | 2026-12-29 | — |
+| HW-01 | DI: неизолированный защищённый вход, смачивание 12 В / 2,4 мА. DO: 2 × TPS4H000 с пределом 0,2 А на канал, буфер с аппаратным запретом | DECIDED | [P1_SPECS](hardware/P1_SPECS.md) · [P2_SPECS](hardware/P2_SPECS.md) · [P1_CALC](hardware/P1_CALC.md) | 2026-12-29 | — |
+| HW-02 | AI: MCP3208 с опорой 3,0 В; NTC 10 кОм ратиометрически. PT1000 напрямую в rev A нет, только через преобразователь 4–20 мА | DECIDED | [P1_CALC](hardware/P1_CALC.md) | 2026-12-29 | — |
+| HW-03 | Fail-Safe: внешний мультивибратор-watchdog ~2 с, аппаратный `OUT_EN`, подтяжка запрета на P2, разрыв AO/UO оптореле. Импульсный `OUT_EN_N` — предложение архитектору | DECIDED | [P1_SPECS](hardware/P1_SPECS.md) · [AUDIT-001](AUDIT/AUDIT-001.md) | 2026-12-29 | — |
+| HW-04 | AO: MCP4822 + LM358B, 0–10,48 В. UO: AD5412 с гейтированием SPI. Все выходы через нормально разомкнутые оптореле | DECIDED | [P1_SPECS](hardware/P1_SPECS.md) · [P1_CALC](hardware/P1_CALC.md) | 2026-12-29 | — |
 
 ## Проверка нагрузок от 29.12.2026
 
@@ -74,14 +78,14 @@
 |---|---|---|---|
 | DEC-031 | DECIDED | Базовый вариант сохранён. Три контура и бойлер ГВС требуют шести точек с учётом подачи и обратки котла | [Термовходы и котловой интерфейс](hardware/PWR_CALC.md) |
 | DEC-032, DEC-033 | DECIDED | Приняты оба предложения по входам. Максимум огорода использует 9 из 9 DI на P1, отопление использует 6 из 6 термовходов P1 и P2 | [Проверка числа каналов](hardware/PWR_CALC.md) |
-| HW-01, HW-02 | OPEN | Остались электрические параметры входов и выходов и возможность подключения PT1000. Для DO предложены ключи верхнего плеча. Цель испытаний — 8 × 100 мА на плату при +70 °C | [Матрица портов](hardware/PORTS_MATRIX.md) |
+| HW-01, HW-02 | DECIDED | Параметры входов и выходов и решение по PT1000 приняты. Испытание 8 × 100 мА при +70 °C не выполнено | [P1_SPECS](hardware/P1_SPECS.md) · [P1_CALC](hardware/P1_CALC.md) |
 | DEC-035 | DECIDED | Для кранов выбрана стабилизированная ветвь 24 В. Подбор преобразователя и защиты зависит от рабочего и пикового токов | [Питание кранов](hardware/PWR_CALC.md) |
 | DEC-034 | OPEN | Для выбранных кандидатов предложено 9600 8N1. Проверить ревизию CWT, модель котла и обмен на линии 30 м | [MODBUS](interfaces/MODBUS.md) · [Полевые интерфейсы](hardware/PWR_CALC.md) |
 | DEC-036 | DECIDED | Огород с бочкой занимает 6 DO на P1. Теплица с двумя зонами, K0 и KF занимает 4 DO на P1 и 4 на P2. Отопление занимает 5 DO на P1 и 0 либо 4 на P2 в зависимости от управления смесителями | [Карта выходов](hardware/PORTS_MATRIX.md) |
-| DEC-011 / HW-03 | DECIDED / OPEN | Политика Fail-Safe утверждена (`5А`, `ADR-007`). Схемная проверка запрета выходов при сбросе, WDT > 5 с и обрыве связи с P2 остаётся в `HW-03` | [ADR-007](architecture/ADR-007.md) · [INTERBOARD](interfaces/INTERBOARD.md) |
+| DEC-011 / HW-03 | DECIDED / DECIDED | Политика Fail-Safe утверждена (`5А`, `ADR-007`), схемное решение принято. Проверка на макете не выполнена | [ADR-007](architecture/ADR-007.md) · [INTERBOARD](interfaces/INTERBOARD.md) |
 | DEC-023 / PWR-03, DRIVE-01 | DECIDED / OPEN | Цель автономии зафиксирована (`до 8 ч`, полная работа). Для выбора АКБ и инвертора 230 В нужны замеры P1/P2, модели реле и контакторов, график включения, пусковые токи и состав нагрузок 230 В | [Нагрузки SGR.PWR](hardware/PWR_CALC.md) |
 | DEC-037 | DECIDED | Шесть независимых выходов. Для двух смесителей с управлением напряжением выделены P2.AO1 и P2.AO2. При управлении током используются P1.UO1 и P2.UO1 | [Аналоговые выходы](hardware/PORTS_MATRIX.md) |
-| HW-04, BOM-01, PWR-03 | OPEN | Предварительная оценка для двух плат при питании микросхем без внешней нагрузки около 0,160 Вт. До выбора АКБ проверить токи всех шин, температурные пределы, реальные приёмники и пуск | [Режимы AO/UO](hardware/PWR_CALC.md#dec-037) |
+| HW-04, BOM-01, PWR-03 | HW-04 DECIDED; BOM-01, PWR-03 OPEN | Предварительная оценка для двух плат при питании микросхем без внешней нагрузки около 0,160 Вт. До выбора АКБ проверить токи всех шин, температурные пределы, реальные приёмники и пуск | [Режимы AO/UO](hardware/PWR_CALC.md#dec-037) |
 | DEC-038, DEC-039 | DECIDED | Утверждены питание 24 В звездой с защитой на каждую ветку и сохранение RS-485 на P1 (2 нативных, до 4 через мост `SPI/I²C → 2× UART`) | [ADR-007](architecture/ADR-007.md) |
 
 <a id="bom-01"></a>
@@ -116,14 +120,16 @@
 
 | Модуль | Стадия | Последний коммит | Ответственный | Примечание |
 |---|---|---|---|---|
-| P1 (SGR.CPU) | Готово к `P1_SPECS.md` | — | circuit-engineer | 9 DI, 2 термовхода, 8 транзисторных DO, 2 AO + 1 UO, W5500, 2 RS-485 (+опция моста) |
-| P2 (SGR.OPT) | Готово к `P2_SPECS.md` | — | circuit-engineer | [Без МК](architecture/ADR-003.md). 7 DI, 4 термовхода, 2 AI пром., 8 DO, 2 AO + 1 UO. Опция PT1000 в `HW-02` |
+| P1 (SGR.CPU) | [`P1_SPECS.md`](hardware/P1_SPECS.md) выпущен, следующий шаг — схема KiCad | — | circuit-engineer | 9 DI, 2 термовхода, 8 транзисторных DO, 2 AO + 1 UO, W5500, 2 RS-485 (+опция моста) |
+| P2 (SGR.OPT) | [`P2_SPECS.md`](hardware/P2_SPECS.md) выпущен, следующий шаг — схема KiCad | — | circuit-engineer | [Без МК](architecture/ADR-003.md). 7 DI, 4 термовхода, 2 AI пром., 8 DO, 2 AO + 1 UO. PT1000 только через преобразователь 4–20 мА (`HW-02`) |
 | SGR.PWR | Инициализация | — | circuit-engineer | Стабилизированная ветвь 24 В для кранов (`DEC-035`), разводка звездой (`DEC-038`), цель автономии до 8 ч (`DEC-023`). Расчёт АКБ — `PWR-03` |
 | SGR.DRIVE | Отложено | — | bom-selector | Ждём выбор приводов форточек (`DRIVE-01`) |
 | Firmware | Не начато | — | — | Ждёт `FW-01` и фиксации `P1_SPECS.md` / `P2_SPECS.md` |
 
 ## Быстрые ссылки
 
+- [P1_SPECS](hardware/P1_SPECS.md), [P2_SPECS](hardware/P2_SPECS.md), [P1_CALC](hardware/P1_CALC.md) — спецификации и расчёты плат
+- [AUDIT-001](AUDIT/AUDIT-001.md) — инженерная проверка проекта 29.12.2026
 - [Матрица портов](hardware/PORTS_MATRIX.md) — входы, распределение DO, AO и UO по сценариям, внешние реле и питание кранов
 - [INTERBOARD](interfaces/INTERBOARD.md) — контракт межплатного соединения `P1 ↔ P2`
 - [MODBUS](interfaces/MODBUS.md) — контракт шин RS-485 Modbus RTU
