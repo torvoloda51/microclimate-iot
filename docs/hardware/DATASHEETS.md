@@ -21,7 +21,7 @@
 
 | Исполнение и документ | Нумерация и обязательные условия |
 |---|---|
-| [TI TPS26600PWPR](https://www.ti.com/lit/ds/symlink/tps2660.pdf), SLVSDG2G, §6, §7.5, §9.3.5.1, PWP-16 | 1,2 IN · 3 UVLO · 4 NC · 5 OVP · 6 MODE · 7 /SHDN · 8 RTN · 9 GND · 10 IMON · 11 ILIM · 12 dVdT · 13 NC · 14 /FLT, открытый сток · 15,16 OUT. PowerPAD на RTN с тепловыми переходами. Вывод 8 обязателен. GND.9 и RTN.8 не объединять по имени. Для активного ограничения с автоповтором MODE.6 соединяют с RTN.8, см. табл. 1. ILIM и dVdT отсчитываются от RTN |
+| [TI TPS26600PWPR](https://www.ti.com/lit/ds/symlink/tps2660.pdf), SLVSDG2G, §6, §7.5, §9.3.5.1, PWP-16 | 1,2 IN · 3 UVLO · 4 NC · 5 OVP · 6 MODE · 7 /SHDN · 8 RTN · 9 GND · 10 IMON · 11 ILIM · 12 dVdT · 13 NC · 14 /FLT, открытый сток · 15,16 OUT. PowerPAD на RTN с тепловыми переходами. Вывод 8 обязателен. GND.9 и RTN.8 не объединять по имени. Для активного ограничения с автоповтором MODE.6 соединяют с RTN.8, см. табл. 1. ILIM и dVdT отсчитываются от RTN. **Делитель OVP — от IN.** На P1 второй экземпляр ограничивает `+12V_SENS`: UVLO.3 на IN, иначе внутренний порог 14,25–15,75 В не даст включиться |
 | [TI, исправление формулы 4](https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1038375/tps2640-circuit-breaker-threshold-i-cb) и [применимость к TPS2660](https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1080695/tps2660-icb-threshold) | В PDF на с. 23 напечатан плюс. Для MODE открыт поправка −0,03 А. Для активного ограничения действует формула 3 без поправки. [Расчёт](P1_CALC.md#efuse) |
 | [UMW SMAJ33CA](https://www.umw-ic.com/static/pdf/7fa5764fe031e4142d4519d33e2789ca.pdf), таблицы параметров и заказа | SMA, двунаправленная версия CA, маркировка YM. Два вывода без рабочей полярности. VRWM 33 В, VBR 36,7…40,6 В при 1 мА, VC 53,3 В при 7,5 А, 10/1000 мкс |
 | [TI TPS4H000AQPWPRQ1](https://www.ti.com/lit/ds/symlink/tps4h000-q1.pdf), SLVSD73B, §6, §7.5, с. 7, 21 и 29, PWP-20, **версия A** | 1…4 IN1…4 · 5…8 ST1…4, открытый сток · 9 CL · 10 GND · 11 DIAG_EN · 12 THER · 13,14 NC · 15 OUT4 · 16 OUT3 · 17,18 VS · 19 OUT2 · 20 OUT1. Площадку предпочтительно к земле устройства по §10. У версии B назначение 5…8 другое. DIAG_EN высокий включает диагностику, THER высокий защёлкивает тепловой отказ |
@@ -132,26 +132,42 @@ P1 читает 00h адреса 0x20 с маской C0h и 01h адреса 0x
 
 | Выводы W5500 | Назначение |
 |---|---|
-| 1, 2, 5, 6 | TXN, TXP, RXN, RXP. Пары со стороны PHY соответствуют Bel 3, 2, 5, 4 через согласование |
+| 1, 2, 5, 6 | TXN, TXP, RXN, RXP. К разъёму через согласование, таблица ниже |
 | 3, 9, 14, 16, 19, 48 | AGND PHY. Отдельно проверить возврат высокочастотных токов |
 | 4, 8, 11, 15, 17, 21 | AVDD 3,3 В |
 | 7, 12, 13, 18, 38…42, 46, 47 | 7 DNC, 18 VBG оставить свободным, остальные NC по таблице. Для 23 действует другое правило |
 | 10, 20, 22, 23 | EXRES1 12,4 кОм 1 % к AGND, TOCAP 4,7 мкФ, 1V2O 10 нФ, **23 RSVD обязательно к GND** |
 | 24…27, 28, 29 | SPDLED, LINKLED, DUPLED, ACTLED, VDD 3,3 В, GND |
 | 30, 31 | XI/CLKIN, XO, 25 МГц. При внешнем такте XO свободен |
-| 32…37 | /SCS, SCLK, MISO, MOSI, /INT, /RST. Последний от TCA9555 0x20 P12, ножка 15. Низкий уровень не менее 500 мкс. После подачи питания обеспечить явный сброс |
+| 32…37 | /SCS, SCLK, MISO, MOSI, /INT, /RST. Последний от TCA9555 0x20 P12, ножка 15. Низкий уровень не менее 500 мкс. Внутренняя подтяжка вверх [62–112 кОм](https://forum.wiznet.io/t/topic/1224), снаружи 3,3 кОм к GND. После подачи питания обеспечить явный сброс |
 | 43, 44, 45 | PMODE2, PMODE1, PMODE0. 111 — автосогласование |
 
-[Bel 08B0-1X1T-36-F, чертёж E](https://www.belfuse.com/media/drawings/products/magjack%20ICMs/dr-mag-08b0-1x1t-36-f.pdf), лист с маркировкой PAGE 2. На стороне платы 1 TCT, 2 TD+, 3 TD−, 4 RD+, 5 RD−, 6 RCT. Средние точки раздельные. Жёлтый светодиод 8+/7−, оранжевый 9+/10−, зелёный 10+/9−. Нумерация кабельных контактов 1/2, 3/6 отличается. Рабочий диапазон −40…+85 °C. Предпочтительный кандидат при подтверждении наличия, посадки, высоты и соответствия панели.
+**Основной разъём — HanRun `HR911105A`**, 0…+70 °C, хранение −40…+85 °C ([ADR-002](../architecture/ADR-002.md)). Чертёж изготовителя не получен: нумерация сверена по [P1_BOM](../BOM/P1_BOM.md) и [независимой схеме](https://www.mikrocontroller.net/attachment/686538/NETWORK_SWITCH_2PORT.pdf), до разводки прозвонить образец.
 
-**Исключить из B2-10** [Pulse PH9085.011NLT, P759.G](https://productfinder.pulseelectronics.com/api/open/part-attachments/datasheet/PH9085.011NLT). Силовой разделительный трансформатор имеет одну пару обмоток. Нет двух трактов TX и RX для Ethernet. Вариант B — отдельная двухканальная магнитика 10/100BASE-T и обычное гнездо по рекомендациям WIZnet. Оба MPN и новая посадка OPEN. Исключение HR911105A по исходному BOM сохранено.
+| `HR911105A` | Цепь W5500 |
+|---|---|
+| 1 TD+ / 2 TD− | 2 TXP / 1 TXN |
+| 3 RD+ / 6 RD− | 6 RXP / 5 RXN |
+| 4 TCT, 5 RCT | раздельные средние точки, по схеме WIZnet для разъёма с трансформатором |
+| 7 NC, 8 GND корпуса, SH | 7 свободен, 8 и экран — по схеме WIZnet |
+| 9+ / 10− и 12+ / 11− | два светодиода, полярность прозвонить |
+
+**Не копировать номера из [схемы WIZnet](https://docs.wiznet.io/img/products/w5500/w5500_sch_v110_use_mag_.pdf):** там разъём `J1B1211CCD`, у которого 2 — TCT, 3 — TD−, 4 — RD+. Номиналы согласования брать оттуда, номера выводов — из этой таблицы.
+
+Вариант B: [Bel 08B0-1X1T-36-F, чертёж E](https://www.belfuse.com/media/drawings/products/magjack%20ICMs/dr-mag-08b0-1x1t-36-f.pdf), −40…+85 °C. На стороне платы 1 TCT, 2 TD+, 3 TD−, 4 RD+, 5 RD−, 6 RCT. Жёлтый светодиод 8+/7−, оранжевый 9+/10−, зелёный 10+/9−. Посадка с `HR911105A` не совместима.
+
+**Исключить из B2-10** [Pulse PH9085.011NLT, P759.G](https://productfinder.pulseelectronics.com/api/open/part-attachments/datasheet/PH9085.011NLT). Силовой разделительный трансформатор имеет одну пару обмоток. Нет двух трактов TX и RX для Ethernet.
 
 ### RS-485 и XCELL
 
 | Документ | Контакты и ограничения |
 |---|---|
 | [Chipanalog CA-IS3092W v1.13](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250818/CAIS30923098datasheetVersion1.13en202412162.pdf), с. 4–5, §6.3, §6.7, §8.1, SOIC-16W | 1 VCC · 2,8 GNDA · 3 RO · 4 /RE · 5 DE · 6 DI · 7,11,14 NC · 9,15 GNDB · 10 SEL · 12 A неинвертирующий · 13 B инвертирующий · 16 VISO. У VW на 7 и 14 питание. У W минимум VCC 3,15 В. У DE и /RE разные внутренние смещения, см. [§8](P1_CALC.md#rs485start). VISO не выше VCC. По 0,1 мкФ и ≥10 мкФ на каждую сторону |
-| [Littelfuse SM712-02HTG](https://www.littelfuse.com/assetdocs/littelfuse_tvs_diode_array_sm712_datasheet?assetguid=8313a28c-8802-4d47-a2a7-e30b5b1f67d8), с. 1–2 и 4, кандидат | SOT23-3, 1 и 2 к паре A/B, 3 к местной GNDB. [Ограничения](P1_CALC.md#io) |
+| [Bourns TBU-CA065-200-WH](https://www.bourns.com/data/global/pdfs/tbu-ca.pdf), 4 шт. | 1 линия · 2 NU, паять, никуда не соединять · 3 линия. Симметричный. 0,2–0,4 А, 650 В, до 9,8 Ом, возврат ниже 12–20 В |
+| [ST SMAJ30CA, SMAJ6.0CA](https://st.com/resource/en/datasheet/smaj43ca.pdf), SMA | Двунаправленные. При 8/20 мкс 30CA: 64,3 В при 36 А, 0,762 Ом. 6.0CA: 10,3 В при 38,8 А, 0,075 Ом. [Расчёт](P1_CALC.md#surge) |
+| [Littelfuse SMCJ30A](https://www.mouser.com/datasheet/2/240/media-3323685.pdf), SMC | Однонаправленный, катод к линии. 48,4 В при 31 А |
+| Nexperia `BSS138BK`, SOT-23 | 60 В, порог [0,48–1,6 В](https://uk.rs-online.com/web/p/mosfets/1242289?gb=s). Номера выводов сверить по паспорту изготовителя |
+| Littelfuse SM712-02HTG | **Исключён**, [причина](P1_CALC.md#surge) |
 | [Waveshare A7670E Cat-1 HAT](https://www.waveshare.com/wiki/A7670E_Cat-1_HAT), Specification и Setup, [разъём Raspberry Pi](https://www.raspberrypi.com/documentation/computers/configuration.html) | Питание HAT 5 В, UART установить на 3,3 В. Ориентиры со стороны Pi — 8 TX, 10 RX. В инструкции для Raspberry Pi указаны позиции B и «3V3 to PWR». Для внешнего жгута соответствие ревизии HAT и её перемычек **OPEN**. По решению владельца XCELL пока кандидат. Проверить сигналы RX/TX на модемной стороне. Номера выводов голого A7670E не переносить на HAT |
 
 XCELL.3 управляет внешней ветвью SGR.PWR. Не связывать его с PWRKEY или DTR. Автозапуск при подаче питания, отсутствие подпитки от UART, SMS и потребление в простое подтвердить на образце.
@@ -213,6 +229,7 @@ XCELL.3 управляет внешней ветвью SGR.PWR. Не связы�
 | [SN74LVC1G11](https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf), табл. 4-1 | 1 A, 2 GND, 3 B, 4 Y, 5 VCC, 6 C |
 | [SN74LVC1G123DCTR](https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf), табл. 4-1 | DCT-8. 1 A по спаду, 2 B по нарастанию, 3 /CLR, 4 GND, 5 Q, 6 Cext, 7 Rext/Cext, 8 VCC. Снятие /CLR при A=0 и B=1 может запустить импульс. Выдержка до 2,8 с не подтверждена |
 | [TLV803EA30DBZR](https://www.ti.com/lit/ds/symlink/tlv803e.pdf), табл. 6-1, с. 26 | Обычный DBZ без индексов R/V перед DBZ. 1 GND, 2 /RESET открытый сток, 3 VDD. Номинальные 3,08 В и 200 мс. Проверить допуск шины и гистерезис. Суффиксы RDBZ и VDBZ меняют нумерацию |
+| [TPS3808G01DBVR](https://www.ti.com/lit/ds/symlink/tps3808.pdf), контроль 24 В | SOT-23-6. 1 /RESET открытый сток · 2 GND · 3 /MR · 4 CT · 5 SENSE · 6 VDD. 0,405 В ±2 %, гистерезис до 3 %, SENSE до 6,5 В. CT на питание через 40–200 кОм: 180–420 мс; свободный CT: 12–28 мс, не применять |
 
 ## 7. Что осталось без паспортной привязки
 
