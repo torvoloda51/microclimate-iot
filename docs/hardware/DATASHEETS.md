@@ -21,7 +21,7 @@
 
 | Исполнение и документ | Нумерация и обязательные условия |
 |---|---|
-| [TI TPS26600PWPR](https://www.ti.com/lit/ds/symlink/tps2660.pdf), SLVSDG2G, §6, §7.5, §9.3.5.1, PWP-16 | 1,2 IN · 3 UVLO · 4 NC · 5 OVP · 6 MODE · 7 /SHDN · 8 RTN · 9 GND · 10 IMON · 11 ILIM · 12 dVdT · 13 NC · 14 /FLT, открытый сток · 15,16 OUT. PowerPAD на RTN с тепловыми переходами. Вывод 8 обязателен. GND.9 и RTN.8 не объединять по имени. Для активного ограничения с автоповтором MODE.6 соединяют с RTN.8, см. табл. 1. ILIM и dVdT отсчитываются от RTN. **Делитель OVP — от IN.** На P1 второй экземпляр ограничивает `+12V_SENS`: UVLO.3 на IN, иначе внутренний порог 14,25–15,75 В не даст включиться |
+| [TI TPS26600PWPR](https://www.ti.com/lit/ds/symlink/tps2660.pdf), SLVSDG2G, §6, §7.5, §9.3.5.1, PWP-16 | 1,2 IN · 3 UVLO · 4 NC · 5 OVP · 6 MODE · 7 /SHDN · 8 RTN · 9 GND · 10 IMON · 11 ILIM · 12 dVdT · 13 NC · 14 /FLT, открытый сток · 15,16 OUT. PowerPAD на RTN с тепловыми переходами. Вывод 8 обязателен. GND.9 и RTN.8 не объединять по имени. Для активного ограничения с автоповтором MODE.6 соединяют с RTN.8, см. табл. 1. ILIM и dVdT отсчитываются от RTN. **Делитель OVP — от IN.** На P1 три экземпляра: ввод, датчики 12 В (UVLO.3 на IN, иначе внутренний порог 14,25–15,75 В не даст включиться), датчики 24 В. /SHDN: выключение при 0,55…0,94 В, ток до 10 мкА при 0,4 В, для включения ≥1 В. /FLT низкий при перегрузке (через 875 мкс), UVLO, OVP, обратном токе, перегреве, пуске **и при /SHDN = 0**. OUT относительно RTN −0,3…+62 В |
 | [TI, исправление формулы 4](https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1038375/tps2640-circuit-breaker-threshold-i-cb) и [применимость к TPS2660](https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1080695/tps2660-icb-threshold) | В PDF на с. 23 напечатан плюс. Для MODE открыт поправка −0,03 А. Для активного ограничения действует формула 3 без поправки. [Расчёт](P1_CALC.md#efuse) |
 | [UMW SMAJ33CA](https://www.umw-ic.com/static/pdf/7fa5764fe031e4142d4519d33e2789ca.pdf), таблицы параметров и заказа | SMA, двунаправленная версия CA, маркировка YM. Два вывода без рабочей полярности. VRWM 33 В, VBR 36,7…40,6 В при 1 мА, VC 53,3 В при 7,5 А, 10/1000 мкс |
 | [TI TPS4H000AQPWPRQ1](https://www.ti.com/lit/ds/symlink/tps4h000-q1.pdf), SLVSD73B, §6, §7.5, с. 7, 21 и 29, PWP-20, **версия A** | 1…4 IN1…4 · 5…8 ST1…4, открытый сток · 9 CL · 10 GND · 11 DIAG_EN · 12 THER · 13,14 NC · 15 OUT4 · 16 OUT3 · 17,18 VS · 19 OUT2 · 20 OUT1. Площадку предпочтительно к земле устройства по §10. У версии B назначение 5…8 другое. DIAG_EN высокий включает диагностику, THER высокий защёлкивает тепловой отказ |
@@ -54,8 +54,8 @@
 |---|---|
 | [TI TCA9539PWR](https://www.ti.com/lit/ds/symlink/tca9539.pdf), SCPS202C, с. 3–4, 8, 21 и [TI TCA9555PWR](https://www.ti.com/lit/ds/symlink/tca9555.pdf), SCPS200E, с. 4, 17, 23, таблицы заказа | PW-24. 1 /INT с открытым стоком · 2 A1 · **3 /RESET у 9539, A2 у 9555** · 4…11 P00…07 · 12 GND · 13…20 P10…17 · 21 A0 · 22 SCL · 23 SDA · 24 VCC. Начальное направление — входы. 9555 имеет внутренние подтяжки вверх и не имеет внешнего /RESET. У 9539 смещение входов задавать отдельно |
 | [TI TCA4307DGKR](https://www.ti.com/lit/gpn/tca4307), SCPS270B, §4, §5.5, DGK-8 | 1 EN · 2 SCLOUT (J_IB.15) · 3 SCLIN · 4 GND · 5 READY · 6 SDAIN · 7 SDAOUT (J_IB.13) · 8 VCC. EN низкий разделяет сегменты. READY требует подтяжки 10 кОм. Вход для чтения не назначен. Нужна проверка готовности или контролируемое подтверждение обменом. Обоим сегментам нужны отдельные подтяжки |
-| [ADI DS2482S-100+](https://www.analog.com/media/en/technical-documentation/data-sheets/ds2482-100.pdf), Rev 11, с. 2–5, 15, 23, SO-8 150 mil, −40…+85 °C | 1 VCC · 2 IO · 3 GND · 4 SCL · 5 SDA · 6 PCTLZ (управление сильной подтяжкой) · 7 AD1 · 8 AD0. Каждый мастер обслуживает одну шину |
-| [ADI DS18B20](https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf), с. 2, 4 | TO-92 по нумерации корпуса 1 GND, 2 DQ, 3 VDD. На X1W порядок питания обратный. Цвета проводов проверить у поставщика. При отдельном питании датчика 5 В допустима линия данных с подтяжкой к 3,3 В. Мастеру предложено 3,3 В, при 5 В его VIH I²C равен 3,5 В |
+| [ADI DS2482S-100+](https://www.analog.com/media/en/technical-documentation/data-sheets/ds2482-100.pdf), Rev 11, с. 2–5, 15, 23, SO-8 150 mil, −40…+85 °C | 1 VCC · 2 IO · 3 GND · 4 SCL · 5 SDA · 6 PCTLZ (управление сильной подтяжкой) · 7 AD1 · 8 AD0. Каждый мастер обслуживает одну шину. Питание 2,9…3,7 В в режиме 3,3 В; IO: VIH 1,9 В, VIL 0,9 В, 0,4 В при 4 мА, подтяжка 1000 Ом мин., 1675 Ом тип.; любой вывод −0,5…+6 В, ±20 мА. **Ёмкость линии не больше 1 нФ** (прим. 2) |
+| [ADI DS18B20](https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf), с. 2, 4 | TO-92 по нумерации корпуса 1 GND, 2 DQ, 3 VDD. На X1W порядок питания обратный. Цвета проводов проверить у поставщика. При отдельном питании датчика 5 В допустима линия данных с подтяжкой к 3,3 В. Мастеру назначено 3,3 В, при 5 В его VIH I²C равен 3,5 В. При внешнем питании VIH датчика 2,2 В, подтяжка 3,0 В…VDD |
 | [ADI DS3231SN#T&R](https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf), Rev 10, с. 3, 9, 18, [заказной код](https://www.analog.com/en/products/ds3231.html) | SO-16W, 0x68. 1 32kHz · 2 VCC · 3 /INT/SQW · 4 /RST (внутренняя подтяжка, внешнюю не добавлять) · **5…12 N.C. обязательно к GND** · 13 GND · 14 VBAT · 15 SDA · 16 SCL. ±2 ppm при 0…+40 °C, ±3,5 ppm на краях шкафного диапазона |
 | [Panasonic BR2032](https://energy.panasonic.com/dam/master/pdf/en/datasheet/lithium/BR2032_Datasheet_EN.pdf), с. 1 | Первичный элемент 3 В. Плюс на VBAT, минус на общий. Заряд исключить. Контакты держателя OPEN. Суммарное время при +80…+85 °C менее 720 ч |
 
@@ -86,14 +86,14 @@
 | P05 | 9 | DO6 | OUT_EN | DO6 | DI6 |
 | P06 | 10 | DO7 | DO1_FAULT_N | DO7 | DI7 |
 | P07 | 11 | DO8 | DO5_FAULT_N | DO8 | P2_OUT_EN |
-| P10 | 13 | MAINS_OK | UO_FAULT_P1_N | DO1_FAULT_N | резерв |
+| P10 | 13 | MAINS_OK | EFUSE_IN_FLT_N + UO_FAULT_P1_N | DO1_FAULT_N | резерв |
 | P11 | 14 | CELL_PWR_OFF | UO_FAULT_N | DO2_FAULT_N | резерв |
 | P12 | 15 | DO2_FAULT_N | ETH_RST_N | DO3_FAULT_N | EFUSE_FLT_N |
 | P13 | 16 | DO3_FAULT_N | LED_STATUS | DO4_FAULT_N | резерв |
 | P14 | 17 | DO4_FAULT_N | SENS_PWR_EN | DO5_FAULT_N | резерв |
 | P15 | 18 | DO6_FAULT_N | I2C_P2_EN | DO6_FAULT_N | резерв |
 | P16 | 19 | DO7_FAULT_N | BRIDGE_IRQ_N | DO7_FAULT_N | резерв |
-| P17 | 20 | DO8_FAULT_N | EFUSE_FLT_N | DO8_FAULT_N | резерв |
+| P17 | 20 | DO8_FAULT_N | SENS_FLT_N | DO8_FAULT_N | резерв |
 
 <a id="stmap"></a>
 
@@ -139,10 +139,10 @@ P1 читает 00h адреса 0x20 с маской C0h и 01h адреса 0x
 | 10, 20, 22, 23 | EXRES1 12,4 кОм 1 % к AGND, TOCAP 4,7 мкФ, 1V2O 10 нФ, **23 RSVD обязательно к GND** |
 | 24…27, 28, 29 | SPDLED, LINKLED, DUPLED, ACTLED, VDD 3,3 В, GND |
 | 30, 31 | XI/CLKIN, XO, 25 МГц. При внешнем такте XO свободен |
-| 32…37 | /SCS, SCLK, MISO, MOSI, /INT, /RST. Последний от TCA9555 0x20 P12, ножка 15. Низкий уровень не менее 500 мкс. Внутренняя подтяжка вверх [62–112 кОм](https://forum.wiznet.io/t/topic/1224), снаружи 3,3 кОм к GND. После подачи питания обеспечить явный сброс |
+| 32…37 | /SCS, SCLK, MISO, MOSI, /INT, /RST. Последний от TCA9555 0x20 P12, ножка 15. Низкий уровень не менее 500 мкс. Внутренняя подтяжка вверх **50–112 кОм** (с. 59). Линии процессора идут через [SN74LVC244A и SN74LVC2G125](P1_CALC.md#usb), на входе буфера RST 3,3 кОм к GND. После подачи питания обеспечить явный сброс |
 | 43, 44, 45 | PMODE2, PMODE1, PMODE0. 111 — автосогласование |
 
-**Основной разъём — HanRun `HR911105A`**, 0…+70 °C, хранение −40…+85 °C ([ADR-002](../architecture/ADR-002.md)). Чертёж изготовителя не получен: нумерация сверена по [P1_BOM](../BOM/P1_BOM.md) и [независимой схеме](https://www.mikrocontroller.net/attachment/686538/NETWORK_SWITCH_2PORT.pdf), до разводки прозвонить образец.
+**Основной разъём — HanRun `HR911105A`**, 0…+70 °C, хранение −40…+85 °C ([ADR-002](../architecture/ADR-002.md)). Нумерация и температура подтверждены [чертежом HanRun REV A/6](https://hrdzen.oss-cn-beijing.aliyuncs.com/202601/b2f7f328cae13.pdf) в [AUDIT-003](../AUDIT/AUDIT-003.md). Размеры и посадку брать с него, до разводки сверить исполнение купленной партии.
 
 | `HR911105A` | Цепь W5500 |
 |---|---|
@@ -162,11 +162,12 @@ P1 читает 00h адреса 0x20 с маской C0h и 01h адреса 0x
 
 | Документ | Контакты и ограничения |
 |---|---|
-| [Chipanalog CA-IS3092W v1.13](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250818/CAIS30923098datasheetVersion1.13en202412162.pdf), с. 4–5, §6.3, §6.7, §8.1, SOIC-16W | 1 VCC · 2,8 GNDA · 3 RO · 4 /RE · 5 DE · 6 DI · 7,11,14 NC · 9,15 GNDB · 10 SEL · 12 A неинвертирующий · 13 B инвертирующий · 16 VISO. У VW на 7 и 14 питание. У W минимум VCC 3,15 В. У DE и /RE разные внутренние смещения, см. [§8](P1_CALC.md#rs485start). VISO не выше VCC. По 0,1 мкФ и ≥10 мкФ на каждую сторону |
-| [Bourns TBU-CA065-200-WH](https://www.bourns.com/data/global/pdfs/tbu-ca.pdf), 4 шт. | 1 линия · 2 NU, паять, никуда не соединять · 3 линия. Симметричный. 0,2–0,4 А, 650 В, до 9,8 Ом, возврат ниже 12–20 В |
-| [ST SMAJ30CA, SMAJ6.0CA](https://st.com/resource/en/datasheet/smaj43ca.pdf), SMA | Двунаправленные. При 8/20 мкс 30CA: 64,3 В при 36 А, 0,762 Ом. 6.0CA: 10,3 В при 38,8 А, 0,075 Ом. [Расчёт](P1_CALC.md#surge) |
-| [Littelfuse SMCJ30A](https://www.mouser.com/datasheet/2/240/media-3323685.pdf), SMC | Однонаправленный, катод к линии. 48,4 В при 31 А |
-| Nexperia `BSS138BK`, SOT-23 | 60 В, порог [0,48–1,6 В](https://uk.rs-online.com/web/p/mosfets/1242289?gb=s). Номера выводов сверить по паспорту изготовителя |
+| [Chipanalog CA-IS3092W v1.13](https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250818/CAIS30923098datasheetVersion1.13en202412162.pdf), с. 4–5, §6.3, §6.7, §8.1, SOIC-16W | 1 VCC · 2,8 GNDA · 3 RO · 4 /RE · 5 DE · 6 DI · 7,11,14 NC · 9,15 GNDB · 10 SEL · 12 A неинвертирующий · 13 B инвертирующий · 16 VISO. У VW на 7 и 14 питание. У W минимум VCC 3,15 В. У DE и /RE разные внутренние смещения, см. [§8](P1_CALC.md#rs485start). VISO не выше VCC. По 0,1 мкФ и ≥10 мкФ на каждую сторону. Логические выводы не выше VCC + 0,5 В, поэтому при снятом питании их нельзя держать в «1». VOD ≥1,5 В на 54 Ом, вход 96 кОм, порог приёмника не выше −0,05 В ([вариант 1.11](https://files.rct.ru//pdf/chip/cais30923098.pdf), сверить с 1.13) |
+| [Bourns TBU-CA065-200-WH](https://www.bourns.com/data/global/pdfs/tbu-ca.pdf), 4 шт. | 1 линия · 2 NU, паять, никуда не соединять · 3 линия. Симметричный. При 25 °C: 0,2–0,4 А, до 1 мкс, 8,6 Ом тип., 9,8 Ом макс., остаток 0,25–1 мА при 50 В, 650 В. **Остаётся разомкнутым, только пока на нём больше 12–20 В**, отсюда резисторы к COM. Числа по температуре только на графиках |
+| [ST SMAJ30CA, SMAJ6.0CA](https://st.com/resource/en/datasheet/smaj43ca.pdf), SMA | Двунаправленные. При **8/20 мкс** 30CA: 64,3 В при 36 А, 0,762 Ом. 6.0CA: 13,7 В при 170 А, 0,037 Ом, 5,9 × 10⁻⁴/°C, утечка до 50 мкА при 6 В и 85 °C. Точка 6.0CA 10,3 В / 38,8 А / 0,075 Ом относится к **10/1000 мкс**, не смешивать. [Расчёт](P1_CALC.md#surge) |
+| [Littelfuse SMCJ30A](https://www.littelfuse.com/assetdocs/littelfuse_tvs_diode_smcj_datasheet.pdf?assetguid=37388813-0d6d-4329-969b-1aa8b7614ac1), SMC | Однонаправленный, катод к линии. 48,4 В при 31 А, импульс 10/1000 мкс. Прежняя ссылка вела на другую серию, SMCJ-HR |
+| [Infineon BSP296N](https://www.mouser.com/datasheet/2/196/BSP296N_rev2%200-338369.pdf), Rev 2.0, SOT-223, кандидат 1-Wire | 100 В, порог 0,8…1,8 В при 100 мкА, Crss до 14,7 пФ, 110 К/Вт на малой площадке, 70 К/Вт на 6 см², Tj 150 °C. Номера выводов сверить по чертежу корпуса |
+| Nexperia `BSS138BK` | **Исключён** из узла 1-Wire: SOT-23 не держит 0,49 Вт при +70 °C |
 | Littelfuse SM712-02HTG | **Исключён**, [причина](P1_CALC.md#surge) |
 | [Waveshare A7670E Cat-1 HAT](https://www.waveshare.com/wiki/A7670E_Cat-1_HAT), Specification и Setup, [разъём Raspberry Pi](https://www.raspberrypi.com/documentation/computers/configuration.html) | Питание HAT 5 В, UART установить на 3,3 В. Ориентиры со стороны Pi — 8 TX, 10 RX. В инструкции для Raspberry Pi указаны позиции B и «3V3 to PWR». Для внешнего жгута соответствие ревизии HAT и её перемычек **OPEN**. По решению владельца XCELL пока кандидат. Проверить сигналы RX/TX на модемной стороне. Номера выводов голого A7670E не переносить на HAT |
 
@@ -224,17 +225,21 @@ XCELL.3 управляет внешней ветвью SGR.PWR. Не связы�
 | [SN74LVC540A](https://www.ti.com/lit/ds/symlink/sn74lvc540a.pdf), Pin Functions | PW-20, 1 и 19 /OE, 2…9 входы, выходы 18…11 **в обратном порядке**, 10 GND, 20 VCC. Если хотя бы один /OE высокий, все восемь выходов в Z |
 | [SN74HC138](https://www.ti.com/lit/ds/symlink/sn74hc138.pdf), с. 3 | Вариант 16 контактов. 1/2/3 A/B/C · 4/5 /G2A и /G2B · 6 G1 · 8 GND · 16 VCC. Y0…Y7 активны низким уровнем на 15,14,13,12,11,10,9,7 |
 | [SN74LVC125A](https://www.ti.com/lit/ds/symlink/sn74lvc125a.pdf), табл. 4-1 | PW-14. Тройки /OE, A, Y по порядку 1/2/3, 4/5/6, 10/9/8, 13/12/11. 7 GND, 14 VCC |
-| [SN74LVC2G125](https://www.ti.com/lit/ds/symlink/sn74lvc2g125.pdf), с. 4 | DCT/DCU-8. Тройки /OE, A, Y равны **1/2/6 и 7/5/3**. 4 GND, 8 VCC. Предусмотрен Ioff. Не эквивалентен половине корпуса 125A по номерам |
-| [SN74LVC244A](https://www.ti.com/lit/ds/symlink/sn74lvc244a.pdf), табл. 4-1 | PW-20. /OE1=1 для 2→18, 4→16, 6→14, 8→12. /OE2=19 для 11→9, 13→7, 15→5, 17→3. 10 GND, 20 VCC. Не инвертирует |
+| [SN74LVC2G125](https://www.ti.com/lit/ds/symlink/sn74lvc2g125.pdf), с. 4 | DCT/DCU-8. Тройки /OE, A, Y равны **1/2/6 и 7/5/3**. 4 GND, 8 VCC. Предусмотрен Ioff. Не эквивалентен половине корпуса 125A по номерам. На P1 — MISO и INT от W5500 |
+| [SN74LVC244A](https://www.ti.com/lit/ds/symlink/sn74lvc244a.pdf), табл. 4-1 | PW-20. /OE1=1 для 2→18, 4→16, 6→14, 8→12. /OE2=19 для 11→9, 13→7, 15→5, 17→3. 10 GND, 20 VCC. Не инвертирует. Есть Ioff, входы до 5,5 В. На P1 — граница `+3V3_FIELD` |
+| [SN74LVC74A](https://www.ti.com/lit/ds/symlink/sn74lvc74a.pdf) | PW-14. 1 /1CLR, 2 1D, 3 1CLK по нарастанию, 4 /1PRE, 5 1Q, 6 /1Q, 7 GND, 8 /2Q, 9 2Q, 10 /2PRE, 11 2CLK, 12 2D, 13 /2CLR, 14 VCC. Фронт на входе не медленнее 10 нс/В |
+| [SN74LVC2G17](https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf) | DBV/DCK-6. 1 1A, 2 GND, 3 2A, 4 2Y, 5 VCC, 6 1Y. Триггеры Шмитта, Ioff, входы до 5,5 В |
+| [SN74LVC1G08](https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf) | DBV/DCK-5. 1 A, 2 B, 3 GND, 4 Y, 5 VCC. Входы до 5,5 В |
+| [LM66200DRLR](https://www.ti.com/lit/gpn/LM66200) | DRL-8. 1 и 5 GND, 2 и 7 VOUT, 3 VIN1, 4 /ON, 6 VIN2, 8 ST. До 5,5 В, 2,5 А, до 59 мОм при 3,3 В и 105 °C, переключение около 6 мкс |
 | [SN74LVC1G11](https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf), табл. 4-1 | 1 A, 2 GND, 3 B, 4 Y, 5 VCC, 6 C |
-| [SN74LVC1G123DCTR](https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf), табл. 4-1 | DCT-8. 1 A по спаду, 2 B по нарастанию, 3 /CLR, 4 GND, 5 Q, 6 Cext, 7 Rext/Cext, 8 VCC. Снятие /CLR при A=0 и B=1 может запустить импульс. Выдержка до 2,8 с не подтверждена |
+| [SN74LVC1G123DCTR](https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf), табл. 4-1 | DCT-8. 1 A по спаду, 2 B по нарастанию, 3 /CLR, 4 GND, 5 Q, 6 Cext, 7 Rext/Cext, 8 VCC. Снятие /CLR при A=0 и B=1 запускает импульс, поэтому сброс формирователя снимает [IB_READY](P1_CALC.md#former). Выдержка до 2,8 с не подтверждена |
 | [TLV803EA30DBZR](https://www.ti.com/lit/ds/symlink/tlv803e.pdf), табл. 6-1, с. 26 | Обычный DBZ без индексов R/V перед DBZ. 1 GND, 2 /RESET открытый сток, 3 VDD. Номинальные 3,08 В и 200 мс. Проверить допуск шины и гистерезис. Суффиксы RDBZ и VDBZ меняют нумерацию |
-| [TPS3808G01DBVR](https://www.ti.com/lit/ds/symlink/tps3808.pdf), контроль 24 В | SOT-23-6. 1 /RESET открытый сток · 2 GND · 3 /MR · 4 CT · 5 SENSE · 6 VDD. 0,405 В ±2 %, гистерезис до 3 %, SENSE до 6,5 В. CT на питание через 40–200 кОм: 180–420 мс; свободный CT: 12–28 мс, не применять |
+| [TPS3808G01DBVR](https://www.ti.com/lit/ds/symlink/tps3808.pdf), контроль 24 В | SOT-23-6. 1 /RESET открытый сток · 2 GND · 3 /MR · 4 CT · 5 SENSE · 6 VDD. 0,405 В ±2 %, гистерезис до 3 %, SENSE до 6,5 В. CT на питание через 40–200 кОм: 180–420 мс; свободный CT: 12–28 мс, не применять. RESET до 5 мА, 0,4 В при 1 мА. На P1 три экземпляра: 24 В, `+12V_WET`, `+5V_INT` |
 
 ## 7. Что осталось без паспортной привязки
 
 - Точные MPN и чертежи XP1, XPWR, XCELL, XDI, XDO, X485, X1W, XAI, XNTC, XAO, XUO, XSENS, USB-C, IDC 2×13, держателя батареи и кабеля внешней антенны. Сопоставить вид со стороны платы, ответной части и провода, ключ и первый контакт. Для XSENS пока задан только состав сигналов.
-- Преобразователи, включая внешний 24→5 В ≥3 А и его EN, питание USB, ключ датчиков, инверторы, буфер Шмитта с Ioff, ОУ входов, защита аналоговых линий, мост UART и тайминг WDT. Номера выводов конкретных замен до выбора не присваивать.
+- Преобразователи, включая внешний 24→5 В ≥3 А и его EN, питание USB, диоды, накопители и импульсные резисторы клемм, TL431, NPN, инверторы, буфер Шмитта с Ioff, ОУ входов, защита аналоговых линий, мост UART и тайминг WDT. Номера выводов конкретных замен до выбора не присваивать.
 - Уточнить HAT, паспортные номера и полярность клемм полевых устройств, карту регистров DA110, настройки CWT, пределы катушек и кабелей. Для датчиков действует [NFUNC-001](../requirements/NFUNC-001.md). Испытания — [ACCEPTANCE](../tests/ACCEPTANCE.md).
 - При переходе к САПР для каждого корпуса сопоставить контакт из паспорта, номер в символе, площадку, имя сети, ответный контакт и состояние в DNP. По экспортированным цепям проверить все питания, NC и площадки. Сейчас такой проверки нет.
 
