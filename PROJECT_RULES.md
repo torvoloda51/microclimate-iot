@@ -66,6 +66,8 @@ microclimate-iot/
 | Спецификация платы | `docs/hardware/<PLATE>_SPECS.md` | `docs/hardware/P1_SPECS.md` |
 | Расчёты и обоснования | `docs/hardware/<PLATE>_CALC.md` | `docs/hardware/P1_CALC.md` |
 | Требования к BOM | внутри `docs/hardware/<PLATE>_SPECS.md` раздел "Требования к BOM" | — |
+| Паспорта и распиновка | `docs/hardware/DATASHEETS.md` | — |
+| Матрица портов | `docs/hardware/PORTS_MATRIX.md` | — |
 | Схема KiCad | `hardware/<PLATE>/` | `hardware/SGR.CPU/SGR.CPU.kicad_sch` |
 
 ### bom-selector
@@ -73,6 +75,7 @@ microclimate-iot/
 |---|---|---|
 | Спецификация компонентов | `docs/BOM/<PLATE>_BOM.md` | `docs/BOM/P1_BOM.md` |
 | Сравнение поставщиков | `docs/BOM/<PLATE>_VENDORS.md` | `docs/BOM/P1_VENDORS.md` |
+| Каталог датчиков | `docs/sensors/<SCENARIO>_SENSORS.md` | `docs/sensors/GARDEN_SENSORS.md` |
 
 ### engineering-auditor
 | Задача | Путь | Пример имени |
