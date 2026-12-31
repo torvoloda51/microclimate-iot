@@ -1,13 +1,13 @@
 # P2_BOM · Спецификация платы P2 (SGR.OPT) — ревизия 6
 
-Задания [BOM-01](https://www.google.com/search?q=..%2FDECISION_LOG.md%23bom-01), [BOM-02](https://www.google.com/search?q=..%2FDECISION_LOG.md%23tasks), раздел 5 [задания подборщику BOM](https://www.google.com/search?q=..%2FDECISION_LOG.md%23bom-task); основания `DEC-037`, [P2\_SPECS.md](https://www.google.com/search?q=..%2Fhardware%2FP2_SPECS.md), [AUDIT-004](https://www.google.com/search?q=..%2FAUDIT%2FAUDIT-004.md) (`A-37`). **Ревизия 6 от 31.12.2026** (правки строго по разделу 5: буферы на шлейфе **`J_IB` только с `Ioff`**, `TPS3808G01DBVR` переведён в **«не ставить»**, синхронизированы ссылки/ревизии/цены с [P1\_BOM рев. 7](https://www.google.com/search?q=P1_BOM.md), исправлены все ссылки на относительные, добавлены примечания по `MCP4822`, `LM358B`, `AD5412`; история ревизий 1–5 сохранена ниже). Закупку этот файл не разрешает.
+Задания [BOM-01](../DECISION_LOG.md#bom-01), [BOM-02](../DECISION_LOG.md#tasks), раздел 5 [задания подборщику BOM](../DECISION_LOG.md#bom-task); основания `DEC-037`, [P2\_SPECS.md](../hardware/P2_SPECS.md), [AUDIT-004](../AUDIT/AUDIT-004.md) (`A-37`). **Ревизия 6 от 31.12.2026** (правки строго по разделу 5: буферы на шлейфе **`J_IB` только с `Ioff`**, `TPS3808G01DBVR` переведён в **«не ставить»**, синхронизированы ссылки/ревизии/цены с [P1\_BOM рев. 7](P1_BOM.md), исправлены все ссылки на относительные, добавлены примечания по `MCP4822`, `LM358B`, `AD5412`; история ревизий 1–5 сохранена ниже). Закупку этот файл не разрешает.
 
 ## Вывод (ревизия 6 · 31.12.2026)
 
 - **Правки раздела 5 `#bom-task`:**
   1. **Буферы шлейфа `J_IB` строго с `Ioff` (`A-37`):** `SN74LVC125A` **не имеет `Ioff`** — заменить на **`SN74LVC2G125`** (`chipdip.ru` `9000549137` — 24 ₽) и/или **`SN74LVC244A`** (`chipdip.ru` `9000075469` — 23 ₽). Серии `74HC` и `74LV` не подходят.
   2. **`B2-16` (`TPS3808G01DBVR`):** переведён в статус **«не ставить»** (в `P2_SPECS.md` указан только супервизор `3,3 В`; если схема потребует `24V_OK` — отдельное решение `circuit-engineer`).
-  3. **Синхронизация с [P1\_BOM рев. 7](https://www.google.com/search?q=P1_BOM.md):** обновлены ссылки, `B2-02` (`TPS4H000AQPWPRQ1`: `chipdip.ru` `8068810958` — **370 ₽**, **MOQ 26 шт.**, срок **5 нед.**), `B2-05` (`TCA9539PWR` / доп. замена `PCA9539PW,118` `chipdip.ru` `8061805350`, не UMW и не `PCA9539R`!), `B2-15` (`SMAJ33CA` UMW: розничная цена **8 ₽**, `2 656 шт.`).
+  3. **Синхронизация с [P1\_BOM рев. 7](P1_BOM.md):** обновлены ссылки, `B2-02` (`TPS4H000AQPWPRQ1`: `chipdip.ru` `8068810958` — **370 ₽**, **MOQ 26 шт.**, срок **5 нед.**), `B2-05` (`TCA9539PWR` / доп. замена `PCA9539PW,118` `chipdip.ru` `8061805350`, не UMW и не `PCA9539R`!), `B2-15` (`SMAJ33CA` UMW: розничная цена **8 ₽**, `2 656 шт.`).
   4. **Примечания по `AO/UO`:** свежая цена `MCP4822-E/SN` на `chipdip.ru` (`9000352226`) — **300 ₽** (от 3 шт. — **240 ₽**); у `LM358BIDR` цена `rlocman` `54,80 ₽` **устарела (11.09.2026)**, на `chipdip.ru` не путать с `LM358BIDR-TUDI` (`8066068942`); для `AD5412AREZ-REEL7` (`1 130 ₽`, от 3 шт.) перед заказом проверить **форму отгрузки (отрезок ленты / cut-tape)**.
 - **Узел AO/UO, вариант A (по `AD5412` = 1 130 ₽):** **1 507,80 ₽/плату** (партия 5 шт. с `MCP4822` Платан `252 ₽` → `7 539,00 ₽`) или **1 495,80 ₽/плату** (партия 5 шт. с `MCP4822` `chipdip.ru` `240 ₽` → **`7 479,00 ₽`**); при покупке 1 платы в розницу (`MCP4822` `300 ₽`) — **`1 555,80 ₽`** (без `TLP172AM`, `KIT-P`, буферов `A-02` и доставки).
 
@@ -23,11 +23,11 @@
 | B2-05 | TI `TCA9539PWR` *(доп.: `PCA9539PWR`, `PCA9539PW,118`)* | TSSOP-24 | I²C `0x75`: `P00–P07` (`DO1–DO8`), `P10–P17` (раздельные `ST` кан. 1–8) | 1 | Да | 1,65–5,5 В, `/RESET` (выв. 3), входы при старте. **Не UMW и не `PCA9539R`!** | TI `SCPS202C` |
 | B2-06 | TI `TCA9555PWR` | TSSOP-24 | I²C `0x21`: `P00–P06` (`DI1–DI7`), `P07` (`P2_OUT_EN`), `P12` (`EFUSE_FLT_N`); остальное резерв | 1 | Да | 16-бит I/O без `/RESET` (выв. 3 — `A2`) | TI / `chipdip.ru`, `P2_SPECS.md` |
 | B2-15 | `SMAJ33CA` (UMW) | SMA | Двунаправл. TVS ввода 24 В | 1 | Да | Запросить PDF UMW, сверить `V_C` (`53,3 В` при `7,5 А`) | `chipdip.ru` `9001169250` |
-| **B2-16** | TI `TPS3808G01DBVR` | SOT-23-6 | Супервизор 24 В (`24V_OK`) | **0** | **Не ставить** | **Переведён в «не ставить» (раздел 5 `#bom-task`).** В `P2_SPECS.md` указан только супервизор `3,3 В`. Не путать с `XBLW` | [P1\_BOM рев. 7](https://www.google.com/search?q=P1_BOM.md) |
-| U-DAC | Microchip `MCP4822-E/SN` | SOIC-8 | `P2.AO1`, `P2.AO2` | 1 | Да | SPI по шлейфу от P1, 3,3 В; −40…+125 °C | [DS](https://www.google.com/search?q=https%3A%2F%2Fww1.microchip.com%2Fdownloads%2Fen%2FDeviceDoc%2F20002249B.pdf) |
-| U-AMP | TI `LM358BIDR` | SOIC-8 | Усилитель AO | 1 | Да | 3…36 В; −40…+85 °C. **Не путать с `LM358BIDR-TUDI`** | [DS](https://www.google.com/search?q=https%3A%2F%2Fwww.ti.com%2Flit%2Fds%2Fsymlink%2Flm358b.pdf) |
-| U-UO (B2-08) | ADI `AD5412AREZ-REEL7` | TSSOP-24 EP | `P2.UO1` | 1 | Да | SPI по шлейфу; AVDD 10,8…40 В; термопад с vias; гейтирование `SCLK`/`SDO` | [DS](https://www.google.com/search?q=https%3A%2F%2Fwww.analog.com%2Fmedia%2Fen%2Ftechnical-documentation%2Fdata-sheets%2Fad5412_5422.pdf) |
-| **BUF-JIB** | **TI `SN74LVC2G125DCUR` / `SN74LVC244APWR`** | VSSOP-8 / TSSOP-20 | Буферы всех сигналов шлейфа `J_IB` (`A-37`) | по схеме | Да | **`Ioff` обязателен!** `SN74LVC125A` **не имеет `Ioff` — заменить**. `74HC`/`74LV` не подходят | [P1\_BOM рев. 7](https://www.google.com/search?q=P1_BOM.md) |
+| **B2-16** | TI `TPS3808G01DBVR` | SOT-23-6 | Супервизор 24 В (`24V_OK`) | **0** | **Не ставить** | **Переведён в «не ставить» (раздел 5 `#bom-task`).** В `P2_SPECS.md` указан только супервизор `3,3 В`. Не путать с `XBLW` | [P1\_BOM рев. 7](P1_BOM.md) |
+| U-DAC | Microchip `MCP4822-E/SN` | SOIC-8 | `P2.AO1`, `P2.AO2` | 1 | Да | SPI по шлейфу от P1, 3,3 В; −40…+125 °C | [DS](https://ww1.microchip.com/downloads/en/DeviceDoc/20002249B.pdf) |
+| U-AMP | TI `LM358BIDR` | SOIC-8 | Усилитель AO | 1 | Да | 3…36 В; −40…+85 °C. **Не путать с `LM358BIDR-TUDI`** | [DS](https://www.ti.com/lit/ds/symlink/lm358b.pdf) |
+| U-UO (B2-08) | ADI `AD5412AREZ-REEL7` | TSSOP-24 EP | `P2.UO1` | 1 | Да | SPI по шлейфу; AVDD 10,8…40 В; термопад с vias; гейтирование `SCLK`/`SDO` | [DS](https://www.analog.com/media/en/technical-documentation/data-sheets/ad5412_5422.pdf) |
+| **BUF-JIB** | **TI `SN74LVC2G125DCUR` / `SN74LVC244APWR`** | VSSOP-8 / TSSOP-20 | Буферы всех сигналов шлейфа `J_IB` (`A-37`) | по схеме | Да | **`Ioff` обязателен!** `SN74LVC125A` **не имеет `Ioff` — заменить**. `74HC`/`74LV` не подходят | [P1\_BOM рев. 7](P1_BOM.md) |
 | J-AO | `KF350-2P` / `MF350-3.50-02P` | Шаг 3,5 мм | `AO1`, `AO2` | 2 | Да | Чертёж и температуру (`≥ 0…+70 °C`) уточнить | `OPEN` |
 | J-UO | `KF350-3P` | Шаг 3,5 мм | `VOUT`, `IOUT`, `AGND` | 1 | Да | То же | `OPEN` |
 | P2-REST | `MCP3208`, `REF3030`, buck 3,3 В/12 В, `74LVC14` ×2, супервизор 3,3 В, клеммы | — | Остальная схема P2 | 1 набор | Да | Достаточно класса `0…+70 °C` (электролиты `105 °C`) | `P2_SPECS.md` |
@@ -35,7 +35,7 @@
 
 ## Закупочная таблица · доля P2 (рев. 6 · 31.12.2026)
 
-*Заказывать одной строкой вместе с P1 (см. [P1\_BOM.md рев. 7](https://www.google.com/search?q=P1_BOM.md)).*
+*Заказывать одной строкой вместе с P1 (см. [P1\_BOM.md рев. 7](P1_BOM.md)).*
 
 | ID | Продавец, SKU | Цена, ₽/шт. | Доля на 1 × P2 | Сумма доли 1 × P2, ₽ | Остаток и срок (31.12.2026) | Примечание |
 |---|---|---:|---:|---:|---|---|
@@ -53,11 +53,11 @@
 
 | ID | Продавец, SKU | Цена, ₽/шт. (дата) | К заказу (5 плат) | Сумма, ₽ | Остаток | Срок | Примечание |
 |---|---|---:|---:|---:|---|---|---|
-| U-DAC | [chipdip.ru, 9000352226](https://www.google.com/search?q=https%3A%2F%2Fwww.chipdip.ru%2Fproduct%2Fmcp4822-e-sn-12-bit-resistor-string-microchip-9000352226) *(альт. [Платан, 2017302195](https://www.google.com/search?q=https%3A%2F%2Fwww.platan.ru%2Fcgi-bin%2Fqwery.pl%2Fid%3D2017302195))* | **240,00** *(от 3 шт.; розн. 300 ₽)* (31.12.2026) *(Платан: 252,00 от 29.12.2026)* | 5 | **1 200,00** *(1 260,00)* | 182 (Платан: 170) | В наличии | Обновлено 31.12.2026 |
-| U-AMP | [rlocman](https://www.google.com/search?q=https%3A%2F%2Fwww.rlocman.ru%2Fcomp%2Fshop.html%3Fq%3DLM358) | 54,80 (**11.09.2026 — устарела!**) | 5 | 274,00 | 385 | 5–10 дн. | **Запросить свежую цену**; не брать `LM358BIDR-TUDI` |
+| U-DAC | [chipdip.ru, 9000352226](https://www.chipdip.ru/product/mcp4822-e-sn-12-bit-resistor-string-microchip-9000352226) *(альт. [Платан, 2017302195](https://www.platan.ru/cgi-bin/qwery.pl/id=2017302195))* | **240,00** *(от 3 шт.; розн. 300 ₽)* (31.12.2026) *(Платан: 252,00 от 29.12.2026)* | 5 | **1 200,00** *(1 260,00)* | 182 (Платан: 170) | В наличии | Обновлено 31.12.2026 |
+| U-AMP | [rlocman](https://www.rlocman.ru/comp/shop.html?q=LM358) | 54,80 (**11.09.2026 — устарела!**) | 5 | 274,00 | 385 | 5–10 дн. | **Запросить свежую цену**; не брать `LM358BIDR-TUDI` |
 | U-UO | `chipdip.ru`, `8002076825` | 1 130,00 (30.12.2026) | 5 | 5 650,00 | 259 | Уточнить | Проверить **cut-tape / отрезок ленты** |
-| J-AO | [Voltiq](https://www.google.com/search?q=https%3A%2F%2Fvoltiq.ru%2Fshop%2Fmf350-3-50-02p-block-terminal-connector%2F) | 29,00 (29.12.2026) | 10 | 290,00 | 148 | Уточнить | Рев. 1 |
-| J-UO | [AVRobot, 7608](https://www.google.com/search?q=https%3A%2F%2Fwww.avrobot.ru%2Fproduct_info.php%3Fproducts_id%3D7608) | 13,00 (29.12.2026) | 5 | 65,00 | 287 | Уточнить | Рев. 1 |
+| J-AO | [Voltiq](https://voltiq.ru/shop/mf350-3-50-02p-block-terminal-connector/) | 29,00 (29.12.2026) | 10 | 290,00 | 148 | Уточнить | Рев. 1 |
+| J-UO | [AVRobot, 7608](https://www.avrobot.ru/product_info.php?products_id=7608) | 13,00 (29.12.2026) | 5 | 65,00 | 287 | Уточнить | Рев. 1 |
 | **Итого узел AO/UO на 5 плат P2** | | | | **7 479,00** *(7 539,00 с Платаном)* | | | *(без `TLP172AM`, `BUF-JIB`, `KIT-P`, доставки)* |
 
 ## Сравнение вариантов AO/UO на P2

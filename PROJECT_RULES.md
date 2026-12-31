@@ -31,7 +31,8 @@ microclimate-iot/
 │   ├── AUDIT/                   # Отчёты проверок (от engineering-auditor)
 │   │   └── AUDIT-NNN.md         # Отчёт аудита
 │   ├── tests/                   # Критерии приёмки
-│   │   └── ACCEPTANCE.md        # План приёмки системы
+│   │   ├── ACCEPTANCE.md        # План приёмки системы
+│   │   └── PROTO-NNN.md         # Протокол стенда или испытания (от firmware)
 │   └── DECISION_LOG.md          # Единый реестр решений и открытых вопросов
 ├── hardware/                    # KiCad проекты (от circuit-engineer)
 │   ├── SGR.CPU/
@@ -59,6 +60,7 @@ microclimate-iot/
 | Нефункциональное требование | `docs/requirements/NFUNC-NNN.md` | `docs/requirements/NFUNC-001.md` |
 | Обновление Decision Log | `docs/DECISION_LOG.md` | — |
 | База решений | `docs/DECISION_BASE.md` | — |
+| План приёмки | `docs/tests/ACCEPTANCE.md` | — |
 
 ### circuit-engineer
 | Задача | Путь | Пример имени |
@@ -83,6 +85,16 @@ microclimate-iot/
 | Отчёт аудита | `docs/AUDIT/AUDIT-NNN.md` | `docs/AUDIT/AUDIT-001.md` |
 | Замечание к конкретному файлу | внутри `docs/AUDIT/AUDIT-NNN.md` таблица "Замечания" | — |
 
+### firmware
+| Задача | Путь | Пример имени |
+|---|---|---|
+| Проект ESP-IDF и точка входа | `firmware/main/` | `firmware/main/app_main.c` |
+| Компонент | `firmware/components/<имя>/` | `firmware/components/irrigation/` |
+| Тесты логики на компьютере | `firmware/tests/` | `firmware/tests/test_irrigation.c` |
+| Настройки сборки | `firmware/sdkconfig.defaults`, `firmware/CMakeLists.txt` | — |
+| Протокол стенда или испытания | `docs/tests/PROTO-NNN.md` | `docs/tests/PROTO-001.md` |
+| Статус проверки | `docs/tests/ACCEPTANCE.md`, только столбец «Статус» | — |
+
 ### Правила именования
 - `NNN` — трёхзначный номер по порядку (001, 002, 003…)
 - `<PLATE>` — имя платы: P1, P2, PWR, DRIVE
@@ -93,7 +105,7 @@ microclimate-iot/
 ## Границы ответственности ролей
 
 ### system-architect
-**Владеет:** docs/requirements/, docs/architecture/, docs/interfaces/
+**Владеет:** docs/requirements/, docs/architecture/, docs/interfaces/, docs/tests/ACCEPTANCE.md, docs/DECISION_BASE.md
 **Создаёт:** ADR, обзор системы, контракты интерфейсов, требования
 **Не трогает:** hardware/, firmware/, docs/hardware/, docs/BOM/
 **Отвечает за:** целостность системы, отсутствие противоречий между модулями
@@ -115,6 +127,17 @@ microclimate-iot/
 **Создаёт:** отчёты о проверках, замечания
 **Не трогает:** ничего из исходников (только читает все файлы)
 **Отвечает за:** поиск ошибок на стыках между ролями
+
+### firmware
+**Владеет:** firmware/, docs/tests/PROTO-NNN.md
+**Создаёт:** код ESP-IDF ([ADR-009](docs/architecture/ADR-009.md)), тесты логики, протоколы стенда и испытаний
+**Не трогает:** hardware/, docs/architecture/, docs/requirements/, docs/interfaces/, docs/hardware/, docs/BOM/, docs/AUDIT/. В ACCEPTANCE.md меняет только столбец «Статус»
+**Отвечает за:** соответствие кода требованиям FUNC, ADR и разделу «Требования к прошивке» в P1_SPECS.md; закрытие кранов и запрет выходов при любой ошибке
+**Обязательно:**
+- логика полива — отдельный компонент без обращений к железу, проверяется тестами на компьютере
+- числа и пороги брать из docs/, в коде рядом указывать документ. Значения нет в docs/ — вопрос OPEN в DECISION_LOG.md, а не своё число
+- статус «ДА» ставить только со ссылкой на протокол: дата, номер платы, версия прошивки, приборы, результат
+- пароли, токены и номера телефонов в репозиторий не записывать
 
 ## Правила создания документов
 
@@ -162,7 +185,7 @@ microclimate-iot/
 
 ## Правила взаимодействия ролей
 
-1. **Последовательность:** architect → circuit-engineer → bom-selector → auditor
+1. **Последовательность:** architect → circuit-engineer → bom-selector → auditor. firmware работает параллельно: стенд и логика — сразу после требований, код платы — после допуска схемы
 2. **Передача контекста:** каждая роль читает документы предыдущих через @file
 3. **Запрет на правку чужих файлов:** circuit-engineer не меняет ADR, bom-selector не меняет схему
 4. **Разрешение конфликтов:** если роль нашла ошибку в документе предыдущей — создаёт замечание в docs/AUDIT/, не правит сама
@@ -175,6 +198,7 @@ microclimate-iot/
    - system-architect создаёт OPEN-XX при выявлении открытого вопроса
    - system-architect меняет OPEN → DECIDED при создании ADR
    - circuit-engineer меняет DECIDED → IMPLEMENTED при внесении в схему
+   - firmware меняет DECIDED → IMPLEMENTED для решений о логике, когда код внесён и тест пройден
    - engineering-auditor меняет IMPLEMENTED → REVIEWED после проверки
 3. **Формат обновления:** одна строка в таблице, не удалять старые записи.
 4. **Проверка перед началом работы:** каждая роль читает docs/DECISION_LOG.md и смотрит статус своих вопросов.
