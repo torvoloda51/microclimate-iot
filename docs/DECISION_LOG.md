@@ -8,25 +8,25 @@
 - **DECIDED** — решение принято, см. ссылку на ADR или базу решений
 - **IMPLEMENTED** — решение внедрено в схему/код/BOM
 - **REVIEWED** — проверено аудитором, замечаний нет
-- Содержание решений — в [DECISION_BASE](DECISION_BASE.md) и ADR. Здесь только статус, ссылка, задания ролям и ответы владельца.
+- Содержание решений — в [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) и ADR. Здесь только статус, ссылка, задания ролям и ответы владельца.
 
 ## Открытые вопросы (OPEN)
 
 | ID | Вопрос | Приоритет | Ответственный | Ссылка | Дата создания | Дедлайн |
 |---|---|---|---|---|---|---|
-| PWR-03 | Тип, ёмкость АКБ, инвертор 230 В под цель ≥ 8 ч (`ADR-010`). **OPEN** | High | circuit-engineer | [DECISION\_BASE](DECISION_BASE.md) · [PWR_CALC](hardware/PWR_CALC.md) | 2026-12-27 | — |
-| DRIVE-01 | Выбор приводов/доводчиков форточек | High | bom-selector | [GREENHOUSE\_SENSORS](sensors/GREENHOUSE_SENSORS.md) | 2026-12-27 | — |
-| BOM-01 | Подбор узла 2 AO + 1 UO на P1 и P2 (**ЧАСТИЧНО ОБНОВЛЕНО 30.12.2026**: последний пересчёт цены в `рев. 2` — `AD5412` 1 130 ₽; в `рев. 3–4` файлов `P1_BOM`/`P2_BOM` исправлен корпус `TLP172AM` на `SO6 11-4M1S` и диапазон `0…+70 °C`) | High | bom-selector | [Задание](#bom-01) · [P1_BOM](BOM/P1_BOM.md) · [P2_BOM](BOM/P2_BOM.md) (рев. 5) | 2026-12-29 | — |
-| DEC-034 | Согласование скоростей RS-485 и мост `SPI → 2× UART` | Medium | circuit-engineer | [MODBUS](interfaces/MODBUS.md) · [ADR-007](architecture/ADR-007.md) | 2026-12-27 | — |
-| LOGIC-02 | Обычный режим теплицы | Medium | system-architect | [FUNC-006](requirements/FUNC-006.md) | 2026-12-29 | до схемы P2 |
-| LOGIC-03 | Обычный режим отопления и твердотопливный котёл | Medium | system-architect | [FUNC-007](requirements/FUNC-007.md) | 2026-12-29 | до этапа «Отопление» |
-| BOM-03 | Датчик давления воды не 4–20 мА (`DA110-10-RS` / `06-RS`, альт. `ОВЕН ПД100И-1х3-R`; запросить карту регистров Modbus) | Low | bom-selector | [FUNC-005](requirements/FUNC-005.md) · [P1_BOM](BOM/P1_BOM.md) | 2026-12-29 | — |
-| NET-01 | Сервис контроля связи | Medium | владелец | [ADR-011](architecture/ADR-011.md) | 2026-12-29 | — |
-| BOM-02 | Состав P1, рев. 6 от 31.12.2026. Срок, остаток и минимальная партия больше не критерий (`DEC-051`): нужен точный артикул, который продаётся в РФ. Остаток — [задание 31.12](#task-3112) | High | bom-selector | [P1_BOM](BOM/P1_BOM.md) · [P1_VENDORS](BOM/P1_VENDORS.md) · [что меняется](hardware/P1_SPECS.md#qty3112) | 2026-12-29 | — |
-| HW-05 | **OPEN.** 31.12.2026 внесены исправления по [AUDIT-004](AUDIT/AUDIT-004.md), часть A-51 ждёт архитектора. Допуск к схеме P1 — после [повторной проверки](#task-3112) | High | circuit-engineer | [P1_CALC](hardware/P1_CALC.md) · [P1_SPECS](hardware/P1_SPECS.md#rev3112) | 2026-12-29 | до схемы P1 |
-| HW-06 | **OPEN.** 31.12.2026 F1 переведён на `+12V_SENS` во всех местах `PWR_CALC`, заданы контакты и перемычка DI1. Осталось: тип выхода образца и F-01 на 30 м | High | circuit-engineer | [ADR-005](architecture/ADR-005.md) · [P1_CALC](hardware/P1_CALC.md) · [PWR_CALC](hardware/PWR_CALC.md) | 2026-12-30 | до схемы P1 |
-| FW-02 | Стенд B-01…B-06 (`ESP32-S3` + `W5500`, `XCELL`/`A7670E`) | High | firmware | [ACCEPTANCE](tests/ACCEPTANCE.md) | 2026-12-29 | — |
-| AUD-01 | **OPEN.** 30.12.2026 проверены A-42…A-50, HW-06 и прежние замечания на `3292cae`. [Итог проверки](#review-004). Повторить после устранения блокирующих замечаний | High | engineering-auditor | [AUDIT-002](AUDIT/AUDIT-002.md) · [AUDIT-003](AUDIT/AUDIT-003.md) · [AUDIT-004](AUDIT/AUDIT-004.md) · [таблица](#gate-check) | 2026-12-29 | до схемы P1 |
+| PWR-03 | Тип, ёмкость АКБ, инвертор 230 В под цель ≥ 8 ч (`ADR-010`). **OPEN** | High | circuit-engineer | [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) · [PWR\_CALC](https://www.google.com/search?q=hardware%2FPWR_CALC.md) | 2026-12-27 | — |
+| DRIVE-01 | Выбор приводов/доводчиков форточек | High | bom-selector | [GREENHOUSE\_SENSORS](https://www.google.com/search?q=sensors%2FGREENHOUSE_SENSORS.md) | 2026-12-27 | — |
+| BOM-01 | Подбор узла 2 AO + 1 UO на P1 и P2 (**ЧАСТИЧНО ОБНОВЛЕНО 30.12.2026**: последний пересчёт цены в `рев. 2` — `AD5412` 1 130 ₽; в `рев. 3–4` файлов `P1_BOM`/`P2_BOM` исправлен корпус `TLP172AM` на `SO6 11-4M1S` и диапазон `0…+70 °C`) | High | bom-selector | [Задание](#bom-01) · [P1\_BOM](https://www.google.com/search?q=BOM%2FP1_BOM.md) · [P2\_BOM](https://www.google.com/search?q=BOM%2FP2_BOM.md) (рев. 5) | 2026-12-29 | — |
+| DEC-034 | Согласование скоростей RS-485 и мост `SPI → 2× UART` | Medium | circuit-engineer | [MODBUS](https://www.google.com/search?q=interfaces%2FMODBUS.md) · [ADR-007](https://www.google.com/search?q=architecture%2FADR-007.md) | 2026-12-27 | — |
+| LOGIC-02 | Обычный режим теплицы | Medium | system-architect | [FUNC-006](https://www.google.com/search?q=requirements%2FFUNC-006.md) | 2026-12-29 | до схемы P2 |
+| LOGIC-03 | Обычный режим отопления и твердотопливный котёл | Medium | system-architect | [FUNC-007](https://www.google.com/search?q=requirements%2FFUNC-007.md) | 2026-12-29 | до этапа «Отопление» |
+| BOM-03 | Датчик давления воды не 4–20 мА (`DA110-10-RS` / `06-RS`, альт. `ОВЕН ПД100И-1х3-R`; запросить карту регистров Modbus) | Low | bom-selector | [FUNC-005](https://www.google.com/search?q=requirements%2FFUNC-005.md) · [P1\_BOM](https://www.google.com/search?q=BOM%2FP1_BOM.md) | 2026-12-29 | — |
+| NET-01 | Сервис контроля связи | Medium | владелец | [ADR-011](https://www.google.com/search?q=architecture%2FADR-011.md) | 2026-12-29 | — |
+| BOM-02 | Состав P1, **рев. 7 от 31.12.2026** (изменения `qty3112`, таблица замен `subst`, DNP 1-Wire и 5 В по `DEC-050`, `Finder 40.52.9.021.0000`, кандидат датчика t° RS-485, исправлены ссылки в BOM и `docs/sensors/` и «250 мкм»). Осталось подтвердить `OPEN`-цены, график реле при +70 °C и карту регистров датчика t° | High | bom-selector | [P1\_BOM](https://www.google.com/search?q=BOM%2FP1_BOM.md) · [P1\_VENDORS](https://www.google.com/search?q=BOM%2FP1_VENDORS.md) · [что меняется](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23qty3112) | 2026-12-29 | — |
+| HW-05 | **OPEN.** 31.12.2026 внесены исправления по [AUDIT-004](https://www.google.com/search?q=AUDIT%2FAUDIT-004.md), часть A-51 ждёт архитектора. Допуск к схеме P1 — после [повторной проверки](#task-3112) | High | circuit-engineer | [P1\_CALC](https://www.google.com/search?q=hardware%2FP1_CALC.md) · [P1\_SPECS](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23rev3112) | 2026-12-29 | до схемы P1 |
+| HW-06 | **OPEN.** 31.12.2026 F1 переведён на `+12V_SENS` во всех местах `PWR_CALC`, заданы контакты и перемычка DI1. Осталось: тип выхода образца и F-01 на 30 м | High | circuit-engineer | [ADR-005](https://www.google.com/search?q=architecture%2FADR-005.md) · [P1\_CALC](https://www.google.com/search?q=hardware%2FP1_CALC.md) · [PWR\_CALC](https://www.google.com/search?q=hardware%2FPWR_CALC.md) | 2026-12-30 | до схемы P1 |
+| FW-02 | Стенд B-01…B-06 (`ESP32-S3` + `W5500`, `XCELL`/`A7670E`) | High | firmware | [ACCEPTANCE](https://www.google.com/search?q=tests%2FACCEPTANCE.md) | 2026-12-29 | — |
+| AUD-01 | **OPEN.** 30.12.2026 проверены A-42…A-50, HW-06 и прежние замечания на `3292cae`. [Итог проверки](#review-004). Повторить после устранения блокирующих замечаний | High | engineering-auditor | [AUDIT-002](https://www.google.com/search?q=AUDIT%2FAUDIT-002.md) · [AUDIT-003](https://www.google.com/search?q=AUDIT%2FAUDIT-003.md) · [AUDIT-004](https://www.google.com/search?q=AUDIT%2FAUDIT-004.md) · [таблица](#gate-check) | 2026-12-29 | до схемы P1 |
 
 **Закрыты и перенесены в таблицу решений ниже:** `ARCH-01`, `ARCH-02`, `ARCH-03`, `ARCH-04`, `ARCH-05`, `HW-01`, `HW-02`, `HW-03`, `PWR-01`, `PWR-02`, `FW-01`, `ARCH-06`, `ARCH-07`, `ARCH-08`, `ARCH-09`, `HW-04`, `LOGIC-01`, `DEC-041`, `PWR-04`.
 
@@ -34,58 +34,58 @@
 
 | ID | Решение | Статус | Ссылка | Дата принятия | Внедрено в |
 |---|---|---|---|---|---|
-| ARCH-01 | MCU P1: ESP32-S3-WROOM-1U-N16R2 | DECIDED | [ADR-001](architecture/ADR-001.md) | 2026-12-26 | `P1_BOM` (рев. 2–5) |
-| ARCH-07 | **Обновлено 30.12.2026:** внутри шкафа **`0…+70 °C`** (прежде −10…+70 °C), датчики снаружи макс. +50 °C | DECIDED | [ADR-002](architecture/ADR-002.md) · [NFUNC-001](requirements/NFUNC-001.md) | 2026-12-26 / 2026-12-30 | `P1_BOM`, `P2_BOM` (рев. 4–5) |
-| ARCH-02 | P2 без своего МК | DECIDED | [ADR-003](architecture/ADR-003.md) | 2026-12-26 | — |
-| ARCH-04 | Внешней телеметрии нет, локальный веб *(уведомления — `DEC-044`)* | DECIDED | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
-| ARCH-05 | Вся логика и часы в P1 | DECIDED | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
-| ARCH-06 | Интерфейсы датчиков до 30 м *(1-Wire до 16 м — `DEC-049`)* | DECIDED | [ADR-005](architecture/ADR-005.md) | 2026-12-26 | — |
-| ARCH-08 | Удалённого канала нет *(уведомления — `DEC-044`)* | DECIDED | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
-| ARCH-09 | RS-485: 2 нативных, расширение мостом до 4 | DECIDED | [ADR-005](architecture/ADR-005.md) · [ADR-007](architecture/ADR-007.md) | 2026-12-29 | — |
-| PWR-01 | АВР и батарея на SGR.PWR | DECIDED | [ADR-006](architecture/ADR-006.md) | 2026-12-26 | — |
-| PWR-02 | Шина 24 В | DECIDED | [ADR-006](architecture/ADR-006.md) | 2026-12-26 | — |
-| ARCH-03 | SGR.DRIVE отдельной платой, RS-485 Modbus RTU | DECIDED | [ADR-003](architecture/ADR-003.md) | 2026-12-26 | — |
-| DEC-011 | Fail-Safe (5А) | DECIDED | [ADR-007](architecture/ADR-007.md) · [FUNC-003](requirements/FUNC-003.md) | 2026-12-29 | — |
-| DEC-016 | Удалены ошибочные записи «УТВЕРЖДЕНО, проверено на стенде» | DECIDED | [GREENHOUSE\_SENSORS](sensors/GREENHOUSE_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-018 | Ethernet (W5500) на P1 всегда устанавливается | DECIDED | [DECISION\_BASE](DECISION_BASE.md) | 2026-12-27 | `P1_BOM` (рев. 2–5) |
-| DEC-023 | ~~Полная работа от АКБ 8 ч~~ Заменено `DEC-042` | ЗАМЕНЕНО | [ADR-010](architecture/ADR-010.md) | 2026-12-29 | — |
-| DEC-027 | Огород, теплица, отопление — отдельные сценарии | DECIDED | [DECISION\_BASE](DECISION_BASE.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-028 | Погодные датчики общие | DECIDED | [WEATHER\_SENSORS](sensors/weather_sensors.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-029 | Огород: 3 источника, 4 зоны, F1 | DECIDED | [GARDEN\_SENSORS](sensors/GARDEN_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-030 | Теплица (P1+P2) | DECIDED | [GREENHOUSE\_SENSORS](sensors/GREENHOUSE_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-031 | Отопление: 3 контура + ГВС | DECIDED | [HEATING\_SENSORS](sensors/HEATING_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-032 | P1: 9 DI | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) | 2026-12-29 | — |
-| DEC-033 | P2: 4 термовхода NTC | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) | 2026-12-29 | — |
-| DEC-035 | Стабилизированная ветвь 24 В DC на SGR.PWR | DECIDED | [PWR_CALC](hardware/PWR_CALC.md) | 2026-12-29 | — |
-| DEC-036 | P1 и P2 по 8 транзисторных DO | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) | 2026-12-29 | — |
-| DEC-037 | На P1 и P2 по 2 AO + 1 UO | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) | 2026-12-29 | `P1_BOM`, `P2_BOM` (рев. 2–5) |
-| DEC-038 | Питание 24 В звездой | DECIDED | [ADR-007](architecture/ADR-007.md) | 2026-12-29 | — |
-| DEC-039 | RS-485 на P1 | DECIDED | [ADR-007](architecture/ADR-007.md) | 2026-12-29 | — |
-| HW-01 | DI / DO (`2 × TPS4H000`) | DECIDED | [P1_SPECS](hardware/P1_SPECS.md) · [P1_CALC](hardware/P1_CALC.md) | 2026-12-29 | `P1_CALC.md#ilim` |
-| HW-02 | AI: MCP3208 + REF3030 | DECIDED | [P1_CALC](hardware/P1_CALC.md) | 2026-12-29 | — |
-| HW-03 | Fail-Safe аппаратный | DECIDED | [P1_SPECS](hardware/P1_SPECS.md) | 2026-12-29 | — |
-| HW-04 | AO/UO: MCP4822 + LM358B + AD5412 + оптореле | DECIDED | [P1_SPECS](hardware/P1_SPECS.md) | 2026-12-29 | `P1_BOM`, `P2_BOM` (рев. 2–5) |
-| ARCH-10 | ~~Статический `IB_OUT_EN`~~ Заменено `ARCH-12` | ЗАМЕНЕНО | [ADR-008](architecture/ADR-008.md) | 2026-12-29 | — |
-| ARCH-11 | Без 12 В/АЦП все 10 входов P1 недостоверны | DECIDED | [ADR-012](architecture/ADR-012.md) | 2026-12-30 | — |
-| ARCH-12 | Импульсное разрешение P2 (Y7, 0,6–1,5 с) | DECIDED | [ADR-013](architecture/ADR-013.md) | 2026-12-30 | — |
-| ARCH-13 | Классы клемм и стойкость 1 кВ / 42 Ом | DECIDED | [NFUNC-005](requirements/NFUNC-005.md) | 2026-12-30 | — |
-| PWR-05 | Ввод: 20,0–30,0 В, OVP 31–35 В, возврат ≤ 29,2 В, `24V_OK` | DECIDED | [ADR-006](architecture/ADR-006.md) | 2026-12-30 | `P1_BOM`, `P2_BOM` (рев. 5: `B2-01` + `B2-16` `TPS3808G01DBVR`) |
-| FW-01 | ESP-IDF (`idf.py`) | DECIDED | [ADR-009](architecture/ADR-009.md) | 2026-12-29 | — |
-| DEC-040 | АКБ 21,0–29,2 В | DECIDED | [ADR-006](architecture/ADR-006.md) | 2026-12-29 | — |
-| DEC-041 | DNP AO/UO и AI на P1 «Огород» | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) | 2026-12-29 | `P1_BOM` (рев. 2–5) |
-| DEC-042 | Аварийный режим АКБ ≥ 8 ч | DECIDED | [ADR-010](architecture/ADR-010.md) | 2026-12-29 | — |
-| DEC-043 | Последнее слово за пользователем | DECIDED | [NFUNC-004](requirements/NFUNC-004.md) | 2026-12-29 | — |
-| DEC-044 | SMS/Telegram + контроль молчания 1 ч / 15 мин | DECIDED | [ADR-011](architecture/ADR-011.md) | 2026-12-29 | `P1_BOM` (рев. 2–5) |
-| LOGIC-01 | Логика полива | DECIDED | [FUNC-005](requirements/FUNC-005.md) | 2026-12-29 | — |
-| PWR-04 | Вход `MAINS_OK` | DECIDED | [ADR-010](architecture/ADR-010.md) | 2026-12-29 | — |
-| DEC-045 | После пропажи питания: расписание продолжается, прерванный полив — нет, повтор на том же кране блокируется | DECIDED | [ADR-014](architecture/ADR-014.md) | 2026-12-30 | — |
-| DEC-046 | Бочка опустела во время полива: выбор пользователя, по умолчанию долить и продолжить | DECIDED | [FUNC-005](requirements/FUNC-005.md) | 2026-12-30 | — |
-| DEC-047 | Механический поплавковый клапан на доливе | DECIDED | [FUNC-005](requirements/FUNC-005.md) | 2026-12-30 | — |
-| DEC-048 | Протечка и авария насоса: контакт замкнут — норма | DECIDED | [FUNC-005](requirements/FUNC-005.md) | 2026-12-30 | — |
-| DEC-049 | Кабель до уличного датчика температуры (1-Wire) — не длиннее 16 м и не больше 850 пФ. *Для «Огорода» заменено `DEC-050`, действует только при монтаже узла 1-Wire* | DECIDED | [ADR-005](architecture/ADR-005.md) · [NFUNC-003](requirements/NFUNC-003.md) · [P1_CALC](hardware/P1_CALC.md#ow) | 2026-12-30 | — |
-| DEC-050 | Уличная температура в «Огороде» — датчик RS-485 на порту 1, до 30 м. Узел 1-Wire на плату не ставится | DECIDED | [P1_CALC](hardware/P1_CALC.md#ow) · [P1_SPECS](hardware/P1_SPECS.md#rev3112) | 2026-12-31 | — |
-| DEC-051 | Первая партия — **1 плата P1**. Детали покупает монтажник, который паяет плату. Наличие, срок и минимальная партия не важны, важно, что артикул продаётся в РФ | DECIDED | [Запрет замен](hardware/P1_SPECS.md#subst) | 2026-12-31 | — |
-| DEC-052 | Детали для подключения P2 монтируются на первой плате сразу | DECIDED | [P1_SPECS](hardware/P1_SPECS.md#rev3112) | 2026-12-31 | — |
+| ARCH-01 | MCU P1: ESP32-S3-WROOM-1U-N16R2 | DECIDED | [ADR-001](https://www.google.com/search?q=architecture%2FADR-001.md) | 2026-12-26 | `P1_BOM` (рев. 2–5) |
+| ARCH-07 | **Обновлено 30.12.2026:** внутри шкафа **`0…+70 °C`** (прежде −10…+70 °C), датчики снаружи макс. +50 °C | DECIDED | [ADR-002](https://www.google.com/search?q=architecture%2FADR-002.md) · [NFUNC-001](https://www.google.com/search?q=requirements%2FNFUNC-001.md) | 2026-12-26 / 2026-12-30 | `P1_BOM`, `P2_BOM` (рев. 4–5) |
+| ARCH-02 | P2 без своего МК | DECIDED | [ADR-003](https://www.google.com/search?q=architecture%2FADR-003.md) | 2026-12-26 | — |
+| ARCH-04 | Внешней телеметрии нет, локальный веб *(уведомления — `DEC-044`)* | DECIDED | [ADR-004](https://www.google.com/search?q=architecture%2FADR-004.md) | 2026-12-26 | — |
+| ARCH-05 | Вся логика и часы в P1 | DECIDED | [ADR-004](https://www.google.com/search?q=architecture%2FADR-004.md) | 2026-12-26 | — |
+| ARCH-06 | Интерфейсы датчиков до 30 м *(1-Wire до 16 м — `DEC-049`)* | DECIDED | [ADR-005](https://www.google.com/search?q=architecture%2FADR-005.md) | 2026-12-26 | — |
+| ARCH-08 | Удалённого канала нет *(уведомления — `DEC-044`)* | DECIDED | [ADR-004](https://www.google.com/search?q=architecture%2FADR-004.md) | 2026-12-26 | — |
+| ARCH-09 | RS-485: 2 нативных, расширение мостом до 4 | DECIDED | [ADR-005](https://www.google.com/search?q=architecture%2FADR-005.md) · [ADR-007](https://www.google.com/search?q=architecture%2FADR-007.md) | 2026-12-29 | — |
+| PWR-01 | АВР и батарея на SGR.PWR | DECIDED | [ADR-006](https://www.google.com/search?q=architecture%2FADR-006.md) | 2026-12-26 | — |
+| PWR-02 | Шина 24 В | DECIDED | [ADR-006](https://www.google.com/search?q=architecture%2FADR-006.md) | 2026-12-26 | — |
+| ARCH-03 | SGR.DRIVE отдельной платой, RS-485 Modbus RTU | DECIDED | [ADR-003](https://www.google.com/search?q=architecture%2FADR-003.md) | 2026-12-26 | — |
+| DEC-011 | Fail-Safe (5А) | DECIDED | [ADR-007](https://www.google.com/search?q=architecture%2FADR-007.md) · [FUNC-003](https://www.google.com/search?q=requirements%2FFUNC-003.md) | 2026-12-29 | — |
+| DEC-016 | Удалены ошибочные записи «УТВЕРЖДЕНО, проверено на стенде» | DECIDED | [GREENHOUSE\_SENSORS](https://www.google.com/search?q=sensors%2FGREENHOUSE_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-018 | Ethernet (W5500) на P1 всегда устанавливается | DECIDED | [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) | 2026-12-27 | `P1_BOM` (рев. 2–5) |
+| DEC-023 | ~~Полная работа от АКБ 8 ч~~ Заменено `DEC-042` | ЗАМЕНЕНО | [ADR-010](https://www.google.com/search?q=architecture%2FADR-010.md) | 2026-12-29 | — |
+| DEC-027 | Огород, теплица, отопление — отдельные сценарии | DECIDED | [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-028 | Погодные датчики общие | DECIDED | [WEATHER\_SENSORS](https://www.google.com/search?q=sensors%2Fweather_sensors.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-029 | Огород: 3 источника, 4 зоны, F1 | DECIDED | [GARDEN\_SENSORS](https://www.google.com/search?q=sensors%2FGARDEN_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-030 | Теплица (P1+P2) | DECIDED | [GREENHOUSE\_SENSORS](https://www.google.com/search?q=sensors%2FGREENHOUSE_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-031 | Отопление: 3 контура + ГВС | DECIDED | [HEATING\_SENSORS](https://www.google.com/search?q=sensors%2FHEATING_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
+| DEC-032 | P1: 9 DI | DECIDED | [Матрица](https://www.google.com/search?q=hardware%2FPORTS_MATRIX.md) | 2026-12-29 | — |
+| DEC-033 | P2: 4 термовхода NTC | DECIDED | [Матрица](https://www.google.com/search?q=hardware%2FPORTS_MATRIX.md) | 2026-12-29 | — |
+| DEC-035 | Стабилизированная ветвь 24 В DC на SGR.PWR | DECIDED | [PWR\_CALC](https://www.google.com/search?q=hardware%2FPWR_CALC.md) | 2026-12-29 | — |
+| DEC-036 | P1 и P2 по 8 транзисторных DO | DECIDED | [Матрица](https://www.google.com/search?q=hardware%2FPORTS_MATRIX.md) | 2026-12-29 | — |
+| DEC-037 | На P1 и P2 по 2 AO + 1 UO | DECIDED | [Матрица](https://www.google.com/search?q=hardware%2FPORTS_MATRIX.md) | 2026-12-29 | `P1_BOM`, `P2_BOM` (рев. 2–5) |
+| DEC-038 | Питание 24 В звездой | DECIDED | [ADR-007](https://www.google.com/search?q=architecture%2FADR-007.md) | 2026-12-29 | — |
+| DEC-039 | RS-485 на P1 | DECIDED | [ADR-007](https://www.google.com/search?q=architecture%2FADR-007.md) | 2026-12-29 | — |
+| HW-01 | DI / DO (`2 × TPS4H000`) | DECIDED | [P1\_SPECS](https://www.google.com/search?q=hardware%2FP1_SPECS.md) · [P1\_CALC](https://www.google.com/search?q=hardware%2FP1_CALC.md) | 2026-12-29 | `P1_CALC.md#ilim` |
+| HW-02 | AI: MCP3208 + REF3030 | DECIDED | [P1\_CALC](https://www.google.com/search?q=hardware%2FP1_CALC.md) | 2026-12-29 | — |
+| HW-03 | Fail-Safe аппаратный | DECIDED | [P1\_SPECS](https://www.google.com/search?q=hardware%2FP1_SPECS.md) | 2026-12-29 | — |
+| HW-04 | AO/UO: MCP4822 + LM358B + AD5412 + оптореле | DECIDED | [P1\_SPECS](https://www.google.com/search?q=hardware%2FP1_SPECS.md) | 2026-12-29 | `P1_BOM`, `P2_BOM` (рев. 2–5) |
+| ARCH-10 | ~~Статический `IB_OUT_EN`~~ Заменено `ARCH-12` | ЗАМЕНЕНО | [ADR-008](https://www.google.com/search?q=architecture%2FADR-008.md) | 2026-12-29 | — |
+| ARCH-11 | Без 12 В/АЦП все 10 входов P1 недостоверны | DECIDED | [ADR-012](https://www.google.com/search?q=architecture%2FADR-012.md) | 2026-12-30 | — |
+| ARCH-12 | Импульсное разрешение P2 (Y7, 0,6–1,5 с) | DECIDED | [ADR-013](https://www.google.com/search?q=architecture%2FADR-013.md) | 2026-12-30 | — |
+| ARCH-13 | Классы клемм и стойкость 1 кВ / 42 Ом | DECIDED | [NFUNC-005](https://www.google.com/search?q=requirements%2FNFUNC-005.md) | 2026-12-30 | — |
+| PWR-05 | Ввод: 20,0–30,0 В, OVP 31–35 В, возврат ≤ 29,2 В, `24V_OK` | DECIDED | [ADR-006](https://www.google.com/search?q=architecture%2FADR-006.md) | 2026-12-30 | `P1_BOM`, `P2_BOM` (рев. 5: `B2-01` + `B2-16` `TPS3808G01DBVR`) |
+| FW-01 | ESP-IDF (`idf.py`) | DECIDED | [ADR-009](https://www.google.com/search?q=architecture%2FADR-009.md) | 2026-12-29 | — |
+| DEC-040 | АКБ 21,0–29,2 В | DECIDED | [ADR-006](https://www.google.com/search?q=architecture%2FADR-006.md) | 2026-12-29 | — |
+| DEC-041 | DNP AO/UO и AI на P1 «Огород» | DECIDED | [Матрица](https://www.google.com/search?q=hardware%2FPORTS_MATRIX.md) | 2026-12-29 | `P1_BOM` (рев. 2–5) |
+| DEC-042 | Аварийный режим АКБ ≥ 8 ч | DECIDED | [ADR-010](https://www.google.com/search?q=architecture%2FADR-010.md) | 2026-12-29 | — |
+| DEC-043 | Последнее слово за пользователем | DECIDED | [NFUNC-004](https://www.google.com/search?q=requirements%2FNFUNC-004.md) | 2026-12-29 | — |
+| DEC-044 | SMS/Telegram + контроль молчания 1 ч / 15 мин | DECIDED | [ADR-011](https://www.google.com/search?q=architecture%2FADR-011.md) | 2026-12-29 | `P1_BOM` (рев. 2–5) |
+| LOGIC-01 | Логика полива | DECIDED | [FUNC-005](https://www.google.com/search?q=requirements%2FFUNC-005.md) | 2026-12-29 | — |
+| PWR-04 | Вход `MAINS_OK` | DECIDED | [ADR-010](https://www.google.com/search?q=architecture%2FADR-010.md) | 2026-12-29 | — |
+| DEC-045 | После пропажи питания: расписание продолжается, прерванный полив — нет, повтор на том же кране блокируется | DECIDED | [ADR-014](https://www.google.com/search?q=architecture%2FADR-014.md) | 2026-12-30 | — |
+| DEC-046 | Бочка опустела во время полива: выбор пользователя, по умолчанию долить и продолжить | DECIDED | [FUNC-005](https://www.google.com/search?q=requirements%2FFUNC-005.md) | 2026-12-30 | — |
+| DEC-047 | Механический поплавковый клапан на доливе | DECIDED | [FUNC-005](https://www.google.com/search?q=requirements%2FFUNC-005.md) | 2026-12-30 | — |
+| DEC-048 | Протечка и авария насоса: контакт замкнут — норма | DECIDED | [FUNC-005](https://www.google.com/search?q=requirements%2FFUNC-005.md) | 2026-12-30 | — |
+| DEC-049 | Кабель до уличного датчика температуры (1-Wire) — не длиннее 16 м и не больше 850 пФ. *Для «Огорода» заменено `DEC-050`, действует только при монтаже узла 1-Wire* | DECIDED | [ADR-005](https://www.google.com/search?q=architecture%2FADR-005.md) · [NFUNC-003](https://www.google.com/search?q=requirements%2FNFUNC-003.md) · [P1\_CALC](https://www.google.com/search?q=hardware%2FP1_CALC.md%23ow) | 2026-12-30 | — |
+| DEC-050 | Уличная температура в «Огороде» — датчик RS-485 на порту 1, до 30 м. Узел 1-Wire на плату не ставится | DECIDED | [P1\_CALC](https://www.google.com/search?q=hardware%2FP1_CALC.md%23ow) · [P1\_SPECS](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23rev3112) | 2026-12-31 | — |
+| DEC-051 | Первая партия — **1 плата P1**. Детали покупает монтажник, который паяет плату. Наличие, срок и минимальная партия не важны, важно, что артикул продаётся в РФ | DECIDED | [Запрет замен](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23subst) | 2026-12-31 | — |
+| DEC-052 | Детали для подключения P2 монтируются на первой плате сразу | DECIDED | [P1\_SPECS](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23rev3112) | 2026-12-31 | — |
 
 ## Уточнения владельца от 30.12.2026 (`1-А / 2-А / 3-А / 4-А` и температура)
 
@@ -97,7 +97,7 @@
 | `4-А` Порядок поиска | `P1_SPECS`/`P1_CALC`/`DATASHEETS` → РФ-склад `BOM-02`/`BOM-03`/`CELL-01` (выполнено) | `P1_BOM`, `P2_BOM` (рев. 2–5) |
 | Температура внутри шкафа | **`0…+70 °C`** (прежде −10…+70); датчики снаружи — макс. **+50 °C** | `ADR-002`, `NFUNC-001`, `DECISION_BASE`, `P1_BOM`, `P2_BOM` (рев. 4–5), `P1_SPECS`, `P1_CALC`, `P2_SPECS`, `PWR_CALC`, `PORTS_MATRIX` |
 
-<a id="tasks"></a>
+&lt;a id=&quot;tasks&quot;&gt;&lt;/a&gt;
 
 ## Задания ролям (статус на 30.12.2026)
 
@@ -106,32 +106,32 @@
 | Роль | Задача сейчас | Результат | Чего ждёт |
 |---|---|---|---|
 | Владелец | Купить образцы: YF-S401, 2W51-20 с катушкой ES DC24, один датчик почвы CWT, 4 поплавка; при желании `DA110` (после карты регистров) и `A7670E` | Замеры F-01…F-04 | — |
-| circuit-engineer | 31.12.2026 выполнено: [ответы подборщику и исправления](#task-3112). Дальше — схема P1 после допуска | [P1_CALC](hardware/P1_CALC.md), [P1_SPECS](hardware/P1_SPECS.md), [DATASHEETS](hardware/DATASHEETS.md), [PWR_CALC](hardware/PWR_CALC.md) | Проверка аудитора |
+| circuit-engineer | 31.12.2026 выполнено: [ответы подборщику и исправления](#task-3112). Дальше — схема P1 после допуска | [P1\_CALC](https://www.google.com/search?q=hardware%2FP1_CALC.md), [P1\_SPECS](https://www.google.com/search?q=hardware%2FP1_SPECS.md), [DATASHEETS](https://www.google.com/search?q=hardware%2FDATASHEETS.md), [PWR\_CALC](https://www.google.com/search?q=hardware%2FPWR_CALC.md) | Проверка аудитора |
 | engineering-auditor | [Проверить исправления 31.12.2026](#task-3112) | `AUDIT-005` | Коммит с исправлениями |
-| bom-selector | [`P1_BOM` рев. 7](#task-3112). Прежнее [задание](#bom-task) действует, кроме пунктов о сроках и минимальных партиях | `P1_BOM` рев. 7 | — |
-| firmware | `FW-02` · B-01…B-06 и сценарии A-42, A-50, A-53…A-55 из [AUDIT-004](AUDIT/AUDIT-004.md). Порядок разрешения выходов, достоверность входов, адрес покоя 110, работа от USB — [P1_SPECS, «Требования к прошивке»](hardware/P1_SPECS.md#требования-к-прошивке). Логика полива — по новой редакции [FUNC-005](requirements/FUNC-005.md) и [ADR-014](architecture/ADR-014.md) | `firmware/`, протокол | — |
+| bom-selector | **Выполнено (31.12.2026):** `P1_BOM` рев. 7, `P1_VENDORS`, относительные ссылки в `P2_BOM` рев. 6 и каталогах `docs/sensors/` (`weather_sensors.md`, `GARDEN_SENSORS.md`, `GREENHOUSE_SENSORS.md`, `HEATING_SENSORS.md`). Осталось: `OPEN`-цены, график `40.52.9.021.0000` при +70 °C, карта регистров датчика t° RS-485 | [P1\_BOM](https://www.google.com/search?q=BOM%2FP1_BOM.md) рев. 7 | — |
+| firmware | `FW-02` · B-01…B-06 и сценарии A-42, A-50, A-53…A-55 из [AUDIT-004](https://www.google.com/search?q=AUDIT%2FAUDIT-004.md). Порядок разрешения выходов, достоверность входов, адрес покоя 110, работа от USB — [P1\_SPECS, «Требования к прошивке»](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-%D0%BA-%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B5). Логика полива — по новой редакции [FUNC-005](https://www.google.com/search?q=requirements%2FFUNC-005.md) и [ADR-014](https://www.google.com/search?q=architecture%2FADR-014.md) | `firmware/`, протокол | — |
 | system-architect | Выполнено: `0…+70 °C`, A-09, A-11, A-13, A-30, A-32, A-33, A-34, A-39 (а, в, г), A-41, [согласование A-42, A-45, A-47](#fix-003). Дальше — [задание 31.12](#task-3112): `DEC-050`, профили питания, приёмка одной платы, A-53…A-56, `LOGIC-02` до схемы P2 и реакцию на ветер с прошивкой | Требования | — |
 
 **Порядок:** исправления по AUDIT-004 → повторная проверка аудитора → схема P1 → проверка схемы → разводка → макет P1 → пересчёт АКБ → P2 и SGR.PWR. Образцы, `BOM-02` и `FW-02` идут параллельно.
 
-<a id="gate-check"></a>
+&lt;a id=&quot;gate-check&quot;&gt;&lt;/a&gt;
 
 ## Проверка восьми правок до схемы P1 · 30.12.2026
 
-Архитектор проверил срез `8b37c92`, после чего схемотехник внёс восемь правок. **Итог [AUDIT-003](AUDIT/AUDIT-003.md) от 30.12.2026 по [492c750](https://github.com/torvoloda51/microclimate-iot/commit/492c7503feea98043ed7dd23ad78e841b8602b93) — допуск к схеме P1 «Огород» остаётся открытым.** Не подтверждён запрет повторного разрешения при живом USB, не завершён расчёт защиты уличных клемм. Столбец проверки относится к документации. Измерений нет, статусы решений не переведены в IMPLEMENTED или REVIEWED.
+Архитектор проверил срез `8b37c92`, после чего схемотехник внёс восемь правок. **Итог [AUDIT-003](https://www.google.com/search?q=AUDIT%2FAUDIT-003.md) от 30.12.2026 по [492c750](https://github.com/torvoloda51/microclimate-iot/commit/492c7503feea98043ed7dd23ad78e841b8602b93) — допуск к схеме P1 «Огород» остаётся открытым.** Не подтверждён запрет повторного разрешения при живом USB, не завершён расчёт защиты уличных клемм. Столбец проверки относится к документации. Измерений нет, статусы решений не переведены в IMPLEMENTED или REVIEWED.
 
 | № | Правка | Что было не так | Что внесено | Аудит 30.12.2026 |
 |---:|---|---|---|---|
-| 1 | Недостоверность входов без 12 В | CH5 измерял уличную ветвь, входы и датчики питались от одной шины | Отдельная шина `+12V_WET`, ограничитель 0,2 А на датчики, CH4, CH5, [расчёт](hardware/P1_CALC.md#wet) | Уточнить развязку XSENS, диагностику и отбраковку выборки. A-42 |
-| 2 | Запрет выходов без 24 В | Условие без цепи | `TPS3808G01`, сброс расширителя уровнем, раздельные `24V_OK` и `3V3_OK`, [расчёт](hardware/P1_CALC.md#v24ok) | Блокирует. Старая пара REQ и WDT_Q повторно разрешает выходы. A-43 |
-| 3 | Защита уличных клемм | Требование без номиналов, `SM712` не держит 24 В | Цепи и напряжения на выводах для `XDI`, `X1W`, `X485`, `XSENS`, [расчёт](hardware/P1_CALC.md#surge) | Блокирует. Окончание X485, X1W, обе полярности на XSENS/XDI, перечень №6. A-44…A-47 |
-| 4 | Ввод питания и OVP | Делитель OVP стоял на выходе eFuse | Делитель от входа, [§7](hardware/P1_CALC.md#efuse) | Допустимо по расчёту, проверить P-06. A-22 |
+| 1 | Недостоверность входов без 12 В | CH5 измерял уличную ветвь, входы и датчики питались от одной шины | Отдельная шина `+12V_WET`, ограничитель 0,2 А на датчики, CH4, CH5, [расчёт](https://www.google.com/search?q=hardware%2FP1_CALC.md%23wet) | Уточнить развязку XSENS, диагностику и отбраковку выборки. A-42 |
+| 2 | Запрет выходов без 24 В | Условие без цепи | `TPS3808G01`, сброс расширителя уровнем, раздельные `24V_OK` и `3V3_OK`, [расчёт](https://www.google.com/search?q=hardware%2FP1_CALC.md%23v24ok) | Блокирует. Старая пара REQ и WDT_Q повторно разрешает выходы. A-43 |
+| 3 | Защита уличных клемм | Требование без номиналов, `SM712` не держит 24 В | Цепи и напряжения на выводах для `XDI`, `X1W`, `X485`, `XSENS`, [расчёт](https://www.google.com/search?q=hardware%2FP1_CALC.md%23surge) | Блокирует. Окончание X485, X1W, обе полярности на XSENS/XDI, перечень №6. A-44…A-47 |
+| 4 | Ввод питания и OVP | Делитель OVP стоял на выходе eFuse | Делитель от входа, [§7](https://www.google.com/search?q=hardware%2FP1_CALC.md%23efuse) | Допустимо по расчёту, проверить P-06. A-22 |
 | 5 | Шина 3,3 В, DE и /RE | Двусмысленная фраза о двух подтяжках | Одна подтяжка 4,7 кОм на общую линию | Основной режим допустим. Ток USB при смене источника требует обоснования. A-48 |
 | 6 | Подтяжки и ключ `EN` модема | Не было P12 и P14 | P12 — **3,3 кОм** (у W5500 своя подтяжка вверх), P14 и P15 — 4,7 кОм | Выбор допустим. Исправить RPU W5500 и B2-06, уточнить ключи. A-49 |
-| 7 | Ethernet и температура | `P1_SPECS` запрещал разъём, который закупает BOM | 0…+70 °C, `HR911105A` основной, выводы в [DATASHEETS](hardware/DATASHEETS.md#eth) | Допустимо по чертежу HanRun A/6. Сверить исполнение и посадку до разводки. A-16 |
-| 8 | Импульсы разрешения P2 | Не выбран формирователь, старый текст | Второй `SN74LVC1G123` со сбросом от `OUT_EN`, [схема](hardware/P1_CALC.md#former) | Исключить импульс от снятия сброса при Y7 = 0 и убрать старые сроки. A-50 |
+| 7 | Ethernet и температура | `P1_SPECS` запрещал разъём, который закупает BOM | 0…+70 °C, `HR911105A` основной, выводы в [DATASHEETS](https://www.google.com/search?q=hardware%2FDATASHEETS.md%23eth) | Допустимо по чертежу HanRun A/6. Сверить исполнение и посадку до разводки. A-16 |
+| 8 | Импульсы разрешения P2 | Не выбран формирователь, старый текст | Второй `SN74LVC1G123` со сбросом от `OUT_EN`, [схема](https://www.google.com/search?q=hardware%2FP1_CALC.md%23former) | Исключить импульс от снятия сброса при Y7 = 0 и убрать старые сроки. A-50 |
 
-<a id="fix-003"></a>
+&lt;a id=&quot;fix-003&quot;&gt;&lt;/a&gt;
 
 ### Исправления по AUDIT-003 · circuit-engineer, 30.12.2026
 
@@ -139,28 +139,28 @@
 
 | Замечание | Что изменено | Остаток | Состояние |
 |---|---|---|---|
-| A-43 · возврат 24 В при USB | [Защёлка](hardware/P1_CALC.md#arm): выходы разрешает только новый фронт запроса. Перебор состояний модели запрещённых не нашёл | Тест P-ARM | Подтверждено в модели, P-ARM впереди |
-| A-44 · RS-485 и TBU | TBU сохранён. [Окончание и смещение за TBU, 10 Ом и 680 Ом на провод](hardware/P1_CALC.md#rs485prot). Пик ≤7,80 В даже без срабатывания TBU | Запас 0,20 В, зависит от короткой разводки | Частично, пересчитать удержание |
-| A-45 · 1-Wire | [Ключ 100 В в SOT-223, 56 Ом, затвор 5,5 В](hardware/P1_CALC.md#ow). Выдерживает залипший «0» без участия I²C | Кабель **до 16 м** Cat 5e, решение владельца (`DEC-049`): дальше линия выходит за паспорт DS2482 (1 нФ) | Частично, не доказаны ток и ёмкость |
-| A-46 · XSENS, XDI | [Диод, резистор и 47 мкФ в каждой ветви](hardware/P1_CALC.md#surge), 5 В от внутренней точки, `BAV199` вместо стабилитрона | Падение диодов при 24 А — допущение | Частично, проверить пуск и выключенные ветви |
-| A-47 · перечень клемм | [Матрица №6](hardware/P1_SPECS.md#test6): добавлен XDO, XCELL только 5 В. Диод перед ключами DO, буфер на XCELL | Реле со срабатыванием ≤18,5 В | Перечень принят, проверить смешанные нагрузки XDO |
-| A-42 · достоверность входов | [Фиксация коротких провалов, проверка выборки АЦП, раздельные признаки отказа](hardware/P1_CALC.md#wet), добавлен K0 | — | Частично, приоритет флагов и PCNT |
-| A-48 · ток USB | [Ethernet и RS-485 обесточены аппаратно](hardware/P1_CALC.md#usb), 347 мА от порта | 30 мА на прочее — допущение | Частично, RO и выбор питания |
+| A-43 · возврат 24 В при USB | [Защёлка](https://www.google.com/search?q=hardware%2FP1_CALC.md%23arm): выходы разрешает только новый фронт запроса. Перебор состояний модели запрещённых не нашёл | Тест P-ARM | Подтверждено в модели, P-ARM впереди |
+| A-44 · RS-485 и TBU | TBU сохранён. [Окончание и смещение за TBU, 10 Ом и 680 Ом на провод](https://www.google.com/search?q=hardware%2FP1_CALC.md%23rs485prot). Пик ≤7,80 В даже без срабатывания TBU | Запас 0,20 В, зависит от короткой разводки | Частично, пересчитать удержание |
+| A-45 · 1-Wire | [Ключ 100 В в SOT-223, 56 Ом, затвор 5,5 В](https://www.google.com/search?q=hardware%2FP1_CALC.md%23ow). Выдерживает залипший «0» без участия I²C | Кабель **до 16 м** Cat 5e, решение владельца (`DEC-049`): дальше линия выходит за паспорт DS2482 (1 нФ) | Частично, не доказаны ток и ёмкость |
+| A-46 · XSENS, XDI | [Диод, резистор и 47 мкФ в каждой ветви](https://www.google.com/search?q=hardware%2FP1_CALC.md%23surge), 5 В от внутренней точки, `BAV199` вместо стабилитрона | Падение диодов при 24 А — допущение | Частично, проверить пуск и выключенные ветви |
+| A-47 · перечень клемм | [Матрица №6](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23test6): добавлен XDO, XCELL только 5 В. Диод перед ключами DO, буфер на XCELL | Реле со срабатыванием ≤18,5 В | Перечень принят, проверить смешанные нагрузки XDO |
+| A-42 · достоверность входов | [Фиксация коротких провалов, проверка выборки АЦП, раздельные признаки отказа](https://www.google.com/search?q=hardware%2FP1_CALC.md%23wet), добавлен K0 | — | Частично, приоритет флагов и PCNT |
+| A-48 · ток USB | [Ethernet и RS-485 обесточены аппаратно](https://www.google.com/search?q=hardware%2FP1_CALC.md%23usb), 347 мА от порта | 30 мА на прочее — допущение | Частично, RO и выбор питания |
 | A-49 · P12 и RPU | 50…112 кОм в расчёте и реестре, 3,3 кОм сохранены. P14 тоже 3,3 кОм | Строка B2-06 в BOM | Расчёт уточнён, BOM открыта |
-| A-50 · импульс P2 | [Сброс формирователя снимает фронт Y7](hardware/P1_CALC.md#former), старые 5 с на обрыв удалены | Тест P-Y7 | Частично, исходное состояние Y7 и адрес покоя |
+| A-50 · импульс P2 | [Сброс формирователя снимает фронт Y7](https://www.google.com/search?q=hardware%2FP1_CALC.md%23former), старые 5 с на обрыв удалены | Тест P-Y7 | Частично, исходное состояние Y7 и адрес покоя |
 
 **Нужно от других ролей:**
 
-- **system-architect.** Выполнено 30.12.2026: [ACCEPTANCE](tests/ACCEPTANCE.md) редакция 4, [ADR-012](architecture/ADR-012.md) пп. 2–6, [ADR-005](architecture/ADR-005.md), [NFUNC-003](requirements/NFUNC-003.md), строка `X1W` в [NFUNC-005](requirements/NFUNC-005.md). Критерий «ток в `IO` DS2482 выше 20 мА не дольше 0,1 мкс» принят для стенда, это не гарантия паспорта.
-- **circuit-engineer.** `HW-06`: в [PWR_CALC](hardware/PWR_CALC.md) для F1 записано питание «защищённые 5 В», исправить на `+12V_SENS` и сверить положение перемычки JP входа DI1.
-- **bom-selector.** [Задание](#bom-task). В B2-06 поставить 3,3 кОм на P12 и P14, 4,7 кОм на P15; в B2-07 одна подтяжка на порт у микросхемы; в J-XCELL 470 Ом вместо 100; B2-10 по чертежу A/6; убрать `SM712`. Кабель для 1-Wire — до 52 пФ/м; в [weather_sensors](sensors/weather_sensors.md) у G-34 исправить «линия до 30 м» на 16 м.
-- **engineering-auditor.** Проверено 30.12.2026 в [AUDIT-004](AUDIT/AUDIT-004.md) — питание F1 (`HW-06`); правило «не больше 100 мс между любыми соседними проверками 12 В» в [ADR-012](architecture/ADR-012.md) вместе со счётчиком импульсов; оценку 150 пФ на плату в расчёте 1-Wire.
+- **system-architect.** Выполнено 30.12.2026: [ACCEPTANCE](https://www.google.com/search?q=tests%2FACCEPTANCE.md) редакция 4, [ADR-012](https://www.google.com/search?q=architecture%2FADR-012.md) пп. 2–6, [ADR-005](https://www.google.com/search?q=architecture%2FADR-005.md), [NFUNC-003](https://www.google.com/search?q=requirements%2FNFUNC-003.md), строка `X1W` в [NFUNC-005](https://www.google.com/search?q=requirements%2FNFUNC-005.md). Критерий «ток в `IO` DS2482 выше 20 мА не дольше 0,1 мкс» принят для стенда, это не гарантия паспорта.
+- **circuit-engineer.** `HW-06`: в [PWR\_CALC](https://www.google.com/search?q=hardware%2FPWR_CALC.md) для F1 записано питание «защищённые 5 В», исправить на `+12V_SENS` и сверить положение перемычки JP входа DI1.
+- **bom-selector.** [Задание](#bom-task). В B2-06 поставить 3,3 кОм на P12 и P14, 4,7 кОм на P15; в B2-07 одна подтяжка на порт у микросхемы; в J-XCELL 470 Ом вместо 100; B2-10 по чертежу A/6; убрать `SM712`. Кабель для 1-Wire — до 52 пФ/м; в [weather\_sensors](https://www.google.com/search?q=sensors%2Fweather_sensors.md) у G-34 исправить «линия до 30 м» на 16 м.
+- **engineering-auditor.** Проверено 30.12.2026 в [AUDIT-004](https://www.google.com/search?q=AUDIT%2FAUDIT-004.md) — питание F1 (`HW-06`); правило «не больше 100 мс между любыми соседними проверками 12 В» в [ADR-012](https://www.google.com/search?q=architecture%2FADR-012.md) вместе со счётчиком импульсов; оценку 150 пФ на плату в расчёте 1-Wire.
 
-<a id="review-004"></a>
+&lt;a id=&quot;review-004&quot;&gt;&lt;/a&gt;
 
 ### AUDIT-004 · Повторная проверка 30.12.2026
 
-Срез [3292cae](https://github.com/torvoloda51/microclimate-iot/commit/3292cae8008c76915cdd362b0b1dbb152f625173). [AUDIT-004](AUDIT/AUDIT-004.md) завершён. **Допуск к схеме P1 остаётся открытым.** A-43 подтверждено для исходного логического сценария. По A-47 подтверждён перечень клемм. По остальным семи пунктам исправления частичные. HW-06 открыт.
+Срез [3292cae](https://github.com/torvoloda51/microclimate-iot/commit/3292cae8008c76915cdd362b0b1dbb152f625173). [AUDIT-004](https://www.google.com/search?q=AUDIT%2FAUDIT-004.md) завершён. **Допуск к схеме P1 остаётся открытым.** A-43 подтверждено для исходного логического сценария. По A-47 подтверждён перечень клемм. По остальным семи пунктам исправления частичные. HW-06 открыт.
 
 | Приоритет | Следующая работа | Ответственные |
 |---|---|---|
@@ -172,7 +172,7 @@
 
 Проверка относится к документам и расчётным моделям. Схемы, кода и протоколов измерений на этом срезе нет. Ранее принятые решения сохранены. Статусы IMPLEMENTED и REVIEWED по результату этой проверки не присвоены.
 
-<a id="task-3112"></a>
+&lt;a id=&quot;task-3112&quot;&gt;&lt;/a&gt;
 
 ### Ответы circuit-engineer и новые задания · 31.12.2026
 
@@ -209,14 +209,14 @@
 **system-architect**
 
 1. `ADR-005`, `NFUNC-003`, `FUNC-005`, `MODBUS`: внести `DEC-050`. Назначить адрес датчика и реакцию на отказ порта 1: теперь вместе с почвой пропадает и температура, а с ней защита от заморозков.
-2. `ADR-006`: утвердить [профили питания](hardware/P1_SPECS.md#pwrprofile) (A-51), включая пороги 19,2 и 21,3 В.
+2. `ADR-006`: утвердить [профили питания](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23pwrprofile) (A-51), включая пороги 19,2 и 21,3 В.
 3. `ADR-012`: обновить окно CH5, правило независимых причин, границу ошибки 5,9 вместо 5,2 В. `ADR-013`: два корпуса после формирователя, старт из адреса 110.
 4. `ACCEPTANCE`: плата одна, поэтому импульс P-09 и 24 В на клеммы P-08 её могут испортить. Решить, что проводить, остальное оставить со статусом «расчёт». P-06 — три ветви датчиков, P-08 — убрать `OW1` и допуск 0,1 мкс, F-01 — «1» не ниже 5,3 В. `NFUNC-005`: добавить `+24V_SENS` в ошибочное подключение.
 5. A-53…A-56 — как в AUDIT-004.
 
 **bom-selector · `P1_BOM` рев. 7**
 
-1. Внести [таблицу изменений](hardware/P1_SPECS.md#qty3112) и [допустимые замены](hardware/P1_SPECS.md#subst).
+1. Внести [таблицу изменений](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23qty3112) и [допустимые замены](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23subst).
 2. Для каждой позиции — точный артикул и подтверждение, что он продаётся в РФ. Цена ориентировочная, без расчёта минимальных партий.
 3. Добавить пропущенное: кварц 25 МГц, дроссели, диоды `TPS54360`, ESD, обвязку `W5500`.
 4. Подобрать уличный датчик температуры RS-485: питание 24 В, IP65 или экран, Modbus RTU, та же скорость, что у датчиков почвы, рабочая от −40 °C, карта регистров до покупки.
@@ -227,11 +227,11 @@
 
 Проверить на новом коммите: `LM66200` и 3,456 В при всех очередностях питания; `SMAJ5.0CA` и 2,56 В на узле; `/OE.19` от `WDT_Q`; делитель OVP №3 вместе с №1; запрет `PCA9539R`; пороги 19,2 и 2780…3729; полноту DNP узла 1-Wire. Итог нужен один: допуск к схеме P1 «Огород».
 
-**firmware:** требования 3, 13–15 в [P1_SPECS](hardware/P1_SPECS.md#требования-к-прошивке) и [порядок разбора отказов](hardware/P1_CALC.md#wet).
+**firmware:** требования 3, 13–15 в [P1\_SPECS](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-%D0%BA-%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B5) и [порядок разбора отказов](https://www.google.com/search?q=hardware%2FP1_CALC.md%23wet).
 
 **Владелец:** образцы F1, крана, датчика почвы и поплавков для F-01…F-04. Они нужны до схемы.
 
-<a id="gate-fix"></a>
+&lt;a id=&quot;gate-fix&quot;&gt;&lt;/a&gt;
 
 ### На что смотреть аудитору
 
@@ -241,7 +241,7 @@
 4. **HR911105A.** Получен [чертёж HanRun A/6](https://hrdzen.oss-cn-beijing.aliyuncs.com/202601/b2f7f328cae13.pdf). Температура и распиновка подтверждены для A/6, исполнение поставляемой партии проверить.
 5. `XAI`, `XNTC`, `XAO`, `XUO` не рассчитаны. Исключить их из проверки «Огорода» можно при отсутствии соответствующих клемм. Подтвердить DNP для XNTC.
 
-<a id="bom-task"></a>
+&lt;a id=&quot;bom-task&quot;&gt;&lt;/a&gt;
 
 ## Задание подборщику BOM · весь проект, 30.12.2026
 
@@ -285,7 +285,7 @@
 
 ---
 
-<a id="bom-new"></a>
+&lt;a id=&quot;bom-new&quot;&gt;&lt;/a&gt;
 
 ### 2. `docs/BOM/P1_BOM.md`, ревизия 6
 
@@ -458,11 +458,11 @@
 
 **Готово, когда:** у каждой позиции разделов 1–3 есть артикул, паспорт и цена либо OPEN с причиной и датой запроса; суммы пересчитаны; исключённых деталей в таблицах нет.
 
-<a id="aud02"></a>
+&lt;a id=&quot;aud02&quot;&gt;&lt;/a&gt;
 
 ## AUDIT-002 · Ответы владельца от 30.12.2026
 
-[AUDIT-002](AUDIT/AUDIT-002.md) проверил A-16…A-30 и добавил A-31…A-41. Ответы ниже — решения владельца. Раздел восстановлен 30.12.2026 после коммита `8b37c92`. В требования внесены, кроме датчика ветра.
+[AUDIT-002](https://www.google.com/search?q=AUDIT%2FAUDIT-002.md) проверил A-16…A-30 и добавил A-31…A-41. Ответы ниже — решения владельца. Раздел восстановлен 30.12.2026 после коммита `8b37c92`. В требования внесены, кроме датчика ветра.
 
 | Вопрос | Ответ владельца | Куда внести | Статус |
 |---|---|---|---|
@@ -472,22 +472,22 @@
 | Защита уличных линий | Средняя на плате, внешние модули в шкаф по желанию. Числа предложит архитектор | `NFUNC-005`, `P1_CALC` (внесено) | DECIDED, `ARCH-13` |
 | Датчик ветра в огороде | Нужна логика с выбором реакции галочкой, а не только показ и предупреждение. Варианты разработать позже | `FUNC-005` (A-39) | OPEN, отложено до прошивки. Схему не держит |
 
-<a id="hw05"></a>
+&lt;a id=&quot;hw05&quot;&gt;&lt;/a&gt;
 
 ## HW-05 · Сверка до схемы от 30.12.2026
 
-*Раздел восстановлен 30.12.2026: он пропал в коммите `8b37c92`, а в нём ответы владельца. Более поздние решения имеют приоритет: разъём — `HR911105A` ([ADR-002](architecture/ADR-002.md)), возврат после пропажи питания — [ADR-014](architecture/ADR-014.md), импульсное разрешение P2 — [ADR-013](architecture/ADR-013.md).*
+*Раздел восстановлен 30.12.2026: он пропал в коммите `8b37c92`, а в нём ответы владельца. Более поздние решения имеют приоритет: разъём — `HR911105A` ([ADR-002](https://www.google.com/search?q=architecture%2FADR-002.md)), возврат после пропажи питания — [ADR-014](https://www.google.com/search?q=architecture%2FADR-014.md), импульсное разрешение P2 — [ADR-013](https://www.google.com/search?q=architecture%2FADR-013.md).*
 
 **OPEN.** Проверены исходники на [main · 1445630](https://github.com/torvoloda51/microclimate-iot/tree/14456303c600efb98db8622f3f6a6e1a325d279f). Идентификаторы Git blob совпали у всех 42 документов docs и трёх корневых файлов Markdown. Подготовлены локальные изменения, запись в GitHub не выполнялась. Статусы архитектурных решений сохранены. Новых IMPLEMENTED и REVIEWED нет. Схема, плата, испытания и независимый аудит остаются отдельными задачами.
 
 | Результат | Документ и дальнейшее действие |
 |---|---|
-| 41 контакт модуля, 32 рабочих GPIO, 4 загрузочных, 7 разных адресов I²C с P2, стык 26/26 | [P1](hardware/P1_SPECS.md#gpio) и [P2](hardware/P2_SPECS.md). Назначения сверены логически. [Выводы расширителей](hardware/DATASHEETS.md#regcheck). Проверка фактических корпусов и жгута после подбора |
-| Критичные номера и замены | [Реестр](hardware/DATASHEETS.md). У DS3231 контакты 5…12 на землю. TLP172AM использует 1/3/4/6. Bel 08B0-1X1T-36-F подходит по функции и температуре. PH9085.011NLT исключить из B2-10 |
-| Проверка тока и уровней | [Расчёт](hardware/P1_CALC.md). Формула 3 для ограничения и уточнённый минус в формуле 4 для автомата. У TPS4H000 сохранить консервативный запас при переходе через 200 мА. TPS26611 — кандидат AI, требуется независимое ограничение напряжения АЦП |
-| Запросы на исправления | [A-16…A-30](AUDIT/AUDIT-001.md#hw05). Владельцам BOM и ADR внести изменения после согласования. Настоящая сверка не заменяет AUD-01 |
-| FW-02 | [Проверки до схемы](tests/ACCEPTANCE.md). Пропускать DNP и отсутствующую P2 в профиле огорода. Проверить стартовые состояния, общий MISO, восемь потоков импульсов, приём UART и сброс без потери 24 В |
-| PWR-03 и CELL-01 | Ветка 24→5 В ≥3 А уже предусмотрена в [PWR_CALC](hardware/PWR_CALC.md#pwr-03-8h). Согласовать полярность EN, автозапуск HAT и влияние сброса расширителя на энергосбережение |
+| 41 контакт модуля, 32 рабочих GPIO, 4 загрузочных, 7 разных адресов I²C с P2, стык 26/26 | [P1](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23gpio) и [P2](https://www.google.com/search?q=hardware%2FP2_SPECS.md). Назначения сверены логически. [Выводы расширителей](https://www.google.com/search?q=hardware%2FDATASHEETS.md%23regcheck). Проверка фактических корпусов и жгута после подбора |
+| Критичные номера и замены | [Реестр](https://www.google.com/search?q=hardware%2FDATASHEETS.md). У DS3231 контакты 5…12 на землю. TLP172AM использует 1/3/4/6. Bel 08B0-1X1T-36-F подходит по функции и температуре. PH9085.011NLT исключить из B2-10 |
+| Проверка тока и уровней | [Расчёт](https://www.google.com/search?q=hardware%2FP1_CALC.md). Формула 3 для ограничения и уточнённый минус в формуле 4 для автомата. У TPS4H000 сохранить консервативный запас при переходе через 200 мА. TPS26611 — кандидат AI, требуется независимое ограничение напряжения АЦП |
+| Запросы на исправления | [A-16…A-30](https://www.google.com/search?q=AUDIT%2FAUDIT-001.md%23hw05). Владельцам BOM и ADR внести изменения после согласования. Настоящая сверка не заменяет AUD-01 |
+| FW-02 | [Проверки до схемы](https://www.google.com/search?q=tests%2FACCEPTANCE.md). Пропускать DNP и отсутствующую P2 в профиле огорода. Проверить стартовые состояния, общий MISO, восемь потоков импульсов, приём UART и сброс без потери 24 В |
+| PWR-03 и CELL-01 | Ветка 24→5 В ≥3 А уже предусмотрена в [PWR\_CALC](https://www.google.com/search?q=hardware%2FPWR_CALC.md%23pwr-03-8h). Согласовать полярность EN, автозапуск HAT и влияние сброса расширителя на энергосбережение |
 
 ### Решения владельца, влияющие на контакты и отказоустойчивость
 
@@ -495,25 +495,25 @@
 
 | Вопрос | Ответ владельца | Следствие для HW-05 |
 |---|---|---|
-| Входная защита | Повторять подачу питания автоматически. Связь должна восстановиться, нагрузки заблокированы до проверки | [TPS26600](hardware/P1_CALC.md#efuse), активное ограничение, рекомендован MODE.6 на RTN.8. Тест P-RET, включая USB и независимое питание P2 |
+| Входная защита | Повторять подачу питания автоматически. Связь должна восстановиться, нагрузки заблокированы до проверки | [TPS26600](https://www.google.com/search?q=hardware%2FP1_CALC.md%23efuse), активное ограничение, рекомендован MODE.6 на RTN.8. Тест P-RET, включая USB и независимое питание P2 |
 | Наружные линии, A-12 | До 30 м, отдельно от силовых кабелей, в защищённой трассе | Сохранить S-05. Отдельно задать форму и уровень испытательных импульсов. Из трассы их вывести нельзя |
-| Точность, A-12 | Для самой платы ±1 % полной шкалы, термовход ±1 °C. Погрешность внешнего датчика отдельно | [Критерии и расчёт](hardware/P1_CALC.md#accuracy). Для 4…20 мА принято ±0,16 мА по размаху. Требуется проверка на границах температур |
+| Точность, A-12 | Для самой платы ±1 % полной шкалы, термовход ±1 °C. Погрешность внешнего датчика отдельно | [Критерии и расчёт](https://www.google.com/search?q=hardware%2FP1_CALC.md%23accuracy). Для 4…20 мА принято ±0,16 мА по размаху. Требуется проверка на границах температур |
 | Сотовая связь | XCELL оставить кандидатом до сверки конкретной ревизии HAT | Не фиксировать жгут. Нужны маркировка, положение перемычек, подтверждение питания 5 В, уровня 3,3 В и автозапуска |
 
 ### Ответы владельца по выходам от 30.12.2026
 
 | Условие | Подтверждённое решение | Открытая часть исполнения |
 |---|---|---|
-| Потеря установленной P2 при исправной P1 | Отключить все выходы расширения. На P1 продолжить только независимые функции. Без P2 в конфигурации огорода штатная работа | [Перечень по сценариям](hardware/P1_SPECS.md#degraded). Архитектору согласовать границы FUNC-003 и ADR-007. Зависание самой P1 отключает обе платы |
-| КЗ на дискретном выходе | Показывать плату и номер выхода из восьми | [Карта 16 ST](hardware/DATASHEETS.md#stmap). Проверить короткий импульс и совпадение аварий. Не требуется новый GPIO процессора для диагностики |
-| Залипание контакта 25 | Готовить вариант C с импульсным разрешением и местным контролем на P2 | [Условия проверки](hardware/P2_SPECS.md#pulse). Источник импульсов, временные границы, защита от одного фронта и реакция на обрыв одной жилы OPEN. Статический B остаётся в исходных ADR-008 и INTERBOARD до пересмотра |
+| Потеря установленной P2 при исправной P1 | Отключить все выходы расширения. На P1 продолжить только независимые функции. Без P2 в конфигурации огорода штатная работа | [Перечень по сценариям](https://www.google.com/search?q=hardware%2FP1_SPECS.md%23degraded). Архитектору согласовать границы FUNC-003 и ADR-007. Зависание самой P1 отключает обе платы |
+| КЗ на дискретном выходе | Показывать плату и номер выхода из восьми | [Карта 16 ST](https://www.google.com/search?q=hardware%2FDATASHEETS.md%23stmap). Проверить короткий импульс и совпадение аварий. Не требуется новый GPIO процессора для диагностики |
+| Залипание контакта 25 | Готовить вариант C с импульсным разрешением и местным контролем на P2 | [Условия проверки](https://www.google.com/search?q=hardware%2FP2_SPECS.md%23pulse). Источник импульсов, временные границы, защита от одного фронта и реакция на обрыв одной жилы OPEN. Статический B остаётся в исходных ADR-008 и INTERBOARD до пересмотра |
 | Выход из блокировки после аварии входной защиты | Самопроверка, затем подтверждение оператором. Старую команду отбросить. Включение только по новой команде | Сделать причину отключения доступной после возврата питания. Отличать аварию от штатной паузы полива и перехода сеть ↔ АКБ. Уточнить FUNC-005 и критерий S-04 |
 
-**Статус решений.** Все восемь ответов внесены. Они задают цели проверки. Физическая реализация и испытания отсутствуют. Текст прежних решений и статусы ADR не менялись. Для согласования [A-19…A-21, A-27…A-30](AUDIT/AUDIT-001.md#hw05) нужны изменения у владельцев требований, прошивки и BOM. Описания старых вариантов в исходной истории не использовать для назначения новых контактов.
+**Статус решений.** Все восемь ответов внесены. Они задают цели проверки. Физическая реализация и испытания отсутствуют. Текст прежних решений и статусы ADR не менялись. Для согласования [A-19…A-21, A-27…A-30](https://www.google.com/search?q=AUDIT%2FAUDIT-001.md%23hw05) нужны изменения у владельцев требований, прошивки и BOM. Описания старых вариантов в исходной истории не использовать для назначения новых контактов.
 
 Для SGR.DRIVE нужны характеристики приводов, для PWR-03 — замеры токов и перечень резервируемых нагрузок. Эти вопросы не устраняются сверкой распиновки.
 
-<a id="bom-01"></a>
+&lt;a id=&quot;bom-01&quot;&gt;&lt;/a&gt;
 
 ## BOM-01 · Задание на подбор компонентов AO/UO
 
@@ -541,68 +541,68 @@
 
 ## Проверка нагрузок от 29.12.2026
 
-Решения владельца от 29.12.2026 уточняют исходный расчёт. Для входов, выходов, реле и питания кранов действует обновлённая [матрица портов](hardware/PORTS_MATRIX.md). Статус DECIDED фиксирует требования. Реализация в схеме и стендовая проверка ещё предстоят.
+Решения владельца от 29.12.2026 уточняют исходный расчёт. Для входов, выходов, реле и питания кранов действует обновлённая [матрица портов](https://www.google.com/search?q=hardware%2FPORTS_MATRIX.md). Статус DECIDED фиксирует требования. Реализация в схеме и стендовая проверка ещё предстоят.
 
 | Вопрос | Статус | Результат проверки | Материал |
 |---|---|---|---|
-| DEC-031 | DECIDED | Базовый вариант сохранён. Три контура и бойлер ГВС требуют шести точек с учётом подачи и обратки котла | [Термовходы и котловой интерфейс](hardware/PWR_CALC.md) |
-| DEC-032, DEC-033 | DECIDED | Приняты оба предложения по входам. Максимум огорода использует 9 из 9 DI на P1, отопление использует 6 из 6 термовходов P1 и P2 | [Проверка числа каналов](hardware/PWR_CALC.md) |
-| HW-01, HW-02 | DECIDED | Параметры входов и выходов и решение по PT1000 приняты. Испытание 8 × 100 мА при +70 °C не выполнено | [P1_SPECS](hardware/P1_SPECS.md) · [P1_CALC](hardware/P1_CALC.md) |
-| DEC-035 | DECIDED | Для кранов выбрана стабилизированная ветвь 24 В. Подбор преобразователя и защиты зависит от рабочего и пикового токов | [Питание кранов](hardware/PWR_CALC.md) |
-| DEC-034 | OPEN | Для выбранных кандидатов предложено 9600 8N1. Проверить ревизию CWT, модель котла и обмен на линии 30 м | [MODBUS](interfaces/MODBUS.md) · [Полевые интерфейсы](hardware/PWR_CALC.md) |
-| DEC-036 | DECIDED | Огород с бочкой занимает 6 DO на P1. Теплица с двумя зонами, K0 и KF занимает 4 DO на P1 и 4 на P2. Отопление занимает 5 DO на P1 и 0 либо 4 на P2 в зависимости от управления смесителями | [Карта выходов](hardware/PORTS_MATRIX.md) |
-| DEC-011 / HW-03 | DECIDED / DECIDED | Политика Fail-Safe утверждена (`5А`, `ADR-007`), схемное решение принято. Проверка на макете не выполнена | [ADR-007](architecture/ADR-007.md) · [INTERBOARD](interfaces/INTERBOARD.md) |
-| DEC-023 / PWR-03, DRIVE-01 | DECIDED / OPEN | Цель автономии изменена: не менее 8 ч в аварийном режиме (`DEC-042`). Для выбора АКБ и инвертора 230 В нужны замеры P1/P2, модели реле и контакторов, график включения, пусковые токи и состав нагрузок 230 В | [Нагрузки SGR.PWR](hardware/PWR_CALC.md) |
-| DEC-037 | DECIDED | Шесть независимых выходов. Для двух смесителей с управлением напряжением выделены P2.AO1 и P2.AO2. При управлении током используются P1.UO1 и P2.UO1 | [Аналоговые выходы](hardware/PORTS_MATRIX.md) |
-| HW-04, BOM-01, PWR-03 | HW-04 DECIDED; BOM-01, PWR-03 OPEN | Предварительная оценка для двух плат при питании микросхем без внешней нагрузки около 0,160 Вт. До выбора АКБ проверить токи всех шин, температурные пределы, реальные приёмники и пуск | [Режимы AO/UO](hardware/PWR_CALC.md#dec-037) |
-| DEC-038, DEC-039 | DECIDED | Утверждены питание 24 В звездой с защитой на каждую ветку и сохранение RS-485 на P1 (2 нативных, до 4 через мост `SPI/I²C → 2× UART`) | [ADR-007](architecture/ADR-007.md) |
+| DEC-031 | DECIDED | Базовый вариант сохранён. Три контура и бойлер ГВС требуют шести точек с учётом подачи и обратки котла | [Термовходы и котловой интерфейс](https://www.google.com/search?q=hardware%2FPWR_CALC.md) |
+| DEC-032, DEC-033 | DECIDED | Приняты оба предложения по входам. Максимум огорода использует 9 из 9 DI на P1, отопление использует 6 из 6 термовходов P1 и P2 | [Проверка числа каналов](https://www.google.com/search?q=hardware%2FPWR_CALC.md) |
+| HW-01, HW-02 | DECIDED | Параметры входов и выходов и решение по PT1000 приняты. Испытание 8 × 100 мА при +70 °C не выполнено | [P1\_SPECS](https://www.google.com/search?q=hardware%2FP1_SPECS.md) · [P1\_CALC](https://www.google.com/search?q=hardware%2FP1_CALC.md) |
+| DEC-035 | DECIDED | Для кранов выбрана стабилизированная ветвь 24 В. Подбор преобразователя и защиты зависит от рабочего и пикового токов | [Питание кранов](https://www.google.com/search?q=hardware%2FPWR_CALC.md) |
+| DEC-034 | OPEN | Для выбранных кандидатов предложено 9600 8N1. Проверить ревизию CWT, модель котла и обмен на линии 30 м | [MODBUS](https://www.google.com/search?q=interfaces%2FMODBUS.md) · [Полевые интерфейсы](https://www.google.com/search?q=hardware%2FPWR_CALC.md) |
+| DEC-036 | DECIDED | Огород с бочкой занимает 6 DO на P1. Теплица с двумя зонами, K0 и KF занимает 4 DO на P1 и 4 на P2. Отопление занимает 5 DO на P1 и 0 либо 4 на P2 в зависимости от управления смесителями | [Карта выходов](https://www.google.com/search?q=hardware%2FPORTS_MATRIX.md) |
+| DEC-011 / HW-03 | DECIDED / DECIDED | Политика Fail-Safe утверждена (`5А`, `ADR-007`), схемное решение принято. Проверка на макете не выполнена | [ADR-007](https://www.google.com/search?q=architecture%2FADR-007.md) · [INTERBOARD](https://www.google.com/search?q=interfaces%2FINTERBOARD.md) |
+| DEC-023 / PWR-03, DRIVE-01 | DECIDED / OPEN | Цель автономии изменена: не менее 8 ч в аварийном режиме (`DEC-042`). Для выбора АКБ и инвертора 230 В нужны замеры P1/P2, модели реле и контакторов, график включения, пусковые токи и состав нагрузок 230 В | [Нагрузки SGR.PWR](https://www.google.com/search?q=hardware%2FPWR_CALC.md) |
+| DEC-037 | DECIDED | Шесть независимых выходов. Для двух смесителей с управлением напряжением выделены P2.AO1 и P2.AO2. При управлении током используются P1.UO1 и P2.UO1 | [Аналоговые выходы](https://www.google.com/search?q=hardware%2FPORTS_MATRIX.md) |
+| HW-04, BOM-01, PWR-03 | HW-04 DECIDED; BOM-01, PWR-03 OPEN | Предварительная оценка для двух плат при питании микросхем без внешней нагрузки около 0,160 Вт. До выбора АКБ проверить токи всех шин, температурные пределы, реальные приёмники и пуск | [Режимы AO/UO](https://www.google.com/search?q=hardware%2FPWR_CALC.md%23dec-037) |
+| DEC-038, DEC-039 | DECIDED | Утверждены питание 24 В звездой с защитой на каждую ветку и сохранение RS-485 на P1 (2 нативных, до 4 через мост `SPI/I²C → 2× UART`) | [ADR-007](https://www.google.com/search?q=architecture%2FADR-007.md) |
 
 ## Статус модулей
 
 | Модуль | Стадия | Последний коммит | Ответственный | Примечание |
 |---|---|---|---|---|
-| P1 (SGR.CPU) | `P1_BOM.md` **рев. 6** (31.12.2026), нужна рев. 7. Исправления по [AUDIT-004](AUDIT/AUDIT-004.md) внесены 31.12.2026, ждут проверки | `3292cae` (проверенный срез) | circuit-engineer | 9 DI, 2 NTC, 8 DO, 2 AO+1 UO (DNP «Огород»), W5500, 2 RS-485 |
-| P2 (SGR.OPT) | `P2_BOM.md` **рев. 5** (30.12.2026); диапазон в `P2_SPECS.md` обновлён | — | circuit-engineer | Без МК. 7 DI, 4 NTC, 2 AI, 8 DO, 2 AO+1 UO |
+| P1 (SGR.CPU) | `P1_BOM.md` **рев. 7** (31.12.2026). Исправления по [AUDIT-004](https://www.google.com/search?q=AUDIT%2FAUDIT-004.md) внесены 31.12.2026, ждут проверки | `3292cae` (проверенный срез) | circuit-engineer | 9 DI, 2 NTC, 8 DO, 2 AO+1 UO (DNP «Огород»), W5500, 2 RS-485 |
+| P2 (SGR.OPT) | `P2_BOM.md` **рев. 6** (31.12.2026); диапазон в `P2_SPECS.md` обновлён | — | circuit-engineer | Без МК. 7 DI, 4 NTC, 2 AI, 8 DO, 2 AO+1 UO |
 | SGR.PWR | Логика утверждена; добавить `DC-DC 24→5 В ≥ 3 А` под `A7670E` | — | circuit-engineer | `PWR-03` |
 | SGR.DRIVE | Отложено | — | bom-selector | Ждёт `DRIVE-01` |
 | Firmware | ESP-IDF (`ADR-009`), стенд `FW-02` | — | firmware | `FUNC-005` |
 
 ## Быстрые ссылки
 
-- [P1_SPECS](hardware/P1_SPECS.md), [P2_SPECS](hardware/P2_SPECS.md), [P1_CALC](hardware/P1_CALC.md) — спецификации и расчёты плат
-- [AUDIT-001](AUDIT/AUDIT-001.md) — инженерная проверка проекта 29.12.2026
-- [AUDIT-002](AUDIT/AUDIT-002.md) — независимый аудит 30.12.2026
-- [AUDIT-003](AUDIT/AUDIT-003.md) — повторная проверка восьми правок P1 на `492c750`, 30.12.2026
-- [AUDIT-004](AUDIT/AUDIT-004.md) — A-42…A-50, HW-06 и открытые вопросы на `3292cae`, 30.12.2026
-- [Матрица портов](hardware/PORTS_MATRIX.md) — входы, распределение DO, AO и UO по сценариям, внешние реле и питание кранов
-- [INTERBOARD](interfaces/INTERBOARD.md) — контракт межплатного соединения `P1 ↔ P2`
-- [MODBUS](interfaces/MODBUS.md) — контракт шин RS-485 Modbus RTU
+- [P1\_SPECS](https://www.google.com/search?q=hardware%2FP1_SPECS.md), [P2\_SPECS](https://www.google.com/search?q=hardware%2FP2_SPECS.md), [P1\_CALC](https://www.google.com/search?q=hardware%2FP1_CALC.md) — спецификации и расчёты плат
+- [AUDIT-001](https://www.google.com/search?q=AUDIT%2FAUDIT-001.md) — инженерная проверка проекта 29.12.2026
+- [AUDIT-002](https://www.google.com/search?q=AUDIT%2FAUDIT-002.md) — независимый аудит 30.12.2026
+- [AUDIT-003](https://www.google.com/search?q=AUDIT%2FAUDIT-003.md) — повторная проверка восьми правок P1 на `492c750`, 30.12.2026
+- [AUDIT-004](https://www.google.com/search?q=AUDIT%2FAUDIT-004.md) — A-42…A-50, HW-06 и открытые вопросы на `3292cae`, 30.12.2026
+- [Матрица портов](https://www.google.com/search?q=hardware%2FPORTS_MATRIX.md) — входы, распределение DO, AO и UO по сценариям, внешние реле и питание кранов
+- [INTERBOARD](https://www.google.com/search?q=interfaces%2FINTERBOARD.md) — контракт межплатного соединения `P1 ↔ P2`
+- [MODBUS](https://www.google.com/search?q=interfaces%2FMODBUS.md) — контракт шин RS-485 Modbus RTU
 - [BOM-01](#bom-01) — подбор компонентов аналоговых выходов
-- [Расчёт нагрузок](hardware/PWR_CALC.md) — исходные данные для выбора питания и защиты
-- [ADR-001](architecture/ADR-001.md) — выбор MCU
-- [ADR-002](architecture/ADR-002.md) — диапазон температур
-- [ADR-003](architecture/ADR-003.md) — P2 и приводы
-- [ADR-004](architecture/ADR-004.md) — связь
-- [ADR-005](architecture/ADR-005.md) — датчики
-- [ADR-006](architecture/ADR-006.md) — питание
-- [ADR-007](architecture/ADR-007.md) — шина P1–P2, RS-485, питание звездой и Fail-Safe
-- [ADR-008](architecture/ADR-008.md) — полярность разрешения выходов P2
-- [ADR-009](architecture/ADR-009.md) — среда прошивки
-- [FUNC-005](requirements/FUNC-005.md) — логика полива
-- [FUNC-006](requirements/FUNC-006.md), [FUNC-007](requirements/FUNC-007.md) — логика теплицы и отопления
-- [FUNC-008](requirements/FUNC-008.md), [ADR-011](architecture/ADR-011.md) — уведомления и контроль связи
-- [ADR-010](architecture/ADR-010.md) — режим работы от АКБ
-- [ADR-012](architecture/ADR-012.md) — достоверность входов без 12 В
-- [ADR-013](architecture/ADR-013.md) — импульсное разрешение выходов P2
-- [NFUNC-005](requirements/NFUNC-005.md) — защита клемм
-- [NFUNC-004](requirements/NFUNC-004.md) — последнее слово за пользователем
-- [ACCEPTANCE](tests/ACCEPTANCE.md) — план приёмки
-- [SYSTEM](architecture/SYSTEM.md) — обзор архитектуры
-- [DECISION\_BASE](DECISION_BASE.md) — база решений
-- [WEATHER\_SENSORS](sensors/weather_sensors.md) — общие погодные датчики
-- [GARDEN\_SENSORS](sensors/GARDEN_SENSORS.md) — датчики огорода
-- [GREENHOUSE\_SENSORS](sensors/GREENHOUSE_SENSORS.md) — датчики теплицы
-- [HEATING\_SENSORS](sensors/HEATING_SENSORS.md) — датчики отопления
-- [FUNC-003](requirements/FUNC-003.md) — безопасное состояние выходов
-- [FUNC-004](requirements/FUNC-004.md) — бесперебойное питание
-- [PROJECT\_RULES](../PROJECT_RULES.md) — правила проекта
+- [Расчёт нагрузок](https://www.google.com/search?q=hardware%2FPWR_CALC.md) — исходные данные для выбора питания и защиты
+- [ADR-001](https://www.google.com/search?q=architecture%2FADR-001.md) — выбор MCU
+- [ADR-002](https://www.google.com/search?q=architecture%2FADR-002.md) — диапазон температур
+- [ADR-003](https://www.google.com/search?q=architecture%2FADR-003.md) — P2 и приводы
+- [ADR-004](https://www.google.com/search?q=architecture%2FADR-004.md) — связь
+- [ADR-005](https://www.google.com/search?q=architecture%2FADR-005.md) — датчики
+- [ADR-006](https://www.google.com/search?q=architecture%2FADR-006.md) — питание
+- [ADR-007](https://www.google.com/search?q=architecture%2FADR-007.md) — шина P1–P2, RS-485, питание звездой и Fail-Safe
+- [ADR-008](https://www.google.com/search?q=architecture%2FADR-008.md) — полярность разрешения выходов P2
+- [ADR-009](https://www.google.com/search?q=architecture%2FADR-009.md) — среда прошивки
+- [FUNC-005](https://www.google.com/search?q=requirements%2FFUNC-005.md) — логика полива
+- [FUNC-006](https://www.google.com/search?q=requirements%2FFUNC-006.md), [FUNC-007](https://www.google.com/search?q=requirements%2FFUNC-007.md) — логика теплицы и отопления
+- [FUNC-008](https://www.google.com/search?q=requirements%2FFUNC-008.md), [ADR-011](https://www.google.com/search?q=architecture%2FADR-011.md) — уведомления и контроль связи
+- [ADR-010](https://www.google.com/search?q=architecture%2FADR-010.md) — режим работы от АКБ
+- [ADR-012](https://www.google.com/search?q=architecture%2FADR-012.md) — достоверность входов без 12 В
+- [ADR-013](https://www.google.com/search?q=architecture%2FADR-013.md) — импульсное разрешение выходов P2
+- [NFUNC-005](https://www.google.com/search?q=requirements%2FNFUNC-005.md) — защита клемм
+- [NFUNC-004](https://www.google.com/search?q=requirements%2FNFUNC-004.md) — последнее слово за пользователем
+- [ACCEPTANCE](https://www.google.com/search?q=tests%2FACCEPTANCE.md) — план приёмки
+- [SYSTEM](https://www.google.com/search?q=architecture%2FSYSTEM.md) — обзор архитектуры
+- [DECISION\_BASE](https://www.google.com/search?q=DECISION_BASE.md) — база решений
+- [WEATHER\_SENSORS](https://www.google.com/search?q=sensors%2Fweather_sensors.md) — общие погодные датчики
+- [GARDEN\_SENSORS](https://www.google.com/search?q=sensors%2FGARDEN_SENSORS.md) — датчики огорода
+- [GREENHOUSE\_SENSORS](https://www.google.com/search?q=sensors%2FGREENHOUSE_SENSORS.md) — датчики теплицы
+- [HEATING\_SENSORS](https://www.google.com/search?q=sensors%2FHEATING_SENSORS.md) — датчики отопления
+- [FUNC-003](https://www.google.com/search?q=requirements%2FFUNC-003.md) — безопасное состояние выходов
+- [FUNC-004](https://www.google.com/search?q=requirements%2FFUNC-004.md) — бесперебойное питание
+- [PROJECT\_RULES](https://www.google.com/search?q=..%2FPROJECT_RULES.md) — правила проекта
