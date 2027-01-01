@@ -23,10 +23,10 @@
 | BOM-03 | Датчик давления воды не 4–20 мА (`DA110-10-RS` / `06-RS`, альт. `ОВЕН ПД100И-1х3-R`; запросить карту регистров Modbus) | Low | bom-selector | [FUNC-005](requirements/FUNC-005.md) · [P1\_BOM](BOM/P1_BOM.md) | 2026-12-29 | — |
 | NET-01 | Сервис контроля связи | Medium | владелец | [ADR-011](architecture/ADR-011.md) | 2026-12-29 | — |
 | BOM-02 | [Рев. 8 готова к AUDIT-005](#bom8result) 31.12.2026. **OPEN по закупке**. Нужны проверка диодов, согласование корпусов, цены и подтверждение полевых образцов | High | bom-selector | [P1_BOM](BOM/P1_BOM.md#open8) · [P1_VENDORS](BOM/P1_VENDORS.md) · [комплектация](hardware/P1_SPECS.md#qty3112) | 2026-12-29 | — |
-| HW-05 | **OPEN.** 31.12.2026 после [AUDIT-004](AUDIT/AUDIT-004.md) и `DEC-053` выполнены [правки схемотехника](#hw3112result). **[AUDIT-005](AUDIT/AUDIT-005.md): ввод схемы допущен с ограничениями**, внести A-57…A-61 до передачи схемы на проверку. Без проверки утечек минутный P-08 при снятом питании не разрешён | High | circuit-engineer | [P1\_SPECS](hardware/P1_SPECS.md#pwrprofile) · [P1\_CALC](hardware/P1_CALC.md#p08) · [итог](#review-005) | 2026-12-29 | до разводки P1 |
+| HW-05 | **OPEN.** 01.01.2027 [схема P1 введена](hardware/P1_SPECS.md#kicad) с A-57…A-61 из [AUDIT-005](AUDIT/AUDIT-005.md), ERC 0 / 0, [итог](#hw0101result). Ждёт проверки аудитора. До разводки рассчитать и дорисовать узел AI, NTC, AO, UO (`DEC-059`). Без проверки утечек минутный P-08 при снятом питании не разрешён | High | circuit-engineer | [Схема](../hardware/SGR.CPU/SGR.CPU.kicad_sch) · [P1\_SPECS](hardware/P1_SPECS.md#kicad) · [P1\_CALC](hardware/P1_CALC.md) | 2026-12-29 | до разводки P1 |
 | HW-06 | **OPEN.** 31.12.2026 F1 переведён на `+12V_SENS` во всех местах `PWR_CALC`, заданы контакты и перемычка DI1. Осталось: тип выхода образца и F-01 на 30 м. Схему не держит (`DEC-057`) | High | circuit-engineer | [ADR-005](architecture/ADR-005.md) · [P1\_CALC](hardware/P1_CALC.md) · [PWR\_CALC](hardware/PWR_CALC.md) | 2026-12-30 | до заказа платы P1 |
 | FW-02 | Стенд B-01…B-06, B-02+, B-03+ (`ESP32-S3` + `W5500`, `XCELL`/`A7670E`) | High | firmware | [ACCEPTANCE](tests/ACCEPTANCE.md) | 2026-12-29 | — |
-| AUD-01 | **OPEN.** 31.12.2026 выполнен [AUDIT-005](AUDIT/AUDIT-005.md) на `0bbc979`: **допуск к схеме P1 «Огород» — да, с ограничениями** ([итог](#review-005)). Осталось проверить готовую схему до разводки | High | engineering-auditor | [AUDIT-002](AUDIT/AUDIT-002.md) · [AUDIT-003](AUDIT/AUDIT-003.md) · [AUDIT-004](AUDIT/AUDIT-004.md) · [AUDIT-005](AUDIT/AUDIT-005.md) · [таблица](#gate-check) | 2026-12-29 | до разводки P1 |
+| AUD-01 | **OPEN.** 31.12.2026 выполнен [AUDIT-005](AUDIT/AUDIT-005.md) на `0bbc979`: **допуск к схеме P1 «Огород» — да, с ограничениями** ([итог](#review-005)). **Схема готова к проверке с 01.01.2027**, [что проверить](#hw0101result) | High | engineering-auditor | [AUDIT-002](AUDIT/AUDIT-002.md) · [AUDIT-003](AUDIT/AUDIT-003.md) · [AUDIT-004](AUDIT/AUDIT-004.md) · [AUDIT-005](AUDIT/AUDIT-005.md) · [таблица](#gate-check) | 2026-12-29 | до разводки P1 |
 
 **Закрыты и перенесены в таблицу решений ниже:** `ARCH-01`, `ARCH-02`, `ARCH-03`, `ARCH-04`, `ARCH-05`, `HW-01`, `HW-02`, `HW-03`, `PWR-01`, `PWR-02`, `FW-01`, `ARCH-06`, `ARCH-07`, `ARCH-08`, `ARCH-09`, `HW-04`, `LOGIC-01`, `DEC-041`, `PWR-04`.
 
@@ -34,7 +34,7 @@
 
 | ID | Решение | Статус | Ссылка | Дата принятия | Внедрено в |
 |---|---|---|---|---|---|
-| ARCH-01 | MCU P1: ESP32-S3-WROOM-1U-N16R2 | DECIDED | [ADR-001](architecture/ADR-001.md) | 2026-12-26 | `P1_BOM` (рев. 2–5) |
+| ARCH-01 | MCU P1: ESP32-S3-WROOM-1U-N16R2 | IMPLEMENTED | [ADR-001](architecture/ADR-001.md) | 2026-12-26 | `P1_BOM` (рев. 2–5); [схема P1, лист 06](../hardware/SGR.CPU/SGR.CPU.kicad_sch), 01.01.2027 |
 | ARCH-07 | **Обновлено 30.12.2026:** внутри шкафа **`0…+70 °C`** (прежде −10…+70 °C), датчики снаружи макс. +50 °C | DECIDED | [ADR-002](architecture/ADR-002.md) · [NFUNC-001](requirements/NFUNC-001.md) | 2026-12-26 / 2026-12-30 | `P1_BOM`, `P2_BOM` (рев. 4–5) |
 | ARCH-02 | P2 без своего МК | DECIDED | [ADR-003](architecture/ADR-003.md) | 2026-12-26 | — |
 | ARCH-04 | Внешней телеметрии нет, локальный веб *(уведомления — `DEC-044`)* | DECIDED | [ADR-004](architecture/ADR-004.md) | 2026-12-26 | — |
@@ -47,23 +47,23 @@
 | ARCH-03 | SGR.DRIVE отдельной платой, RS-485 Modbus RTU | DECIDED | [ADR-003](architecture/ADR-003.md) | 2026-12-26 | — |
 | DEC-011 | Fail-Safe (5А) | DECIDED | [ADR-007](architecture/ADR-007.md) · [FUNC-003](requirements/FUNC-003.md) | 2026-12-29 | — |
 | DEC-016 | Удалены ошибочные записи «УТВЕРЖДЕНО, проверено на стенде» | DECIDED | [GREENHOUSE\_SENSORS](sensors/GREENHOUSE_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-018 | Ethernet (W5500) на P1 всегда устанавливается | DECIDED | [DECISION\_BASE](DECISION_BASE.md) | 2026-12-27 | `P1_BOM` (рев. 2–5) |
+| DEC-018 | Ethernet (W5500) на P1 всегда устанавливается | IMPLEMENTED | [DECISION\_BASE](DECISION_BASE.md) | 2026-12-27 | `P1_BOM` (рев. 2–5); [схема P1, лист 12](../hardware/SGR.CPU/SGR.CPU.kicad_sch), 01.01.2027 |
 | DEC-023 | ~~Полная работа от АКБ 8 ч~~ Заменено `DEC-042` | ЗАМЕНЕНО | [ADR-010](architecture/ADR-010.md) | 2026-12-29 | — |
 | DEC-027 | Огород, теплица, отопление — отдельные сценарии | DECIDED | [DECISION\_BASE](DECISION_BASE.md) | 2026-12-27 | `docs/sensors/` |
 | DEC-028 | Погодные датчики общие | DECIDED | [WEATHER\_SENSORS](sensors/weather_sensors.md) | 2026-12-27 | `docs/sensors/` |
 | DEC-029 | Огород: 3 источника, 4 зоны, F1 | DECIDED | [GARDEN\_SENSORS](sensors/GARDEN_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
 | DEC-030 | Теплица (P1+P2) | DECIDED | [GREENHOUSE\_SENSORS](sensors/GREENHOUSE_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
 | DEC-031 | Отопление: 3 контура + ГВС | DECIDED | [HEATING\_SENSORS](sensors/HEATING_SENSORS.md) | 2026-12-27 | `docs/sensors/` |
-| DEC-032 | P1: 9 DI | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) | 2026-12-29 | — |
+| DEC-032 | P1: 9 DI | IMPLEMENTED | [Матрица](hardware/PORTS_MATRIX.md) | 2026-12-29 | [схема P1, лист 10](../hardware/SGR.CPU/SGR.CPU.kicad_sch), 01.01.2027 |
 | DEC-033 | P2: 4 термовхода NTC | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) | 2026-12-29 | — |
 | DEC-035 | Стабилизированная ветвь 24 В DC на SGR.PWR | DECIDED | [PWR\_CALC](hardware/PWR_CALC.md) | 2026-12-29 | — |
 | DEC-036 | P1 и P2 по 8 транзисторных DO | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) | 2026-12-29 | — |
 | DEC-037 | На P1 и P2 по 2 AO + 1 UO | DECIDED | [Матрица](hardware/PORTS_MATRIX.md) | 2026-12-29 | `P1_BOM`, `P2_BOM` (рев. 2–5) |
 | DEC-038 | Питание 24 В звездой | DECIDED | [ADR-007](architecture/ADR-007.md) | 2026-12-29 | — |
 | DEC-039 | RS-485 на P1 | DECIDED | [ADR-007](architecture/ADR-007.md) | 2026-12-29 | — |
-| HW-01 | DI / DO (`2 × TPS4H000`) | DECIDED | [P1\_SPECS](hardware/P1_SPECS.md) · [P1\_CALC](hardware/P1_CALC.md) | 2026-12-29 | `P1_CALC.md#ilim` |
+| HW-01 | DI / DO (`2 × TPS4H000`) | IMPLEMENTED | [P1\_SPECS](hardware/P1_SPECS.md) · [P1\_CALC](hardware/P1_CALC.md) | 2026-12-29 | `P1_CALC.md#ilim`; [схема P1, лист 09 и 10](../hardware/SGR.CPU/SGR.CPU.kicad_sch), 01.01.2027 |
 | HW-02 | AI: MCP3208 + REF3030 | DECIDED | [P1\_CALC](hardware/P1_CALC.md) | 2026-12-29 | — |
-| HW-03 | Fail-Safe аппаратный | DECIDED | [P1\_SPECS](hardware/P1_SPECS.md) | 2026-12-29 | — |
+| HW-03 | Fail-Safe аппаратный | IMPLEMENTED | [P1\_SPECS](hardware/P1_SPECS.md) | 2026-12-29 | [схема P1, лист 08](../hardware/SGR.CPU/SGR.CPU.kicad_sch), 01.01.2027 |
 | HW-04 | AO/UO: MCP4822 + LM358B + AD5412 + оптореле | DECIDED | [P1\_SPECS](hardware/P1_SPECS.md) | 2026-12-29 | `P1_BOM`, `P2_BOM` (рев. 2–5) |
 | ARCH-10 | ~~Статический `IB_OUT_EN`~~ Заменено `ARCH-12` | ЗАМЕНЕНО | [ADR-008](architecture/ADR-008.md) | 2026-12-29 | — |
 | ARCH-11 | Без 12 В/АЦП все 10 входов P1 недостоверны | DECIDED | [ADR-012](architecture/ADR-012.md) | 2026-12-30 | — |
@@ -77,21 +77,22 @@
 | DEC-043 | Последнее слово за пользователем | DECIDED | [NFUNC-004](requirements/NFUNC-004.md) | 2026-12-29 | — |
 | DEC-044 | SMS/Telegram + контроль молчания 1 ч / 15 мин | DECIDED | [ADR-011](architecture/ADR-011.md) | 2026-12-29 | `P1_BOM` (рев. 2–5) |
 | LOGIC-01 | Логика полива | DECIDED | [FUNC-005](requirements/FUNC-005.md) | 2026-12-29 | — |
-| PWR-04 | Вход `MAINS_OK` | DECIDED | [ADR-010](architecture/ADR-010.md) | 2026-12-29 | — |
+| PWR-04 | Вход `MAINS_OK` | IMPLEMENTED | [ADR-010](architecture/ADR-010.md) | 2026-12-29 | [схема P1, лист 10](../hardware/SGR.CPU/SGR.CPU.kicad_sch), 01.01.2027 |
 | DEC-045 | После пропажи питания: расписание продолжается, прерванный полив — нет, повтор на том же кране блокируется | DECIDED | [ADR-014](architecture/ADR-014.md) | 2026-12-30 | — |
 | DEC-046 | Бочка опустела во время полива: выбор пользователя, по умолчанию долить и продолжить | DECIDED | [FUNC-005](requirements/FUNC-005.md) | 2026-12-30 | — |
 | DEC-047 | Механический поплавковый клапан на доливе | DECIDED | [FUNC-005](requirements/FUNC-005.md) | 2026-12-30 | — |
 | DEC-048 | Протечка и авария насоса: контакт замкнут — норма | DECIDED | [FUNC-005](requirements/FUNC-005.md) | 2026-12-30 | — |
 | DEC-049 | Кабель до уличного датчика температуры (1-Wire) — не длиннее 16 м и не больше 850 пФ. *Для «Огорода» заменено `DEC-050`, действует только при монтаже узла 1-Wire* | DECIDED | [ADR-005](architecture/ADR-005.md) · [NFUNC-003](requirements/NFUNC-003.md) · [P1\_CALC](hardware/P1_CALC.md#ow) | 2026-12-30 | — |
-| DEC-050 | Уличная температура в «Огороде» — датчик RS-485 на порту 1 *(порт заменён на 2, `DEC-058`)*, до 30 м. Узел 1-Wire на плату не ставится | DECIDED | [ADR-005](architecture/ADR-005.md) · [MODBUS](interfaces/MODBUS.md) · [P1\_CALC](hardware/P1_CALC.md#ow) · [P1\_SPECS](hardware/P1_SPECS.md#rev3112) | 2026-12-31 | — |
+| DEC-050 | Уличная температура в «Огороде» — датчик RS-485 на порту 1 *(порт заменён на 2, `DEC-058`)*, до 30 м. Узел 1-Wire на плату не ставится | IMPLEMENTED | [ADR-005](architecture/ADR-005.md) · [MODBUS](interfaces/MODBUS.md) · [P1\_CALC](hardware/P1_CALC.md#ow) · [P1\_SPECS](hardware/P1_SPECS.md#rev3112) | 2026-12-31 | [схема P1, лист 13 и 14 (1-Wire DNP)](../hardware/SGR.CPU/SGR.CPU.kicad_sch), 01.01.2027 |
 | DEC-051 | Первая партия — **1 плата P1**. Детали покупает монтажник, который паяет плату. Наличие, срок и минимальная партия не важны, важно, что артикул продаётся в РФ | DECIDED | [Запрет замен](hardware/P1_SPECS.md#subst) | 2026-12-31 | — |
-| DEC-052 | Детали для подключения P2 монтируются на первой плате сразу | DECIDED | [P1\_SPECS](hardware/P1_SPECS.md#rev3112) | 2026-12-31 | — |
+| DEC-052 | Детали для подключения P2 монтируются на первой плате сразу | IMPLEMENTED | [P1\_SPECS](hardware/P1_SPECS.md#rev3112) | 2026-12-31 | [схема P1, лист 07 и 08](../hardware/SGR.CPU/SGR.CPU.kicad_sch), 01.01.2027 |
 | DEC-053 | Профили питания «без АКБ» и «с АКБ»: краны закрываются при 19,2 / 21,3 В, возврат при 19,4 В в течение 10 с, три отключения за час — ждать решения | DECIDED | [ADR-006](architecture/ADR-006.md#profiles) · [ADR-010](architecture/ADR-010.md) · [Профили P1](hardware/P1_SPECS.md#pwrprofile) | 2026-12-31 | — |
 | DEC-054 | Уличный датчик температуры не отвечает: автополив запрещён; по выбору — по расписанию в отмеченный тёплый сезон | DECIDED | [FUNC-005](requirements/FUNC-005.md#t1fail) | 2026-12-31 | — |
 | DEC-055 | Плата одна: 24 В на `X485` и `XDO` и импульс ±1 кВ — только со второй платой, до неё статус «расчёт» | DECIDED | [NFUNC-005](requirements/NFUNC-005.md#oneboard) · [ACCEPTANCE](tests/ACCEPTANCE.md) · [Матрица №6](hardware/P1_SPECS.md#test6) | 2026-12-31 | — |
 | DEC-056 | Время долива и полива от АКБ списывается вперёд по минуте, сбросы предел не продлевают | DECIDED | [ADR-014](architecture/ADR-014.md#quota) | 2026-12-31 | — |
 | DEC-057 | Схема P1 не ждёт замеров образцов F-01…F-05. Замеров ждёт заказ платы | DECIDED | [ACCEPTANCE](tests/ACCEPTANCE.md) | 2026-12-31 | — |
-| DEC-058 | Уличный датчик температуры T1 в «Огороде» — на порту RS-485 **№2**, отдельным кабелем. Датчики почвы остаются на порту 1, скорости портов независимы. Заменяет «порт 1» в `DEC-050`, схема P1 не меняется. Прогрев T1 — 10 минут | DECIDED | [ADR-005](architecture/ADR-005.md#t1port) · [MODBUS](interfaces/MODBUS.md) · [FUNC-005](requirements/FUNC-005.md#t1warm) · [задания](#task-058) | 2026-12-31 | — |
+| DEC-058 | Уличный датчик температуры T1 в «Огороде» — на порту RS-485 **№2**, отдельным кабелем. Датчики почвы остаются на порту 1, скорости портов независимы. Заменяет «порт 1» в `DEC-050`, схема P1 не меняется. Прогрев T1 — 10 минут | IMPLEMENTED | [ADR-005](architecture/ADR-005.md#t1port) · [MODBUS](interfaces/MODBUS.md) · [FUNC-005](requirements/FUNC-005.md#t1warm) · [задания](#task-058) | 2026-12-31 | [схема P1, лист 13](../hardware/SGR.CPU/SGR.CPU.kicad_sch), 01.01.2027, документы схемотехника |
+| DEC-059 | На первой P1 сохранить места под аналоговые входы и выходы (AI, NTC, AO, UO), детали не монтировать. Подтверждает `DEC-041`. До разводки узел рассчитать и дорисовать | DECIDED | [P1\_SPECS](hardware/P1_SPECS.md#kicad) | 2027-01-01 | — |
 
 ## Уточнения владельца от 30.12.2026 (`1-А / 2-А / 3-А / 4-А` и температура)
 
@@ -112,13 +113,13 @@
 | Роль | Задача сейчас | Результат | Чего ждёт |
 |---|---|---|---|
 | Владелец | Купить образцы: YF-S401, 2W51-20 с катушкой ES DC24, один датчик почвы CWT, 4 поплавка; при желании `DA110` (после карты регистров) и `A7670E`. Схема их не ждёт, заказ платы ждёт (`DEC-057`) | Замеры F-01…F-05 | — |
-| circuit-engineer | 31.12.2026 выполнены [ответы подборщику и исправления](#task-3112) и [правки по вечернему заданию](#hw3112result). **Сейчас: схема P1** с условиями A-57…A-61 из [AUDIT-005](AUDIT/AUDIT-005.md) | [P1\_SPECS](hardware/P1_SPECS.md), [P1\_CALC](hardware/P1_CALC.md), `hardware/SGR.CPU/` | Допуск дан 31.12.2026 |
-| engineering-auditor | [AUDIT-005](AUDIT/AUDIT-005.md) выполнен 31.12.2026. Дальше — проверка готовой схемы | Отчёт до разводки | Схема P1 |
-| bom-selector | [Рев. 8 подготовлена 31.12.2026](#bom8result), [задание](#task-3112b). P2_BOM остаётся рев. 6 | [P1_BOM](BOM/P1_BOM.md) · [сравнение](BOM/P1_VENDORS.md) | Готово к аудиту, допуск к заказу OPEN |
+| circuit-engineer | 31.12.2026 выполнены [ответы подборщику и исправления](#task-3112) и [правки по вечернему заданию](#hw3112result). **01.01.2027 [схема P1 введена](#hw0101result)** с A-57…A-61, T1 перенесён на порт 2. Дальше: узел AI/NTC/AO/UO (`DEC-059`), замечания аудитора, затем разводка | [P1\_SPECS](hardware/P1_SPECS.md#kicad), [P1\_CALC](hardware/P1_CALC.md), [`hardware/SGR.CPU/`](../hardware/SGR.CPU/SGR.CPU.kicad_sch) | Проверки схемы |
+| engineering-auditor | [AUDIT-005](AUDIT/AUDIT-005.md) выполнен 31.12.2026. **Сейчас: проверка готовой схемы**, [список](#hw0101result) | Отчёт до разводки | Ничего, схема готова 01.01.2027 |
+| bom-selector | [Рев. 8 подготовлена 31.12.2026](#bom8result). **Сейчас: рев. 9** по [изменениям из схемы](hardware/P1_SPECS.md#bom9) и [DEC-058](#task-058). P2_BOM остаётся рев. 6 | [P1_BOM](BOM/P1_BOM.md) · [сравнение](BOM/P1_VENDORS.md) | Готово к аудиту, допуск к заказу OPEN |
 | firmware | `FW-02` · B-01…B-06, B-02+, B-03+ и сценарии A-42, A-50, A-53…A-55 из [AUDIT-004](AUDIT/AUDIT-004.md). Порядок разрешения выходов, достоверность входов, адрес покоя 110, работа от USB — [P1\_SPECS, «Требования к прошивке»](hardware/P1_SPECS.md#требования-к-прошивке). Логика полива — по новой редакции [FUNC-005](requirements/FUNC-005.md) и [ADR-014](architecture/ADR-014.md) | `firmware/`, протокол | — |
-| system-architect | **Выполнено 31.12.2026:** `DEC-050`, профили питания, отказ T1, приёмка одной платы, требования по A-53…A-55, роль firmware, [T1 на порту 2](#task-058). Дальше — [A-64 и строка CH4 в ADR-006](#review-005), A-56 и `LOGIC-02` до схемы P2, реакция на ветер вместе с прошивкой | Требования | — |
+| system-architect | **Выполнено 31.12.2026:** `DEC-050`, профили питания, отказ T1, приёмка одной платы, требования по A-53…A-55, роль firmware, [T1 на порту 2](#task-058). Дальше — [A-64, строка CH4 и порог 21,3 В в ADR-006](#hw0101result), A-56 и `LOGIC-02` до схемы P2, реакция на ветер вместе с прошивкой | Требования | — |
 
-**Порядок:** [правки P1 выполнены](#hw3112result) → [P1_BOM рев. 8 готова](#bom8result) → [AUDIT-005 выполнен, допуск дан](#review-005) → **схема P1** → проверка схемы → разводка → **замеры образцов F-01…F-05** → заказ и макет P1 → пересчёт АКБ → P2 и SGR.PWR. Образцы, `BOM-02` и `FW-02` идут параллельно.
+**Порядок:** [правки P1 выполнены](#hw3112result) → [P1_BOM рев. 8 готова](#bom8result) → [AUDIT-005 выполнен, допуск дан](#review-005) → [схема P1 введена](#hw0101result) → **проверка схемы** → разводка → **замеры образцов F-01…F-05** → заказ и макет P1 → пересчёт АКБ → P2 и SGR.PWR. Образцы, `BOM-02` и `FW-02` идут параллельно.
 
 <a id="gate-check"></a>
 
@@ -192,6 +193,33 @@
 | До комплектации | A-65 ссылки на рев. 8 и расчёт под Littelfuse `SMAJ5.0CA` | circuit-engineer, bom-selector |
 | До схемы P2 | A-56 без изменений | system-architect |
 
+<a id="hw0101result"></a>
+
+### Схема P1 «Огород» · результат circuit-engineer, 01.01.2027
+
+Основание — срез [ff60168](https://github.com/torvoloda51/microclimate-iot/commit/ff60168), поручение владельца и условия [AUDIT-005](#review-005). Сделано: [схема KiCad на 14 листах](hardware/P1_SPECS.md#kicad), расчёты и документы схемотехника. Платы, измерений и независимой проверки нет. Замечания A-57…A-62 и A-65 закрывает аудитор, статус REVIEWED не присвоен.
+
+| ID | Сделано | Осталось |
+|---|---|---|
+| A-57 | [330 Ом и `BAT54`](hardware/P1_CALC.md#rst57): пик 3,91 вместо 6,9 В | осциллограф |
+| A-58 | [20 / 1,0 кОм и 1 мкФ](hardware/P1_CALC.md#wet): 19,51 и 19,31 В в худшем случае | строка в `ADR-006`, P-VLOW |
+| A-59 | [таймер 1,63…2,42 с](hardware/P1_CALC.md#wdt59), [остальные номиналы](hardware/P1_CALC.md#pins59) | измерить при 0 и +70 °C |
+| A-60 | [одно требование и один корпус SMC](hardware/P1_SPECS.md#diodes60) на пять диодов, второе место для защиты eFuse | кривые `B560C-13-F` |
+| A-61 | [четыре резистора монтируются, пороги P-08 разделены](hardware/P1_CALC.md#p08) | утечки при +70 °C |
+| A-62 | [формулировка `LM66200`](hardware/P1_CALC.md#usb), контрольная точка `MUX_ST` | P-USB |
+| A-65 | ссылки на рев. 8, расчёт под Littelfuse `SMAJ5.0CA`, 7,44 В | `P1_BOM` |
+| DEC-058 | T1 на `X485.4–.6` в `P1_SPECS`, `P1_CALC`, `PORTS_MATRIX`, `PWR_CALC` и на схеме | второй кабель |
+
+**IMPLEMENTED** поставлено девяти решениям, которые целиком видны на схеме P1. Решения, общие с P2 (`DEC-036`, `DEC-038`, `PWR-05`, `ARCH-11…13`), и `HW-02`, где входы 4–20 мА не нарисованы, остаются DECIDED.
+
+| Роль | Что сделать |
+|---|---|
+| engineering-auditor | Проверить схему до разводки по [плану AUDIT-005](AUDIT/AUDIT-005.md). Отдельно: выводы десяти микросхем, которых нет в библиотеках KiCad; средние точки `W5500`; допущения таймера; решения [«без требования документов»](hardware/P1_SPECS.md#kicad) |
+| bom-selector | `P1_BOM` рев. 9 по [списку](hardware/P1_SPECS.md#bom9): плёночный конденсатор таймера, один диод SMC на пять мест, `BAT54` ×2, четыре разрядных резистора, пассив по обозначениям |
+| system-architect | `ADR-006`: ошибка CH4 ±0,34 В вместо ±0,24 В, показание при 20,0 В — 19,51 В. Для профиля с АКБ порог 21,3 В гарантирует только 20,95 В вместо 21,0 В, **предлагается 21,4 В**. Первого огорода не касается. В `ADR-012` настоящие границы CH5 9,87…14,17 В |
+| firmware | `OUT_EN_REQ` после включения держать не меньше 1 мс, номера контрольных точек — на листе 08 |
+| circuit-engineer | Рассчитать защиту клемм и дорисовать узел AI, NTC, AO, UO (DNP). **Ответ владельца 01.01.2027:** места на первой плате сохранить (`DEC-059`). Без этого узла разводку не начинать |
+
 <a id="task-058"></a>
 
 ### DEC-058 · T1 на порту 2, 31.12.2026
@@ -200,7 +228,7 @@
 
 | Роль | Что сделать | Где |
 |---|---|---|
-| circuit-engineer | T1 перенести с `X485.1–.3` на `X485.4–.6`. Подписать, что к одному контакту `XSENS.7/.8` подходят два кабеля. Схема, детали и расчёт защиты не меняются | `P1_SPECS` (строки «Уличная температура», `X485`), `P1_CALC` (1-Wire, вариант B), `PORTS_MATRIX`, `PWR_CALC` §3 и журнал замеров |
+| circuit-engineer | **Выполнено 01.01.2027.** T1 перенести с `X485.1–.3` на `X485.4–.6`. Подписать, что к одному контакту `XSENS.7/.8` подходят два кабеля. Схема, детали и расчёт защиты не меняются | `P1_SPECS` (строки «Уличная температура», `X485`), `P1_CALC` (1-Wire, вариант B), `PORTS_MATRIX`, `PWR_CALC` §3 и журнал замеров |
 | bom-selector | Снять условие «общие 9600 8N1 с почвой»: T1 можно покупать независимо от F-04. Добавить второй кабель RS-485 до 30 м и вторую пару концевых резисторов | `P1_BOM` (T1, «Монтаж»), `P1_VENDORS` §1, `weather_sensors` |
 | firmware | Два независимых опроса со своими скоростями, прогрев T1, отказы по таблице. Опрос датчиков можно начинать | [MODBUS](interfaces/MODBUS.md), [FUNC-005](requirements/FUNC-005.md#t1fail) |
 | Владелец | Проложить к T1 отдельный кабель: витая пара, общий провод и питание, до 30 м | — |
@@ -677,7 +705,7 @@
 
 | Модуль | Стадия | Последний коммит | Ответственный | Примечание |
 |---|---|---|---|---|
-| P1 (SGR.CPU) | [P1_BOM рев. 8](BOM/P1_BOM.md) (31.12.2026), [результат](#bom8result). [Исправления по AUDIT-004 и вечернему заданию](#hw3112result) внесены 31.12.2026, [допуск к схеме дан с ограничениями](#review-005) | `0bbc979` (проверенный срез) | circuit-engineer | 9 DI, 2 NTC, 8 DO, 2 AO+1 UO (DNP «Огород»), W5500, 2 RS-485 |
+| P1 (SGR.CPU) | **[Схема введена](#hw0101result) 01.01.2027**, ждёт проверки. [P1_BOM рев. 8](BOM/P1_BOM.md) (31.12.2026), [результат](#bom8result). [Исправления по AUDIT-004 и вечернему заданию](#hw3112result) внесены 31.12.2026, [допуск к схеме дан с ограничениями](#review-005) | `0bbc979` (проверенный срез) | circuit-engineer | 9 DI, 2 NTC, 8 DO, 2 AO+1 UO (DNP «Огород»), W5500, 2 RS-485 |
 | P2 (SGR.OPT) | `P2_BOM.md` **рев. 6** (31.12.2026); диапазон в `P2_SPECS.md` обновлён | — | circuit-engineer | Без МК. 7 DI, 4 NTC, 2 AI, 8 DO, 2 AO+1 UO |
 | SGR.PWR | Логика утверждена; добавить `DC-DC 24→5 В ≥ 3 А` под `A7670E` | — | circuit-engineer | `PWR-03` |
 | SGR.DRIVE | Отложено | — | bom-selector | Ждёт `DRIVE-01` |

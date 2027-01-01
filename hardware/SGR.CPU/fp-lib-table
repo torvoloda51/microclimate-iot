@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "SGR.CPU")(type "KiCad")(uri "${KIPRJMOD}/SGR.CPU.pretty")(options "")(descr "Посадочные места P1"))
+)

@@ -1,0 +1,31 @@
+ERC report (01.01.2027, KiCad 7.0.11, Encoding UTF8)
+
+***** Sheet /
+
+***** Sheet /02_PWR_IN/
+
+***** Sheet /03_BUCK/
+
+***** Sheet /04_USB_CORE/
+
+***** Sheet /05_SENS_PWR/
+
+***** Sheet /06_MCU/
+
+***** Sheet /07_IO_IB/
+
+***** Sheet /08_FAILSAFE/
+
+***** Sheet /09_DO/
+
+***** Sheet /10_DI/
+
+***** Sheet /11_ADC_CELL/
+
+***** Sheet /12_ETH/
+
+***** Sheet /13_RS485/
+
+***** Sheet /14_1WIRE_5V_DNP/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
