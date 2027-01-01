@@ -1,0 +1,41 @@
+menu "SGR: стенд B-01...B-04"
+    choice BENCH_ROLE
+        prompt "Роль платы"
+        default BENCH_ROLE_DUT
+        config BENCH_ROLE_DUT
+            bool "Проверяемая плата"
+        config BENCH_ROLE_GENERATOR
+            bool "Генератор импульсов (вторая плата ESP32-S3)"
+    endchoice
+    config BENCH_GEN_SELF
+        bool "Проверяемая плата сама даёт импульсы (только наладка, в протокол не идёт)"
+        default n
+        depends on BENCH_ROLE_DUT
+    config BENCH_WIND_BOUNCE
+        bool "Вход ветра: подавление дребезга 1...5 мс вместо 1 кГц (B-02, вторая часть)"
+        default n
+    config BENCH_NET
+        bool "Точка доступа Wi-Fi и веб (B-01)"
+        default y
+        depends on BENCH_ROLE_DUT
+    config BENCH_ETH
+        bool "W5500 (B-01)"
+        default y
+        depends on BENCH_NET
+    config BENCH_ETH_RST_GPIO
+        int "GPIO сброса W5500 на стенде (-1 - не подключён)"
+        default 21
+        help
+            На плате P1 сброс идёт от расширителя 0x20 P12, на стенде - от свободного вывода.
+    config BENCH_FLASH_PERIOD_S
+        int "Имитация обновления: пауза между проходами записи во второй раздел, с (-1 - выключено)"
+        default 600
+        help
+            0 - непрерывно, для B-02 и B-03. Для 72 ч B-01 оставить 600.
+    config BENCH_STATE_PERIOD_S
+        int "Запись состояния ADR-014, раз в N секунд (0 - выключено)"
+        default 60
+    config BENCH_RESET_PERIOD_S
+        int "B-04: сброс по кругу (программный, сторож задач, паника) раз в N секунд, 0 - выключено"
+        default 0
+endmenu

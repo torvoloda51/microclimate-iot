@@ -1,0 +1,17 @@
+# Тесты логики на компьютере, железо и ESP-IDF не нужны:
+#   cmake -S firmware/tests -B build-host && cmake --build build-host && ctest --test-dir build-host --output-on-failure
+cmake_minimum_required(VERSION 3.16)
+project(sgr_host_tests C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_EXTENSIONS ON)
+add_compile_options(-Wall -Wextra -Wshadow -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=all)
+add_link_options(-fsanitize=address,undefined)
+set(C ${CMAKE_CURRENT_SOURCE_DIR}/../components)
+add_library(logic STATIC ${C}/irrigation/irrigation.c ${C}/di_valid/di_valid.c)
+target_include_directories(logic PUBLIC ${C}/irrigation/include ${C}/di_valid/include)
+enable_testing()
+foreach(t test_irrigation test_di_valid test_fuzz)
+  add_executable(${t} ${t}.c)
+  target_link_libraries(${t} logic m)
+  add_test(NAME ${t} COMMAND ${t})
+endforeach()
