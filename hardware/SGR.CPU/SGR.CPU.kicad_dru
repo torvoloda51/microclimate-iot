@@ -1,0 +1,21 @@
+(version 1)
+# P1 (SGR.CPU), A-67. Основание - docs/hardware/P1_SPECS.md, "Задание на разводку".
+# Последнее подходящее правило главнее. Домены RS-485 заданы классами цепей ISO1 и ISO2.
+
+(rule iso_rs485_port1
+  (condition "A.NetClass == 'ISO1' && B.NetClass != 'ISO1'")
+  (constraint clearance (min 2.0mm)))
+
+(rule iso_rs485_port2
+  (condition "A.NetClass == 'ISO2' && B.NetClass != 'ISO2'")
+  (constraint clearance (min 2.0mm)))
+
+# Остров RTN не должен сливаться с GND: зазор больше обычного
+(rule rtn_islands
+  (condition "(A.NetName == '/02_PWR_IN/RTN1' || A.NetName == '/05_SENS_PWR/RTN2' || A.NetName == '/05_SENS_PWR/RTN3') && A.NetName != B.NetName && A.Type != 'Pad' && B.Type != 'Pad'")
+  (constraint clearance (min 0.4mm)))
+
+# Между площадками одной детали действует шаг её посадки, а не зазор класса цепей
+(rule pads_of_one_part
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent")
+  (constraint clearance (min 0.15mm)))

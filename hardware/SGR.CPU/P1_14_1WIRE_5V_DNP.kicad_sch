@@ -6,8 +6,8 @@
 
   (title_block
     (title "DNP в Огороде: 1-Wire, 5 В датчиков")
-    (date "2027-01-01")
-    (rev "A, ввод 1")
+    (date "2027-01-02")
+    (rev "A, ввод 4")
     (company "microclimate-iot / P1 (SGR.CPU)")
     (comment 1 "Исполнение Огород. Схема до проверки аудитором, не для изготовления")
     (comment 2 "circuit-engineer")
@@ -1733,7 +1733,7 @@
     (property "Datasheet" "" (at 134.62 52.07 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "MPN" "B560C-13-F (кандидат)" (at 134.62 52.07 0)
+    (property "MPN" "SK56SMC-3G (Diotec)" (at 134.62 52.07 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "BOM" "P-SCH-GND" (at 134.62 52.07 0)

@@ -4,7 +4,16 @@
       "defaults": {},
       "diff_pair_dimensions": [],
       "drc_exclusions": [],
-      "rules": {},
+      "rules": {
+        "min_clearance": 0.15,
+        "min_copper_edge_clearance": 0.5,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_through_hole_diameter": 0.2,
+        "min_track_width": 0.15,
+        "min_via_annular_width": 0.13,
+        "min_via_diameter": 0.5
+      },
       "track_widths": [],
       "via_dimensions": []
     }
@@ -19,10 +28,408 @@
     "version": 1
   },
   "net_settings": {
-    "classes": [],
+    "classes": [
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "ISO1",
+        "clearance": 0.25,
+        "track_width": 0.5,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "ISO2",
+        "clearance": 0.25,
+        "track_width": 0.5,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "PWR24",
+        "clearance": 0.3,
+        "track_width": 2.0,
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "PWR",
+        "clearance": 0.2,
+        "track_width": 0.8,
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "SW",
+        "clearance": 0.3,
+        "track_width": 1.5,
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "SURGE",
+        "clearance": 0.5,
+        "track_width": 1.0,
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.29,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "USB",
+        "clearance": 0.2,
+        "track_width": 0.29,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "bus_width": 12,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.24,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "name": "ETH",
+        "clearance": 0.2,
+        "track_width": 0.24,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      }
+    ],
     "meta": {
-      "version": 0
-    }
+      "version": 3
+    },
+    "net_colors": null,
+    "netclass_assignments": null,
+    "netclass_patterns": [
+      {
+        "netclass": "ISO1",
+        "pattern": "/13_RS485/COM1_GND"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "/13_RS485/VISO1"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "/13_RS485/A1_N"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "/13_RS485/B1_N"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "/13_RS485/X485_A1"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "/13_RS485/X485_B1"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "Net-(JP1301-B)"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "Net-(JP1302-B)"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "Net-(JP1303-B)"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "Net-(F1301-LINE-Pad3)"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "Net-(F1302-LINE-Pad3)"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "unconnected-(F1301-NU-Pad2)"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "unconnected-(F1302-NU-Pad2)"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "unconnected-(U1301-NC-Pad11)"
+      },
+      {
+        "netclass": "ISO1",
+        "pattern": "unconnected-(U1301-NC-Pad14)"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "/13_RS485/COM2_GND"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "/13_RS485/VISO2"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "/13_RS485/A2_N"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "/13_RS485/B2_N"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "/13_RS485/X485_A2"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "/13_RS485/X485_B2"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "Net-(JP1304-B)"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "Net-(JP1305-B)"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "Net-(JP1306-B)"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "Net-(F1303-LINE-Pad3)"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "Net-(F1304-LINE-Pad3)"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "unconnected-(F1303-NU-Pad2)"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "unconnected-(F1304-NU-Pad2)"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "unconnected-(U1302-NC-Pad11)"
+      },
+      {
+        "netclass": "ISO2",
+        "pattern": "unconnected-(U1302-NC-Pad14)"
+      },
+      {
+        "netclass": "PWR24",
+        "pattern": "/02_PWR_IN/+24V_IN"
+      },
+      {
+        "netclass": "PWR24",
+        "pattern": "+24V_PROT"
+      },
+      {
+        "netclass": "PWR24",
+        "pattern": "+24V_DO"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "+3V3_CORE"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "+3V3_FIELD"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "+12V_WET"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "+12V_INT"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/05_SENS_PWR/+24V_INT"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/04_USB_CORE/VBUS"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/04_USB_CORE/+3V3_USB"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/12_ETH/AVDD_ETH"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "/03_BUCK/SW33"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "/03_BUCK/SW12"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "/04_USB_CORE/SW_USB"
+      },
+      {
+        "netclass": "SURGE",
+        "pattern": "DI*_T"
+      },
+      {
+        "netclass": "SURGE",
+        "pattern": "/10_DI/MAINS_T"
+      },
+      {
+        "netclass": "SURGE",
+        "pattern": "/05_SENS_PWR/+12V_SENS"
+      },
+      {
+        "netclass": "SURGE",
+        "pattern": "+24V_SENS"
+      },
+      {
+        "netclass": "SURGE",
+        "pattern": "+5V_SENS"
+      },
+      {
+        "netclass": "SURGE",
+        "pattern": "Net-(D503-*)"
+      },
+      {
+        "netclass": "SURGE",
+        "pattern": "Net-(D507-*)"
+      },
+      {
+        "netclass": "SURGE",
+        "pattern": "/14_1WIRE_5V_DNP/OW*_T"
+      },
+      {
+        "netclass": "SURGE",
+        "pattern": "/15_AI_NTC_DNP/AI*_T"
+      },
+      {
+        "netclass": "SURGE",
+        "pattern": "/15_AI_NTC_DNP/NTC*_T"
+      },
+      {
+        "netclass": "SURGE",
+        "pattern": "/16_AO_UO_DNP/*_T"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_D*"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/04_USB_CORE/USB_D*"
+      },
+      {
+        "netclass": "ETH",
+        "pattern": "/12_ETH/TX*"
+      },
+      {
+        "netclass": "ETH",
+        "pattern": "/12_ETH/RX*"
+      },
+      {
+        "netclass": "ETH",
+        "pattern": "/12_ETH/RD*"
+      }
+    ]
   },
   "pcbnew": {
     "page_layout_descr_file": ""
