@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static int checks, fails;
+static unsigned long long checks; static int fails;   // в длинном прогоне больше 2 млрд проверок
 #define CHECK(c) do { checks++; if (!(c)) { fails++; printf("  ОТКАЗ %s:%d  %s\n", __FILE__, __LINE__, #c); } } while (0)
 
 #define T0 (20820u * 86400u)            // 01.01.2027, 00:00 местного времени
@@ -25,7 +25,10 @@ typedef struct {
     double level;                       // доля бочки, 0…1
     double fill_per_s, drain_per_s;     // скорость долива и расхода
     bool flow_block[4], flow_all_block, leaky;      // нет воды в зоне; течёт при закрытых
-    double pulses;
+    double pulses, leak_lph;            // расход утечки, л/ч; 0 — полный расход
+    uint32_t noise_ms;                  // помеха: лишний импульс F1 раз в столько мс
+    bool sens_short; int sens_blink_ms; // замкнут +12V_SENS или +24V_SENS; период мигания P17
+    uint32_t sens_on_ms, sens_ons, sens_max_ms, sens_run_ms;   // время и число включений P14
     // датчики
     bool t1_dead, port1_dead, soil_dead[4];
     float t1; double soil[4]; double wet_per_min;
@@ -100,6 +103,9 @@ static void plant_step(plant_t *p, uint32_t dt)
     in->ms += dt;
     if ((frac_ms += dt) >= 1000) { in->clock += frac_ms / 1000; frac_ms %= 1000; }
     const uint8_t v = p->s.out.valves;
+    // P17: замыкание видно только при включённом P14
+    if (p->sens_short || p->sens_blink_ms) in->sens_ok = !p->sens_short || !p->s.out.sens_power || (p->sens_blink_ms && in->ms / (uint32_t)p->sens_blink_ms % 2);
+    const bool pow = p->s.out.sens_power && in->sens_ok && !p->sens_short;
     // вода
     const uint8_t zones = v & 0x0F;
     bool run = false;
@@ -110,14 +116,16 @@ static void plant_step(plant_t *p, uint32_t dt)
     }
     if (v & IRR_BIT(IRR_KF)) p->level += p->fill_per_s * dt / 1000.0;
     if (p->level < 0) p->level = 0;
-    if (run || p->leaky) p->pulses += 0.05 * dt;
-    if (in->sens_ok && in->inputs_valid) in->flow = (uint32_t)p->pulses;
+    if (pow && in->inputs_valid) {      // без питания F1 молчит
+        if (run || p->leaky) p->pulses += !run && p->leak_lph > 0 ? p->leak_lph * 2580 / 3600000.0 * dt : 0.05 * dt;
+        if (p->noise_ms && in->ms / p->noise_ms != (in->ms - dt) / p->noise_ms) p->pulses += 1;
+        in->flow = (uint32_t)p->pulses;
+    }
     if (p->auto_floats) {
         in->l1 = p->level > 0.10; in->l2 = p->level > 0.50; in->l3 = p->level < 0.95; in->l4 = p->level < 0.98;
     }
     // датчики отвечают раз в 30 с
     const bool tick = (in->ms / 30000u) != ((in->ms - dt) / 30000u);
-    const bool pow = p->s.out.sens_power && in->sens_ok;
     in->t1_new = tick && pow && !p->t1_dead; in->t1_c = p->t1;
     in->soil_new = 0;
     for (int i = 0; i < 4; i++) {
@@ -127,6 +135,8 @@ static void plant_step(plant_t *p, uint32_t dt)
     irr_step(&p->s, in);
     if (p->reset_now) { p->reset_now = false; p->s.out.valves = 0; plant_reset(p, 1); return; }
     plant_events(p);
+    if (p->s.out.sens_power) { if (!p->sens_run_ms) p->sens_ons++; p->sens_on_ms += dt; p->sens_run_ms += dt; if (p->sens_run_ms > p->sens_max_ms) p->sens_max_ms = p->sens_run_ms; }
+    else p->sens_run_ms = 0;
     // учёт открытого времени и нарушений
     const uint8_t n = p->s.out.valves;
     for (int i = 0; i < IRR_VALVES; i++) {
@@ -151,4 +161,5 @@ static inline bool wait_open(plant_t *p, int v, uint32_t s)
 static inline void clear_log(plant_t *p)
 {
     memset(p->ev, 0, sizeof p->ev); memset(p->open_ms, 0, sizeof p->open_ms); memset(p->opens, 0, sizeof p->opens); p->water_ms = 0;
+    p->sens_on_ms = p->sens_ons = p->sens_max_ms = 0;
 }

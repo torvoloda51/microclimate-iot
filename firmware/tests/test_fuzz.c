@@ -13,22 +13,23 @@ int main(int argc, char **argv)
         irr_config_t *c = &P.cfg;
         for (int i = 0; i < 4; i++) c->sched[i] = (irr_sched_t){ rnd(2), (uint16_t)rnd(1440), (uint8_t)(1 + rnd(127)) };
         c->power = rnd(2) ? IRR_PWR_BATT : IRR_PWR_NO_BATT;
-        c->empty = (irr_empty_t)rnd(3); c->empty_hold_min = (uint16_t)rnd(120); c->soil_fail = (irr_soil_t)rnd(5); c->soil_wait_h = (uint16_t)rnd(5);
+        c->empty = (irr_empty_t)rnd(3); c->empty_hold_min = (uint16_t)rnd(120); c->soil_fail = (irr_soil_t)rnd(5); c->soil_wait_h = (uint16_t)(1 + rnd(5));
         c->refill_evening = rnd(2); c->refill_on_l2 = rnd(2); c->refill_with_watering = rnd(2); c->refill_limit_min = (uint16_t)(5 + rnd(60));
-        c->leak_sensor = (irr_leak_sensor_t)rnd(3); c->leak = rnd(2) ? IRR_LEAK_CLOSE : IRR_LEAK_RESUME; c->leak_resume_min = 5;
+        c->leak_sensor = (irr_leak_sensor_t)rnd(3); c->leak = rnd(2) ? IRR_LEAK_CLOSE : IRR_LEAK_RESUME; c->leak_resume_min = 10;
         c->pump_contact = rnd(2); c->rain_sensor = rnd(2); c->rain_pause_h = 1; c->restart_finish = rnd(2); c->restart_missed = rnd(2);
-        c->batt_limit_min = (uint16_t)(5 + rnd(60)); c->nosens_by_time = rnd(2);
+        c->batt_limit_min = (uint16_t)(5 + rnd(60)); c->nosens_by_time = rnd(2); c->rain_when_open = rnd(2);
+        c->t1_fail = rnd(2) ? IRR_T1_WARM_SEASON : IRR_T1_BLOCK; c->warm_season_end = AT(5 + rnd(72), 0); P.in.cabinet_c = (float)(3 + rnd(10));
         P.level = rnd(100) / 100.0; P.fill_per_s = 1.0 / (600 + rnd(6000)); P.drain_per_s = 1.0 / (600 + rnd(20000)); P.wet_per_min = rnd(3);
         if (!irr_config_valid(c)) { printf("негодная настройка\n"); return 1; }
         plant_boot(&P);
-        uint32_t refill_ms = 0, batt_ms = 0, last = 0;
+        uint32_t refill_ms = 0, batt_ms = 0, last = 0, short_ms = 0;
         uint8_t lastv = 0;
         for (uint32_t k = 0; k < 3 * 86400u * 10; k++, steps++) {
             if (!rnd(20000)) switch (rnd(16)) {
                 case 0: P.in.inputs_valid = false; break;
                 case 1: P.in.adc_ok = P.in.inputs_valid = false; break;
                 case 2: P.in.ch4 = (uint16_t)(1150 + rnd(350)); break;
-                case 3: P.in.sens_ok = false; break;
+                case 3: P.sens_short = true; P.sens_blink_ms = rnd(2) ? 200 + (int)rnd(600) : 0; break;
                 case 4: P.in.mains_closed = false; break;
                 case 5: P.t1 = (float)rnd(20) - 8; break;
                 case 6: P.t1_dead = !P.t1_dead; break;
@@ -42,7 +43,7 @@ int main(int argc, char **argv)
                 case 14: P.s.out.valves = 0; plant_reset(&P, rnd(600)); break;
                 case 15: P.in.rain_closed = !P.in.rain_closed; break;
             }
-            if (!rnd(9000)) { P.in.inputs_valid = P.in.adc_ok = P.in.sens_ok = P.in.io_ready = P.in.mains_closed = P.in.leak_closed = P.in.pump_closed = true; P.in.ch4 = CODE(24); P.in.do_fault = 0; }
+            if (!rnd(9000)) { P.sens_short = false; P.sens_blink_ms = 0; P.in.inputs_valid = P.in.adc_ok = P.in.sens_ok = P.in.io_ready = P.in.mains_closed = P.in.leak_closed = P.in.pump_closed = true; P.in.ch4 = CODE(24); P.in.do_fault = 0; }
             if (!rnd(40000)) irr_cmd_zone(&P.s, (uint8_t)rnd(4), (uint16_t)rnd(20));
             if (!rnd(40000)) irr_cmd_refill(&P.s);
             if (!rnd(60000)) { if (P.s.p.alarms & IRR_AL_REFILL_LIMIT) refill_ms = 0; irr_cmd_ack(&P.s, IRR_AL_ALL); if (!P.s.p.refill_s) refill_ms = 0; for (uint8_t v = 0; v < 6; v++) irr_cmd_unlock(&P.s, v); }
@@ -59,12 +60,19 @@ int main(int argc, char **argv)
             if (s->outage && (v & 0x1F)) { batt_ms += 100; CHECK(batt_ms <= c->batt_limit_min * 60000u); }
             if (!s->outage && !s->p.outage_s) batt_ms = 0;
             if (s->p.batt_low) CHECK(v == 0);
-            if ((opened & 0x0F) && !s->manual && s->t1_have) CHECK(s->t1_c >= c->frost_c);
+            // Мороз: зона открывается сама только при свежем тепле или в отмеченный тёплый сезон.
+            if ((opened & 0x0F) && !s->manual) {
+                if (s->t1_have) CHECK(s->t1_c >= c->frost_c);
+                else CHECK(c->t1_fail == IRR_T1_WARM_SEASON && P.in.clock <= c->warm_season_end && P.in.cabinet_c >= c->cabinet_min_c);
+            }
+            if (s->sens_fault && !s->cfg.nosens_by_time) CHECK(!(opened & 0x0F) || s->manual);
+            short_ms = P.sens_short && !P.sens_blink_ms && s->out.sens_power ? short_ms + 100 : 0;
+            CHECK(short_ms <= 2700);                            // 0,5 + 2 с и шаг: дольше в замыкание не питать
             if (fails > 10) { printf("прогон %d, шаг %u\n", r, (unsigned)k); return 1; }
         }
         CHECK(P.overlap == 0 && P.early_k0 == 0);
         hours += 72;
     }
-    printf("test_fuzz: прогонов %d, %.0f ч модельного времени, шагов %lu, проверок %d, отказов %d\n", runs, hours, steps, checks, fails);
+    printf("test_fuzz: прогонов %d, %.0f ч модельного времени, шагов %lu, проверок %llu, отказов %d\n", runs, hours, steps, checks, fails);
     return fails != 0;
 }

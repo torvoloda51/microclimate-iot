@@ -282,9 +282,112 @@ static void t14_discharge(void)
 static void t15_sens(void)
 {
     t_("(15) замкнут +12V_SENS: полив остановлен, протечки нет; вариант «по времени»");
-    start(AT(5, 0)); P.cfg.leak_sensor = IRR_LEAKS_RELAY; boot(); wait_open(&P, IRR_K0, 7200); P.in.sens_ok = false; P.in.leak_closed = false; run_s(&P, 2);
+    start(AT(5, 0)); P.cfg.leak_sensor = IRR_LEAKS_RELAY; boot(); wait_open(&P, IRR_K0, 7200); P.in.sens_ok = false; P.in.leak_closed = false; run_s(&P, 3);
     CHECK(P.s.out.valves == 0 && P.ev[IRR_EV_SENS_POWER] == 1 && !P.ev[IRR_EV_LEAK] && !P.ev[IRR_EV_NO_FLOW]); run_s(&P, 7200); CHECK(!P.ev[IRR_EV_T1_FAIL] && !P.ev[IRR_EV_PORT1_FAIL] && !P.ev[IRR_EV_LEAK]);
-    start(AT(5, 0)); P.cfg.nosens_by_time = true; boot(); run_s(&P, 600); P.in.sens_ok = false; run_until(&P, AT(9, 0)); CHECK(P.opens[3] == 1 && P.ev[IRR_EV_NO_FLOW] == 0);
+    // «поливать по времени»: пока показание T1 свежее, полив идёт, дальше — настройка отказа T1
+    start(AT(5, 0)); P.cfg.nosens_by_time = true; boot(); run_until(&P, AT(5, 50)); P.sens_short = true; run_until(&P, AT(9, 0)); CHECK(P.opens[0] == 1 && P.opens[1] == 0 && P.ev[IRR_EV_SKIP_T1] == 1 && P.ev[IRR_EV_NO_FLOW] == 0);
+}
+
+static void t15_adr015(void)
+{
+    t_("(15, ADR-015) питание датчиков: снять через 2 с, проба 1 с раз в минуту, возврат");
+    start(AT(5, 0)); P.cfg.sched[0].on = false; boot(); run_s(&P, 900); CHECK(P.s.t1_have);
+    P.sens_short = true; run_s(&P, 1); CHECK(P.s.out.sens_power && !P.ev[IRR_EV_SENS_POWER]); run_s(&P, 2); CHECK(!P.s.out.sens_power && P.ev[IRR_EV_SENS_POWER] == 1);
+    clear_log(&P); run_s(&P, 3600); printf("    за час замыкания: включений %u, самое долгое %.1f с, всего %.1f с\n", (unsigned)P.sens_ons, P.sens_max_ms / 1000.0, P.sens_on_ms / 1000.0);
+    CHECK(P.sens_ons >= 58 && P.sens_ons <= 60 && P.sens_max_ms <= 1000 && !P.ev[IRR_EV_SENS_POWER]);
+    run_s(&P, 7200); CHECK(!P.ev[IRR_EV_T1_FAIL] && !P.ev[IRR_EV_PORT1_FAIL] && !P.ev[IRR_EV_SOIL_FAIL] && !P.ev[IRR_EV_SENS_POWER]);
+    P.sens_short = false; P.in.sens_ok = true; run_s(&P, 63); CHECK(P.s.out.sens_power && !P.s.sens_fault && P.ev[IRR_EV_SENS_BACK] == 1);
+    run_s(&P, 590); CHECK(!P.s.t1_have); run_s(&P, 60); CHECK(P.s.t1_have);                             // прогрев T1 заново
+    // повторные отказы: начало сообщается не чаще раза в час, но не теряется
+    start(AT(5, 0)); P.cfg.sched[0].on = false; boot(); run_s(&P, 60);
+    for (int i = 0; i < 20; i++) { P.sens_short = true; run_s(&P, 10); P.sens_short = false; P.in.sens_ok = true; run_s(&P, 80); } CHECK(P.ev[IRR_EV_SENS_POWER] == 1 && P.ev[IRR_EV_SENS_BACK] == 1);
+    P.sens_short = true; run_s(&P, 1700); CHECK(P.ev[IRR_EV_SENS_POWER] == 1); run_s(&P, 200); CHECK(P.ev[IRR_EV_SENS_POWER] == 2);
+    // ограничитель 24 В при замыкании мигает: отказ всё равно распознан
+    start(AT(5, 0)); P.cfg.sched[0].on = false; boot(); run_s(&P, 60); P.sens_short = true; P.sens_blink_ms = 400; run_s(&P, 5); CHECK(P.s.sens_fault && P.ev[IRR_EV_SENS_POWER] == 1);
+    // короткий провал 1 с: не отказ, датчик с реле ложной протечки не даёт
+    start(AT(5, 0)); P.cfg.leak_sensor = IRR_LEAKS_RELAY; boot(); CHECK(wait_open(&P, IRR_K0, 7200)); run_s(&P, 60); P.sens_short = true; P.in.leak_closed = false; run_s(&P, 1); P.sens_short = false; P.in.sens_ok = true; run_s(&P, 10); P.in.leak_closed = true; run_s(&P, 60);
+    CHECK(!P.ev[IRR_EV_SENS_POWER] && !P.ev[IRR_EV_LEAK] && !P.ev[IRR_EV_NO_FLOW] && (P.s.out.valves & IRR_BIT(IRR_K0)));
+    // питание вернулось посреди зоны: 60 с на появление протока, затем проверка снова работает
+    start(AT(5, 0)); P.cfg.nosens_by_time = true; boot(); CHECK(wait_open(&P, IRR_K0, 7200)); run_s(&P, 120); P.sens_short = true; run_s(&P, 300); CHECK(P.s.out.valves & IRR_BIT(IRR_K0));
+    P.sens_short = false; P.in.sens_ok = true; run_s(&P, 120); CHECK((P.s.out.valves & 1) && !P.ev[IRR_EV_NO_FLOW]); P.flow_all_block = true; run_s(&P, 12); CHECK(P.ev[IRR_EV_NO_FLOW] == 1);
+    // то же с водяной пробкой: питание вернулось, а воды нет
+    start(AT(5, 0)); P.cfg.nosens_by_time = true; boot(); CHECK(wait_open(&P, IRR_K0, 7200)); run_s(&P, 120); P.sens_short = true; run_s(&P, 65); P.flow_all_block = true; P.sens_short = false; P.in.sens_ok = true; run_s(&P, 125); CHECK(P.ev[IRR_EV_NO_FLOW] == 1);
+}
+
+static void t18_flow(void)
+{
+    t_("(18) порог протока: помеха раз в 9 с, сухая труба, утечка 18 л/ч");
+    start(AT(5, 0)); P.noise_ms = 9000; P.flow_all_block = true; boot(); CHECK(wait_open(&P, IRR_K0, 7200)); run_s(&P, 59); CHECK(!P.ev[IRR_EV_NO_FLOW]); run_s(&P, 3); CHECK(P.ev[IRR_EV_NO_FLOW] == 1 && !(P.s.out.valves & IRR_BIT(IRR_K0)));
+    start(AT(5, 0)); P.cfg.sched[0].on = false; P.noise_ms = 9000; boot(); run_s(&P, 4 * 3600); CHECK(!P.ev[IRR_EV_FLOW_CLOSED]);
+    start(AT(5, 0)); P.noise_ms = 9000; boot(); run_until(&P, AT(9, 0)); CHECK(P.ev[IRR_EV_CYCLE_DONE] == 1 && !P.ev[IRR_EV_NO_FLOW] && !P.ev[IRR_EV_FLOW_CLOSED]);
+    // вода пропала посреди зоны, помеха не скрывает
+    start(AT(5, 0)); P.noise_ms = 9000; boot(); CHECK(wait_open(&P, IRR_K0, 7200)); run_s(&P, 300); P.flow_all_block = true; run_s(&P, 9); CHECK(!P.ev[IRR_EV_NO_FLOW]); run_s(&P, 3); CHECK(P.ev[IRR_EV_NO_FLOW] == 1);
+    // утечка 18 л/ч после закрытия: не позже 90 с
+    start(AT(5, 0)); P.cfg.sched[0].on = false; boot(); run_s(&P, 20); CHECK(irr_cmd_zone(&P.s, 0, 1)); CHECK(wait_open(&P, IRR_K0, 30)); while (P.s.out.valves) plant_step(&P, 100);
+    P.leaky = true; P.leak_lph = 18; run_s(&P, 75); CHECK(!P.ev[IRR_EV_FLOW_CLOSED]); run_s(&P, 15); CHECK(P.ev[IRR_EV_FLOW_CLOSED] == 1 && (P.s.p.alarms & IRR_AL_FLOW_CLOSED));
+    // одно окно с водой (остаток из трубы) — ещё не авария
+    start(AT(5, 0)); P.cfg.sched[0].on = false; boot(); run_s(&P, 62); P.leaky = true; run_s(&P, 6); P.leaky = false; run_s(&P, 120); CHECK(!P.ev[IRR_EV_FLOW_CLOSED]);
+    // порог: 9 импульсов за окно — нет, 11 — есть
+    for (int k = 0; k < 2; k++) { start(AT(5, 0)); P.flow_all_block = true; boot(); CHECK(wait_open(&P, IRR_K0, 7200)); P.noise_ms = k ? 900 : 1250; run_s(&P, 70); CHECK((P.ev[IRR_EV_NO_FLOW] == 1) == (k == 0)); }
+}
+
+static void t19_rain(void)
+{
+    t_("(19) датчик дождя: оба вида контакта, предупреждение через 72 ч");
+    for (int k = 0; k < 2; k++) {
+        const bool dry = k == 1;                                   // k = 1: разомкнут = дождь, сухо — замкнут
+        start(AT(5, 0)); P.cfg.rain_sensor = true; P.cfg.rain_when_open = k; P.in.rain_closed = dry; boot(); run_until(&P, AT(7, 0)); CHECK(P.opens[0] == 1 && !P.ev[IRR_EV_SKIP_RAIN]);
+        start(AT(5, 0)); P.cfg.rain_sensor = true; P.cfg.rain_when_open = k; P.in.rain_closed = !dry; boot(); run_until(&P, AT(7, 0)); CHECK(P.opens[0] == 0 && P.ev[IRR_EV_SKIP_RAIN] == 1);
+        run_until(&P, AT(76, 59)); CHECK(!P.ev[IRR_EV_RAIN_STUCK]); run_until(&P, AT(77, 1)); CHECK(P.ev[IRR_EV_RAIN_STUCK] == 1); run_until(&P, AT(100, 0)); CHECK(P.ev[IRR_EV_RAIN_STUCK] == 1);
+    }
+}
+
+// Открыть кран вручную и снять питание через 5 с, k: 0 — сброс контроллера, 1 — просадка 24 В.
+static void fail_on(uint8_t zone, int k)
+{
+    run_s(&P, 13); CHECK(irr_cmd_zone(&P.s, zone, 5)); CHECK(wait_open(&P, zone, 5)); run_s(&P, 5);
+    if (k) { P.in.ch4 = CODE(15); run_s(&P, 1); P.in.ch4 = CODE(24); } else plant_reset(&P, 30);
+}
+
+static void t20_weak(void)
+{
+    t_("(20) две неудачи подряд: разные краны — слабое питание, один кран — блокировка");
+    for (int k = 0; k < 2; k++) {
+        start(AT(5, 0)); boot(); fail_on(0, k); CHECK(P.s.p.fails[0] == 1 && !(P.s.p.alarms & IRR_AL_WEAK_24V)); fail_on(1, k); run_s(&P, 1);
+        CHECK(!irr_valve_locked(&P.s, 0) && !irr_valve_locked(&P.s, 1) && !P.s.p.fails[0] && !P.s.p.fails[1] && (P.flash.alarms & IRR_AL_WEAK_24V) && P.ev[IRR_EV_WEAK_24V] == 1);
+        run_until(&P, AT(7, 0)); CHECK(P.ev[IRR_EV_SKIP_ALARM] == 1); irr_cmd_ack(&P.s, IRR_AL_WEAK_24V); clear_log(&P); run_until(&P, AT(31, 0)); CHECK(P.opens[0] == 1);
+        start(AT(5, 0)); boot(); fail_on(0, k); fail_on(0, k); run_s(&P, 1); CHECK(irr_valve_locked(&P.s, 0) && !irr_valve_locked(&P.s, 1) && !(P.s.p.alarms & IRR_AL_WEAK_24V));
+        // заблокированный кран чужая неудача не отпускает
+        fail_on(1, k); run_s(&P, 1); CHECK(irr_valve_locked(&P.s, 0) && !P.s.p.fails[1] && (P.s.p.alarms & IRR_AL_WEAK_24V));
+        // между неудачами было успешное открытие: причина не общая, неудачи крана 1 складываются
+        start(AT(5, 0)); boot(); fail_on(0, k); run_s(&P, 13); CHECK(irr_cmd_zone(&P.s, 1, 1)); run_s(&P, 100); fail_on(2, k); run_s(&P, 1); CHECK(P.s.p.fails[0] == 1 && P.s.p.fails[2] == 1 && !(P.s.p.alarms & IRR_AL_WEAK_24V));
+    }
+}
+
+static void t21_frost(void)
+{
+    t_("(21) замкнуто питание датчиков, −5 °C, «поливать по времени»");
+    for (int k = 0; k < 6; k++) {
+        // 0 — настройка T1 по умолчанию; 1 — тёплый сезон; 2 — сезон, шкаф 5,9 °C; 3 — сезон окончен; 4, 5 — замкнуто с самого включения
+        start(AT(5, 0)); P.t1 = -5; P.cfg.nosens_by_time = true; P.in.cabinet_c = k == 2 ? 5.9f : 6.1f;
+        if ((k >= 1 && k <= 3) || k == 5) { P.cfg.t1_fail = IRR_T1_WARM_SEASON; P.cfg.warm_season_end = k == 3 ? AT(5, 0) : AT(240, 0); }
+        boot(); if (k < 4) run_s(&P, 900); P.sens_short = true; run_until(&P, AT(9, 0));
+        CHECK((P.water_ms > 0) == (k == 1 || k == 5)); CHECK(P.ev[IRR_EV_SKIP_T1] == (k != 1 && k != 5)); CHECK(P.opens[3] == (k == 1 || k == 5));
+        CHECK(irr_cmd_zone(&P.s, 0, 5));                            // вручную можно всегда
+    }
+    // показание −5 °C ещё свежее: мороз запрещает и в тёплый сезон
+    start(AT(5, 0)); P.t1 = -5; P.cfg.nosens_by_time = true; P.cfg.t1_fail = IRR_T1_WARM_SEASON; P.cfg.warm_season_end = AT(240, 0); boot(); run_until(&P, AT(5, 50)); P.sens_short = true; run_until(&P, AT(9, 0)); CHECK(P.water_ms == 0 && P.ev[IRR_EV_SKIP_FROST] == 1);
+}
+
+static void t22_limits(void)
+{
+    t_("(DEC-064) пределы чисел");
+    irr_config_t d, c; irr_config_default(&d); CHECK(irr_config_valid(&d)); CHECK(d.soil_wait_h == 24 && d.leak_resume_min == 60 && d.restart_missed_h == 2 && d.flow_min == 10 && !d.rain_when_open);
+#define LIM(f, lo, hi) do { c = d; c.f = (lo); CHECK(irr_config_valid(&c)); c.f = (hi); CHECK(irr_config_valid(&c)); c.f = (lo) - 1; CHECK(!irr_config_valid(&c)); c.f = (hi) + 1; CHECK(!irr_config_valid(&c)); } while (0)
+    LIM(soil_wait_h, 1, 168); LIM(leak_resume_min, 10, 1440); LIM(restart_missed_h, 1, 12); LIM(flow_lost_s, 1, 60);
+    c = d; c.flow_min = 0; CHECK(!irr_config_valid(&c));
+    // запись старой версии не принимается за новую
+    start(AT(5, 0)); boot(); run_s(&P, 1); P.flash.version = 1; P.flash.alarms = IRR_AL_ALL; plant_reset(&P, 5); CHECK(P.s.p.version == IRR_PERSIST_VERSION && P.s.p.fail_last == IRR_NONE && !P.s.p.alarms);
 }
 
 static void t16_t1(void)
@@ -330,7 +433,8 @@ static void t17_low24(void)
 int main(void)
 {
     t01_schedule(); t02_soil(); t03_alarms(); t04_floats(); t05_refill(); t06_soil_fail(); t07_battery(); t08_restart(); t10_invalid();
-    t12_empty(); t13_leak_wires(); t14_adr014(); t14_discharge(); t15_sens(); t16_t1(); t17_low24();
-    printf("test_irrigation: проверок %d, отказов %d\n", checks, fails);
+    t12_empty(); t13_leak_wires(); t14_adr014(); t14_discharge(); t15_sens(); t15_adr015(); t16_t1(); t17_low24();
+    t18_flow(); t19_rain(); t20_weak(); t21_frost(); t22_limits();
+    printf("test_irrigation: проверок %llu, отказов %d\n", checks, fails);
     return fails != 0;
 }

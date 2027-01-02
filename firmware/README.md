@@ -18,7 +18,7 @@
 cmake -S firmware/tests -B build-tests
 cmake --build build-tests
 ctest --test-dir build-tests --output-on-failure
-build-tests/test_fuzz 200        # длинный прогон, около 3 минут
+build-tests/test_fuzz 200        # длинный прогон, около 4 минут
 ```
 
 ## Стенд

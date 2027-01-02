@@ -1,5 +1,5 @@
 // Логика полива «Огород». Без обращений к железу, времени ОС и динамической памяти.
-// Требования: docs/requirements/FUNC-005.md, FUNC-003.md; docs/architecture/ADR-006, 010, 012, 014.
+// Требования: docs/requirements/FUNC-005.md, FUNC-003.md; docs/architecture/ADR-006, 010, 012, 014, 015.
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
@@ -49,12 +49,14 @@ typedef struct {
     irr_mode_t mode;
     irr_sched_t sched[IRR_SCHED];
     irr_zone_cfg_t zone[IRR_ZONES];
-    uint16_t flow_wait_s, flow_lost_s, flow_after_s;
+    uint16_t flow_wait_s, flow_lost_s, flow_after_s;   // flow_lost_s — окно счёта, 1…60 с
+    uint16_t flow_min;          // 10: меньше импульсов за окно — протока нет
     bool flow_check;            // false — «не проверять проток»
     bool flow_closed_warn_only; // проток при закрытых кранах: только предупредить
     bool pump_contact;          // вход аварии насоса подключён
     bool pump_warn_only;
     bool rain_sensor;
+    bool rain_when_open;        // контакт датчика: разомкнут = дождь
     uint16_t rain_pause_h;
     float frost_c;
     uint16_t t1_fail_min, t1_warm_min;
@@ -96,12 +98,12 @@ typedef struct {
     bool io_ready;              // 0x74 отвечает, команды стёрты, P1_SPECS, требования 2 и 3
     bool efuse_fault;           // 0x20.P10 = 0
     uint8_t do_fault;           // бит на канал DO1…DO8
-    bool sens_ok;               // 0x20.P17 = 1 (через 0,5 с после P14, считает вызывающий)
+    bool sens_ok;               // 0x20.P17 = 1, как прочитано; первые 0,5 с после P14 логика пропускает сама
     uint32_t flow;              // зачтённые импульсы F1, только растёт
     bool l1, l2, l3, l4;        // контакт замкнут
     bool leak_closed;           // замкнут = сухо
     bool pump_closed;           // замкнут = норма
-    bool rain_closed;           // замкнут = дождь
+    bool rain_closed;           // замкнут; что это значит — rain_when_open
     bool mains_closed;          // замкнут = сеть есть
     uint8_t soil_new;           // бит: пришли верные данные зоны
     uint8_t soil[IRR_ZONES];    // %
@@ -113,7 +115,7 @@ typedef struct {
 typedef struct {
     uint8_t valves;             // биты IRR_K1…IRR_KF
     bool out_en_req;            // запрос разрешения выходов; фронт 0 → 1 только с новой командой
-    bool sens_power;            // 0x20.P14
+    bool sens_power;            // 0x20.P14, при замыкании снимается (ADR-015)
     bool link_off;              // P1_SPECS п. 15: U1_DE, U2_DE, P12 в 0. Только порог 19,2 В
     bool low_power;             // режим минимального потребления
 } irr_out_t;
@@ -127,7 +129,8 @@ typedef enum {
     IRR_EV_MAINS_LOST, IRR_EV_MAINS_BACK, IRR_EV_BATT_LOW, IRR_EV_BATT_LIMIT, IRR_EV_STORE_FAIL, IRR_EV_INPUT_FAULT,
     IRR_EV_IO_LOST, IRR_EV_SKIP_T1, IRR_EV_MISSED,
     IRR_EV_SKIP_FROST, IRR_EV_SKIP_RAIN, IRR_EV_SKIP_EMPTY, IRR_EV_SKIP_ALARM, IRR_EV_BARREL_EMPTY, IRR_EV_CLOCK,
-    IRR_EV_CYCLE_START, IRR_EV_CYCLE_DONE, IRR_EV_ZONE_SKIP_WET, IRR_EV_DENIED, IRR_EV_COUNT
+    IRR_EV_CYCLE_START, IRR_EV_CYCLE_DONE, IRR_EV_ZONE_SKIP_WET, IRR_EV_DENIED,
+    IRR_EV_SENS_BACK, IRR_EV_RAIN_STUCK, IRR_EV_COUNT
 } irr_ev_code_t;
 
 typedef struct { uint8_t code; uint8_t arg; uint32_t clock; } irr_event_t;
@@ -151,6 +154,8 @@ typedef struct {
     uint8_t batt_low;           // АКБ разряжена, ждать 2 минуты сети
     uint8_t cycle_zones;        // ещё не политые зоны идущего цикла
     uint8_t cycle_cur;          // зона, которая поливалась, или IRR_NONE
+    uint8_t fail_last;          // кран последней неудачи; IRR_NONE — после неё было успешное открытие
+    uint8_t reserved[3];        // 0, чтобы в записи не было пустых байтов
     uint16_t refill_s;          // списано на текущий долив
     uint16_t outage_s;          // списано на полив от АКБ за отключение
     uint16_t day_s;             // то же за сутки
@@ -160,7 +165,7 @@ typedef struct {
     uint32_t rain_until;
     uint32_t trips[3];          // времена отключений по 19,2 В
 } irr_persist_t;
-#define IRR_PERSIST_VERSION 1
+#define IRR_PERSIST_VERSION 2   // 2: fail_last
 
 // Записать и прочитать обратно. true — в памяти лежит именно эта запись.
 typedef bool (*irr_save_fn)(void *ctx, const irr_persist_t *p);
@@ -187,14 +192,21 @@ typedef struct {
     uint32_t trip_ms[3]; uint8_t trip_n;
     // датчики
     bool was_valid, invalid_told; uint32_t boot_ms;
-    bool sens_on, sens_fault; uint32_t sens_ms;
+    bool sens_on;                       // P14 был включён к началу шага
+    bool sens_bad;                      // P17 = 0 или после него ещё не прошла секунда: показаниям не верить
+    bool sens_fault;                    // «нет питания датчиков», держится и при снятом P14
+    bool sens_hold;                     // P14 снят правилом ADR-015
+    bool sens_told, sens_mute;          // начало отказа сообщено; с прошлого сообщения не прошёл час
+    uint32_t sens_ms, sens_warm_ms, sens_bad_ms, sens_low_ms, sens_off_ms, sens_told_ms;
     bool t1_have, t1_failed; uint32_t t1_age, t1_wait, t1_quiet, t1_warm_ms; float t1_c;
     bool soil_have[IRR_ZONES], soil_failed[IRR_ZONES], port1_failed; uint32_t soil_wait[IRR_ZONES];
     uint8_t soil[IRR_ZONES];
     bool leak_now, leak_wait; uint32_t leak_ms;
-    bool overflow, pump_fault, rain_now;
+    bool overflow, pump_fault, rain_now, rain_told; uint32_t rain_ms;
     bool l1_run, l1_dry, l2_run, l2_low; uint32_t l1_ms, l2_ms;
-    bool flow_seen, flowing, flow_told; uint32_t flow_last, flow_t, closed_ms;
+    bool flowing, flow_told; uint32_t flow_ms, closed_ms;   // flow_ms — начало наблюдения за протоком
+    uint32_t fl_cnt[11], fl_ms; uint8_t fl_i;               // счётчик F1 на границах десятых долей окна
+    bool cl_run; uint8_t cl_hits; uint32_t cl_cnt, cl_ms;   // окна при закрытых кранах
     // краны
     uint32_t open_ms[IRR_VALVES], clear_ms;
     irr_quota_t q_refill, q_batt;

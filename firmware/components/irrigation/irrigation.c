@@ -8,6 +8,15 @@
 #define TICK_MARGIN 250u           // закрыть до конца списанной минуты, шаг не реже 100 мс
 #define CHARGE_AHEAD (2u * SEC)    // следующую минуту списывать за 2 с до конца текущей
 #define WATER_MASK 0x1Fu           // K1…K4, K0
+// Питание датчиков, ADR-015
+#define SENS_BLANK 500u            // первые 0,5 с после P14 признак P17 не годен
+#define SENS_TRIP (2u * SEC)       // отказ дольше — питание снять
+#define SENS_CLEAR (1u * SEC)      // столько P17 = 1 подряд, чтобы отказ считать прошедшим
+#define SENS_RETRY (60u * SEC)
+#define SENS_PROBE (1u * SEC)
+#define RAIN_STUCK (72u * 60u * MIN)
+
+_Static_assert(sizeof(irr_persist_t) == 52, "в записи состояния появились пустые байты");
 
 // ---------------------------------------------------------------- служебное
 
@@ -61,7 +70,7 @@ void irr_config_default(irr_config_t *c)
     c->source = IRR_SRC_BARREL;
     c->mode = IRR_MODE_OFF;
     for (int i = 0; i < IRR_ZONES; i++) c->zone[i] = (irr_zone_cfg_t){ true, true, 30, 30, 45 };
-    c->flow_wait_s = 60; c->flow_lost_s = 10; c->flow_after_s = 60; c->flow_check = true;
+    c->flow_wait_s = 60; c->flow_lost_s = 10; c->flow_after_s = 60; c->flow_min = 10; c->flow_check = true;
     c->pump_contact = false; c->rain_sensor = false; c->rain_pause_h = 24;
     c->frost_c = 3.0f; c->t1_fail_min = 30; c->t1_warm_min = 10; c->t1_fail = IRR_T1_BLOCK; c->cabinet_min_c = 6.0f;
     c->soil_fail = IRR_SOIL_WAIT; c->soil_after_wait = IRR_SOIL_HALF; c->soil_wait_h = 24; c->soil_fail_min = 30;
@@ -85,7 +94,10 @@ bool irr_config_valid(const irr_config_t *c)
     if (c->refill_limit_min < 1 || c->refill_limit_min > 1000) return false;
     if (c->valve_gap_s < 10) return false;                               // метка крана живёт 10 с, ADR-014
     if (c->soil_after_wait != IRR_SOIL_SCHEDULE && c->soil_after_wait != IRR_SOIL_HALF) return false;
-    return c->manual_min >= 1 && c->flow_lost_s >= 1;
+    // Пределы — FUNC-005, «Правила, которых не хватало прошивке», п. 4.
+    if (c->soil_wait_h < 1 || c->soil_wait_h > 168 || c->leak_resume_min < 10 || c->leak_resume_min > 1440) return false;
+    if (c->restart_missed_h < 1 || c->restart_missed_h > 12) return false;
+    return c->manual_min >= 1 && c->flow_lost_s >= 1 && c->flow_lost_s <= 60 && c->flow_min >= 1;
 }
 
 // ---------------------------------------------------------------- краны и списание времени
@@ -146,6 +158,22 @@ static uint32_t refund(irr_t *s, irr_quota_t *q)
     return rest > 0 ? (uint32_t)rest / SEC : 0;
 }
 
+// Неудача крана v: питание пропало в первые 10 с после открытия. ADR-014 п. 3.
+static void valve_failed(irr_t *s, irr_persist_t *n, uint8_t v)
+{
+    const uint8_t prev = n->fail_last;
+    if (prev < IRR_VALVES && prev != v) {       // разные краны подряд: виновато питание, а не кран
+        n->fails[v] = 0;
+        if (n->fails[prev] < 2) n->fails[prev] = 0;    // уже заблокированный ждёт решения владельца
+        n->fail_last = IRR_NONE;
+        if (!(n->alarms & IRR_AL_WEAK_24V)) { n->alarms |= IRR_AL_WEAK_24V; ev(s, IRR_EV_WEAK_24V, 0); }
+        return;
+    }
+    if (n->fails[v] < 255) n->fails[v]++;
+    n->fail_last = v;
+    if (n->fails[v] >= 2) ev(s, IRR_EV_VALVE_LOCKED, v);
+}
+
 // Закрыть краны. power_lost: питание ушло в первые 10 с после открытия — это неудача крана.
 static void valves_close(irr_t *s, uint8_t mask, bool power_lost)
 {
@@ -154,10 +182,7 @@ static void valves_close(irr_t *s, uint8_t mask, bool power_lost)
     s->out.valves &= ~mask;
     irr_persist_t n = s->p;
     if (n.marker != IRR_NONE && (mask & IRR_BIT(n.marker))) {
-        if (power_lost) {
-            if (n.fails[n.marker] < 255) n.fails[n.marker]++;
-            if (n.fails[n.marker] >= 2) ev(s, IRR_EV_VALVE_LOCKED, n.marker);
-        }
+        if (power_lost) valve_failed(s, &n, n.marker);
         n.marker = IRR_NONE;
     }
     if ((mask & IRR_BIT(IRR_KF)) && s->q_refill.on) {
@@ -181,7 +206,7 @@ static void marker_step(irr_t *s)
     const uint8_t v = s->p.marker;
     if (v == IRR_NONE || !is_open(s, v) || since(s, s->open_ms[v]) < 10 * SEC || since(s, s->clear_ms) < SEC) return;
     irr_persist_t n = s->p;
-    n.marker = IRR_NONE;
+    n.marker = n.fail_last = IRR_NONE;
     n.fails[v] = 0;
     s->clear_ms = s->now;                  // при отказе памяти повтор раз в секунду
     commit(s, &n);
@@ -199,6 +224,41 @@ static bool quota_step(irr_t *s, irr_quota_t *q, bool batt)
         else q->last = true;               // предел или отказ записи: доработать списанное
     }
     return (int32_t)(q->until_ms - s->now) <= (int32_t)TICK_MARGIN;
+}
+
+// ---------------------------------------------------------------- проток F1
+
+static void flow_restart(irr_t *s)
+{
+    for (int i = 0; i < 11; i++) s->fl_cnt[i] = s->in.flow;
+    s->fl_i = 0;
+    s->fl_ms = s->flow_ms = s->now;
+    s->flowing = s->flow_ok = s->cl_run = false;
+}
+
+// «Вода идёт» — не меньше flow_min импульсов за последнее окно (от 1,0 до 1,1 flow_lost_s).
+static void flow_step(irr_t *s)
+{
+    const uint32_t part = s->cfg.flow_lost_s * SEC / 10;
+    for (int k = 0; k < 11 && since(s, s->fl_ms) >= part; k++) {
+        s->fl_i = (s->fl_i + 1) % 11;
+        s->fl_cnt[s->fl_i] = s->in.flow;
+        s->fl_ms += part;
+    }
+    s->flowing = s->in.flow - s->fl_cnt[(s->fl_i + 1) % 11] >= s->cfg.flow_min;
+}
+
+// Вода при закрытых кранах: порог превышен в двух окнах подряд.
+static bool flow_closed(irr_t *s)
+{
+    if ((s->out.valves & WATER_MASK) || s->flow_told || !s->cfg.flow_check ||
+        since(s, s->closed_ms) < s->cfg.flow_after_s * SEC) { s->cl_run = false; return false; }
+    if (!s->cl_run) { s->cl_run = true; s->cl_hits = 0; }
+    else if (since(s, s->cl_ms) < s->cfg.flow_lost_s * SEC) return false;
+    else s->cl_hits = s->in.flow - s->cl_cnt >= s->cfg.flow_min ? s->cl_hits + 1 : 0;
+    s->cl_cnt = s->in.flow;
+    s->cl_ms = s->now;
+    return s->cl_hits >= 2;
 }
 
 // ---------------------------------------------------------------- цикл полива
@@ -244,6 +304,7 @@ static bool warm_season(const irr_t *s)
 enum { GO = 0, WAIT = 0xFF };
 
 // Запреты автополива: GO, WAIT (отложить) или код сообщения.
+// Без свежей T1 полив разрешает только настройка отказа T1, в том числе при «поливать по времени» (ADR-015).
 static uint8_t auto_gate(const irr_t *s, bool first)
 {
     if (s->p.alarms & (IRR_AL_LEAK | IRR_AL_FLOW_CLOSED | IRR_AL_WEAK_24V)) return IRR_EV_SKIP_ALARM;
@@ -254,8 +315,7 @@ static uint8_t auto_gate(const irr_t *s, bool first)
     if (first && barrel(s) && !s->in.l1) return IRR_EV_SKIP_EMPTY;
     if (s->outage && !batt_left(s)) return IRR_EV_BATT_LIMIT;
     if (s->t1_have) { if (s->t1_c < s->cfg.frost_c) return IRR_EV_SKIP_FROST; }
-    else if (s->sens_fault) return GO;     // выбрано «поливать по времени», строка «Нет питания датчиков»
-    else if (s->t1_failed) { if (!warm_season(s)) return IRR_EV_SKIP_T1; }
+    else if (s->sens_fault || s->t1_failed) { if (!warm_season(s)) return IRR_EV_SKIP_T1; }
     else return WAIT;                      // прогрев или отказ ещё не признан: свежей температуры нет
     return GO;
 }
@@ -389,12 +449,12 @@ static void cycle_step(irr_t *s)
         if (!valve_open(s, IRR_K0)) { cycle_end(s, false); break; }
         s->cy = IRR_CY_WATER;
         s->cy_ms = s->now;
-        s->flow_seen = s->flowing = s->flow_ok = false;
+        flow_restart(s);
         break;
     case IRR_CY_WATER: {
         const uint32_t t = since(s, s->cy_ms);
         if (s->flowing) { s->flow_ok = true; s->noflow = 0; }
-        if (flow_checked(s) && !s->flowing && (s->flow_ok || t >= s->cfg.flow_wait_s * SEC)) {
+        if (flow_checked(s) && !s->flowing && (s->flow_ok || since(s, s->flow_ms) >= s->cfg.flow_wait_s * SEC)) {
             ev(s, IRR_EV_NO_FLOW, s->zone + 1);
             if (s->manual) { cycle_end(s, false); break; }
             if (++s->noflow >= 2) { ev(s, IRR_EV_CYCLE_STOPPED, 0); cycle_end(s, false); break; }
@@ -650,19 +710,52 @@ static void power_step(irr_t *s)
 
 // ---------------------------------------------------------------- датчики
 
+static void sens_warm(irr_t *s) { s->sens_warm_ms = s->t1_warm_ms = s->now; }
+
+// Замыкание питания датчиков, ADR-015. Ограничитель 24 В при замыкании работает с паузами, и P17 может мигать,
+// поэтому отказ прекращается только после секунды P17 = 1 подряд.
+static void sens_power_step(irr_t *s)
+{
+    const bool on = s->out.sens_power;
+    if (on && !s->sens_on) { s->sens_ms = s->now; sens_warm(s); s->t1_quiet = 0; s->sens_bad = false; }
+    s->sens_on = on;
+    const bool low = on && since(s, s->sens_ms) >= SENS_BLANK && !s->in.sens_ok;
+    if (s->sens_mute && since(s, s->sens_told_ms) >= HOUR_S * SEC) s->sens_mute = false;
+
+    if (!s->sens_fault) {
+        if (low) {
+            if (!s->sens_bad) { s->sens_bad = true; s->sens_bad_ms = s->now; }
+            s->sens_low_ms = s->now;
+            if (since(s, s->sens_bad_ms) >= SENS_TRIP) {
+                s->sens_fault = s->sens_hold = true;
+                s->sens_off_ms = s->now;
+                if (!s->cfg.nosens_by_time) cycle_end(s, false);
+            }
+        } else if (s->sens_bad && since(s, s->sens_low_ms) >= SENS_CLEAR) { s->sens_bad = false; sens_warm(s); }
+    } else if (s->sens_hold) {
+        if (since(s, s->sens_off_ms) >= SENS_RETRY) s->sens_hold = false;      // P14 включится в конце шага
+    } else if (low) {                                                         // проба не прошла
+        s->sens_hold = true;
+        s->sens_off_ms = s->now;
+    } else if (on && since(s, s->sens_ms) >= SENS_PROBE) {                     // питание вернулось
+        s->sens_fault = s->sens_bad = false;
+        sens_warm(s);
+        if (s->sens_told) { s->sens_told = false; ev(s, IRR_EV_SENS_BACK, 0); }
+    }
+    if (s->sens_hold) s->out.sens_power = s->sens_on = false;
+    // Не чаще раза в час; отказ, начавшийся в «тихий» час, сообщается в его конце.
+    if (s->sens_fault && !s->sens_told && !s->sens_mute) {
+        ev(s, IRR_EV_SENS_POWER, 0);
+        s->sens_told = s->sens_mute = true;
+        s->sens_told_ms = s->now;
+    }
+}
+
 static void sensors_step(irr_t *s)
 {
     const irr_in_t *in = &s->in;
-    if (s->out.sens_power && !s->sens_on) { s->sens_ms = s->now; s->t1_warm_ms = s->now; s->t1_quiet = 0; }
-    s->sens_on = s->out.sens_power;
-    const bool fault = s->sens_on && since(s, s->sens_ms) >= 500 && !in->sens_ok;
-    if (fault && !s->sens_fault) {
-        ev(s, IRR_EV_SENS_POWER, 0);
-        if (!s->cfg.nosens_by_time) cycle_end(s, false);
-    }
-    if (!fault && s->sens_fault) { s->sens_ms = s->now; s->t1_warm_ms = s->now; }   // питание датчиков вернулось
-    s->sens_fault = fault;
-    const bool alive = s->sens_on && !fault;
+    sens_power_step(s);
+    const bool alive = s->sens_on && !s->sens_bad && !s->sens_fault;
 
     // T1, FUNC-005 «Уличный датчик температуры не отвечает» и «Прогрев T1».
     const uint32_t lim = s->cfg.t1_fail_min * MIN;
@@ -678,7 +771,7 @@ static void sensors_step(irr_t *s)
             }
         }
         const bool warming = since(s, s->t1_warm_ms) < s->cfg.t1_warm_min * MIN &&
-                             (s->t1_quiet <= MIN || since(s, s->sens_ms) < s->cfg.t1_warm_min * MIN);
+                             (s->t1_quiet <= MIN || since(s, s->sens_warm_ms) < s->cfg.t1_warm_min * MIN);
         if (!warming && !s->t1_failed && (s->t1_wait += s->dt) > lim) { s->t1_failed = true; ev(s, IRR_EV_T1_FAIL, 0); }
         if (since(s, s->t1_warm_ms) > 1000u * MIN) s->t1_warm_ms = s->now - 1000u * MIN;   // без переполнения
     }
@@ -716,8 +809,7 @@ static void inputs_step(irr_t *s)
     const irr_in_t *in = &s->in;
     if (!in->inputs_valid) {
         s->leak_now = s->pump_fault = s->overflow = s->rain_now = s->l1_dry = s->l2_low = s->l1_run = s->l2_run = false;
-        s->flowing = s->flow_seen = false;
-        s->flow_last = in->flow;
+        flow_restart(s);
         if (!s->invalid_told && (s->was_valid || since(s, s->boot_ms) > 15 * SEC)) {
             ev(s, in->adc_ok ? IRR_EV_INPUTS_INVALID : IRR_EV_ADC_LOST, 0);
             s->invalid_told = true;
@@ -730,12 +822,10 @@ static void inputs_step(irr_t *s)
     s->invalid_told = false;
     s->was_valid = true;
 
-    // Проток: были импульсы за последние 10 с.
-    if (in->flow != s->flow_last) { s->flow_seen = true; s->flow_t = s->now; s->flow_last = in->flow; }
-    if (s->flow_seen && since(s, s->flow_t) >= s->cfg.flow_lost_s * SEC) s->flow_seen = false;
-    s->flowing = s->flow_seen;
-    if (s->flowing && !s->flow_told && !(s->out.valves & WATER_MASK) && !s->sens_fault && s->cfg.flow_check &&
-        since(s, s->closed_ms) >= s->cfg.flow_after_s * SEC) {
+    // Без питания F1 молчит, а первые 0,5 с после включения даёт лишние импульсы: наблюдение начать заново.
+    if (!s->sens_on || s->sens_fault || since(s, s->sens_ms) < SENS_BLANK) flow_restart(s);
+    else flow_step(s);
+    if (flow_closed(s)) {
         s->flow_told = true;
         ev(s, IRR_EV_FLOW_CLOSED, 0);
         if (!s->cfg.flow_closed_warn_only) { cycle_end(s, false); alarm_set(s, IRR_AL_FLOW_CLOSED); }
@@ -761,12 +851,14 @@ static void inputs_step(irr_t *s)
     }
     s->pump_fault = pf;
 
-    const bool rain = s->cfg.rain_sensor && in->rain_closed;
+    const bool rain = s->cfg.rain_sensor && in->rain_closed != s->cfg.rain_when_open;
     if (rain != s->rain_now && in->clock_ok) { s->p.rain_until = in->clock + s->cfg.rain_pause_h * HOUR_S; commit_alarm(s); }
     s->rain_now = rain;
+    if (!rain) { s->rain_ms = 0; s->rain_told = false; }
+    else if (!s->rain_told && (s->rain_ms += s->dt) >= RAIN_STUCK) { s->rain_told = true; ev(s, IRR_EV_RAIN_STUCK, 0); }
 
     // Протечка. Датчик с реле без питания сам показывает протечку, поэтому ждём 30 с.
-    const bool relay_ready = s->sens_on && !s->sens_fault && since(s, s->sens_ms) >= s->cfg.sensor_warm_s * SEC;
+    const bool relay_ready = s->sens_on && !s->sens_bad && !s->sens_fault && since(s, s->sens_warm_ms) >= s->cfg.sensor_warm_s * SEC;
     const bool look = s->cfg.leak_sensor == IRR_LEAKS_FLOAT || (s->cfg.leak_sensor == IRR_LEAKS_RELAY && relay_ready);
     const bool leak = look && !in->leak_closed;
     if (leak && !s->leak_now) {
@@ -813,12 +905,9 @@ void irr_init(irr_t *s, const irr_config_t *c, const irr_persist_t *loaded, irr_
     s->save = save;
     s->ctx = ctx;
     if (loaded && loaded->version == IRR_PERSIST_VERSION) s->p = *loaded;
-    else { s->p.version = IRR_PERSIST_VERSION; s->p.marker = s->p.cycle_cur = IRR_NONE; }
+    else { s->p.version = IRR_PERSIST_VERSION; s->p.marker = s->p.cycle_cur = s->p.fail_last = IRR_NONE; }
 
-    if (s->p.marker < IRR_VALVES) {                         // питание пропало при открытии крана
-        if (s->p.fails[s->p.marker] < 255) s->p.fails[s->p.marker]++;
-        if (s->p.fails[s->p.marker] >= 2) ev(s, IRR_EV_VALVE_LOCKED, s->p.marker);
-    }
+    if (s->p.marker < IRR_VALVES) valve_failed(s, &s->p, s->p.marker);   // питание пропало при открытии крана
     if (s->p.cycle_zones) {                                 // прерванный полив не продолжается
         s->unwatered = s->p.cycle_zones;
         ev(s, IRR_EV_UNWATERED, s->unwatered);
@@ -836,7 +925,7 @@ const irr_out_t *irr_step(irr_t *s, const irr_in_t *in)
     s->in = *in;
     if (!s->started) {
         s->started = true;
-        s->flow_last = in->flow;
+        flow_restart(s);
         s->boot_ms = s->now;
         s->clear_ms = s->now - MIN;
         s->closed_ms = s->now;
@@ -867,7 +956,7 @@ const irr_out_t *irr_step(irr_t *s, const irr_in_t *in)
         const uint32_t nx = in->clock_ok && s->cfg.mode == IRR_MODE_AUTO ? sched_find(&s->cfg, in->clock, 1) : 0;
         sens = nx && batt_left(s) && nx - in->clock <= (s->cfg.t1_warm_min + 1u) * 60u;
     }
-    s->out.sens_power = sens;
+    s->out.sens_power = sens && !s->sens_hold;
     s->out.low_power = s->p.batt_low || (s->outage && !sens);
     s->out.out_en_req = s->power_ok && s->out.valves;
     return &s->out;
@@ -917,7 +1006,7 @@ void irr_cmd_ack(irr_t *s, uint8_t a)
     irr_persist_t n = s->p;
     n.alarms &= ~a;
     if (a & s->p.alarms & IRR_AL_REFILL_LIMIT) n.refill_s = 0;   // новый предел только после настоящей аварии
-    if (a & IRR_AL_WEAK_24V) { memset(n.trips, 0, sizeof n.trips); s->trip_n = 0; }
+    if (a & IRR_AL_WEAK_24V) { memset(n.trips, 0, sizeof n.trips); s->trip_n = 0; n.fail_last = IRR_NONE; }
     if (s->leak_now) n.alarms |= s->p.alarms & IRR_AL_LEAK;   // пока мокро, снять нельзя: действует ручной режим
     if (a & IRR_AL_FLOW_CLOSED) { s->flow_told = false; s->closed_ms = s->now; }
     commit(s, &n);
@@ -929,6 +1018,7 @@ void irr_cmd_unlock(irr_t *s, uint8_t v)
     irr_persist_t n = s->p;
     n.locked &= ~IRR_BIT(v);
     n.fails[v] = 0;
+    if (n.fail_last == v) n.fail_last = IRR_NONE;
     commit(s, &n);
 }
 
@@ -965,7 +1055,7 @@ const char *irr_event_text(uint8_t code)
         [IRR_EV_ADC_LOST] = "Нет связи с АЦП",
         [IRR_EV_INPUTS_BACK] = "Входы снова достоверны",
         [IRR_EV_LOW_24V] = "24 В мало, краны закрыты",
-        [IRR_EV_WEAK_24V] = "Слабое питание 24 В: три отключения за час, автоматика ждёт решения",
+        [IRR_EV_WEAK_24V] = "Слабое питание 24 В, автоматика ждёт решения",
         [IRR_EV_MAINS_LOST] = "Пропала сеть 230 В",
         [IRR_EV_MAINS_BACK] = "Сеть 230 В вернулась",
         [IRR_EV_BATT_LOW] = "АКБ разряжена, краны закрыты до возврата сети",
@@ -985,6 +1075,8 @@ const char *irr_event_text(uint8_t code)
         [IRR_EV_CYCLE_DONE] = "Полив закончен",
         [IRR_EV_ZONE_SKIP_WET] = "Зона пропущена: влажность достаточная",
         [IRR_EV_DENIED] = "Команда отклонена",
+        [IRR_EV_SENS_BACK] = "Питание датчиков вернулось",
+        [IRR_EV_RAIN_STUCK] = "«Дождь» дольше 72 часов: проверьте датчик дождя",
     };
     return code < IRR_EV_COUNT && t[code] ? t[code] : "";
 }
