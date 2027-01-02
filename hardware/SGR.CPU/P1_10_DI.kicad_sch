@@ -6,8 +6,8 @@
 
   (title_block
     (title "Дискретные входы DI1-DI9 и MAINS_OK")
-    (date "2027-01-01")
-    (rev "A, ввод 1")
+    (date "2027-01-02")
+    (rev "A, ввод 5")
     (company "microclimate-iot / P1 (SGR.CPU)")
     (comment 1 "Исполнение Огород. Схема до проверки аудитором, не для изготовления")
     (comment 2 "circuit-engineer")
@@ -563,7 +563,7 @@
     (property "Value" "CONN_2" (at 0 -6.35 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "Connector_Phoenix_MC:PhoenixContact_MC_1,5_2-G-3.81_1x02_P3.81mm_Horizontal" (at 0 0 0)
+    (property "Footprint" "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_2-G-3.81_1x02_P3.81mm_Vertical" (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 0 0 0)
@@ -6279,7 +6279,7 @@
     (property "Value" "XPWR" (at 152.4 268.2 0)
       (effects (font (size 1.1 1.1)) (justify left))
     )
-    (property "Footprint" "Connector_Phoenix_MC:PhoenixContact_MC_1,5_2-G-3.81_1x02_P3.81mm_Horizontal" (at 157.48 261.62 0)
+    (property "Footprint" "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_2-G-3.81_1x02_P3.81mm_Vertical" (at 157.48 261.62 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 157.48 261.62 0)
