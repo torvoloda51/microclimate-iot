@@ -19,3 +19,8 @@
 (rule pads_of_one_part
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent")
   (constraint clearance (min 0.15mm)))
+
+# Овальное отверстие штифта X401 KiCad считает краем платы. Зазор задан чертежом GCT USB4115, рев. B8
+(rule usb_peg_slot
+  (condition "A.memberOfFootprint('X401') && B.memberOfFootprint('X401')")
+  (constraint edge_clearance (min 0.25mm)))

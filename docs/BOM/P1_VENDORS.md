@@ -1,6 +1,86 @@
 # P1_VENDORS · Поставщики и совместимость для P1
 
-**01.01.2027 · РФ · одна P1 «Огород», без АКБ.** Документ к [P1_BOM рев. 11](P1_BOM.md#kit11). [Девять неполных строк](#rf11) · [предложения на одну плату](#small11) · [доработки до разводки](#changes11). Перечень для проверки монтажником и аудитором. `DEC-051` допускает ориентир за штуку независимо от минимальной партии. Образцы, закупка платы и утверждение схемы — разные этапы [приёмки](../tests/ACCEPTANCE.md). Заказов, переписки с продавцами и измерений не было.
+**02.01.2027 · РФ · одна P1 «Огород», без АКБ.** Документ к [P1_BOM рев. 12](P1_BOM.md). Новое — [вертикальные разъёмы](#hw08) и [цены на изменившиеся детали](#price12). Разделы 1–7 относятся к рев. 11 и сохранены. Если они расходятся с новыми, действуют новые. `DEC-051` допускает ориентир за штуку независимо от минимальной партии. Заказов, переписки с продавцами и измерений не было.
+
+<a id="hw08"></a>
+
+## 0. Рев. 12 · вертикальные разъёмы (`HW-08`, `DEC-065`)
+
+### RJ45 с трансформатором 10/100
+
+| Критерий | Требование | A: TRXCOM `TRJD4012BENL` | A′: Taoglas `TMJD4012BENL` | LINK-PP `LPJD4012BHNL` |
+|---|---|---|---|---|
+| Кабель вставляется спереди | да | да | да | да |
+| Раздельные средние точки TX и RX | да, для W5500 | выводы 2 и 5 | выводы 2 и 5 | выводы 2 и 5 |
+| Светодиоды | как на схеме | 11+ / 12−, 9+ / 10− | 11+ / 12−, 9+ / 10− | **12+ / 11−, 10+ / 9−: не подходит** |
+| Отверстия | одна посадка | совпадают с A′ | совпадают с A | по описанию те же, чертёж не открылся |
+| Температура | 0…+70 °C | −40…+85 °C | −40…+85 °C | −40…+85 °C |
+| Поставка | РФ | [Т-Компонент](https://tcomponent.ru/catalog/categories/Uncategorized/Miscellaneous/?brand=TRXCOM-Electronics&page=1), 1 410 шт. по выдаче; [Ди-Эм](https://di-em.ru/catalog/9/124), «на складе»; [E-Components](https://e-components.ru/item/trjd-4012-benl), нет в наличии. **Цена OPEN** | [DigiKey](https://www.digikey.com/en/products/detail/taoglas-limited/TMJD4012BENL/16729432), 933 шт., 6,16 $, выпускается. В РФ не найден | — |
+| Чертёж | первичный | [TRC09111005 rev A](https://api.e-components.ru/api/item/trjd-4012-benl/doc/0) | [SPE-22-8-042-A](https://www.taoglas.com/datasheets/TMJD4012BENL.pdf) | [описание на сайте](https://www.link-pp.com/products/1508.html) |
+
+**Рекомендация: A.** Есть в России, а A′ подтверждает посадку вторым независимым чертежом и служит запасным источником. Pulse `JXD2-0010NL` той же серии снят с производства, [TTI](https://www.tti.com/content/ttiinc/en/apps/part-detail.html?partsNumber=JXD2-0010NL&mfgShortname=PUL) указывает End of Life, на него не рассчитывать.
+
+**Вариант B:** розетка без трансформатора [TE `5520259-4`](https://www.chipdip.ru/product/tyco-5520259-4), 240 ₽, 848 шт. в Москве, и отдельный трансформатор. Дешевле и доступнее, но экрана и светодиодов нет, а изоляция 1,5 кВ переходит на плату. Перейти, если A не отпустят поштучно.
+
+**Приёмка.** Прозвонить светодиоды: 11 → 12 и 9 → 10 проводят, обратно нет. Сопротивление 1–2, 2–3, 4–5, 5–6 малое, между 1 и 4 обрыв.
+
+### USB-C
+
+| | A: GCT `USB4115-03-C` | B: GCT `USB4120-03-C` |
+|---|---|---|
+| Контактов / высота | 24 / 9,3 мм | 16 / 6,5 мм |
+| Температура | −25…+85 °C | −25…+85 °C |
+| РФ, по выдаче 02.01.2027 | [Чип и Дип](https://www.chipdip.ru/product/usb4115-03-c), 7 шт. в Москве, **360 ₽**, 4–5 дней | [Чип и Дип](https://www.chipdip.ru/product/usb4120-03-c), 1 200 шт., 110 ₽, 7–9 недель |
+| Чертёж | [rev B8](https://gct.co/files/drawings/usb4115.pdf) | [rev B](https://gct.co/files/drawings/usb4120.pdf) |
+
+**Рекомендация: A для первой платы:** есть сейчас и на 2,8 мм выше, корпус кабеля не упрётся в соседние клеммы. B — для партии, экономия 250 ₽ на плату. Посадка на плате общая.
+
+### Клеммы
+
+| Место | Колодка Phoenix Contact | Вилка, винт спереди | Что подтверждает номер |
+|---|---|---|---|
+| X201 | 1755736 | 1777280 | [колодка, RS](https://de.rs-online.com/web/p/leiterplattensteckverbinder/1896199), [вилка](https://phoenixcontact.com/product/1777280) |
+| X1001 | 1803426 | 1850660 | колодка — библиотека KiCad, [вилка](https://www.phoenixcontact.com/en-us/products/pcb-plug-front-mc-15-2-st-381-1850660) |
+| X1602 (DNP) | 1803439 | 1850673 | [колодка](https://www.phoenixcontact.com/en-us/products/pcb-header-mcv-15-3-g-381-1803439) |
+| X1102 | 1803442 | 1850686 | [колодка](https://www.phoenixcontact.com/en-us/products/pcb-header-mcv-15-4-g-381-1803442), [вилка](https://www.phoenixcontact.com/en-us/products/pcb-plug-front-mc-15-4-st-381-1850686) |
+| X1301 | 1803468 | 1850709 | колодка — библиотека KiCad, [вилка](https://www.phoenixcontact.com/en-pc/products/printed-circuit-board-connector-front-mc-15-6-st-381-1850709) |
+| X501 | 1803484 | 1850725 | [колодка](https://www.phoenixcontact.com/en-us/products/pcb-header-mcv-15-8-g-381-1803484), [вилка](https://www.phoenixcontact.com/en-us/products/pcb-plug-front-mc-15-8-st-381-1850725) |
+| X901 | 1803507 | 1850741 | колодка — библиотека KiCad, [вилка, RS](https://uk.rs-online.com/p/pcb-terminal-blocks/8042342) |
+| X1101 | **1844906** | 1850822 | [колодка](https://www.phoenixcontact.com/en-us/products/pcb-header-mcv-1518-g-381-1844906), [вилка](https://www.phoenixcontact.com/en-us/products/pcb-plug-front-mc-1518-st-381-1850822) |
+
+Страницы Phoenix Contact прочитаны в поисковой выдаче: сам сайт отвечал ошибкой, чертежи не открыты.
+
+**Три вида вилок к одной колодке.** Посадка не меняется.
+
+| | `FRONT-MC` | `MCVR` / `MCVW` | `MC` (рев. 11) |
+|---|---|---|---|
+| Провод | вперёд, 0° | вбок, [90° / −90°](https://www.phoenixcontact.com/en-us/products/pcb-plug-mcvr-1515-st-381-1827253) | вперёд, 0° |
+| Винт | спереди | проверить на образце | сбоку |
+| В нашем шкафу | провод загибается от двери к коробу | провод сразу идёт в короб | не затянуть отвёрткой рядом с соседями |
+
+**Выбор владельца 02.01.2027: `FRONT-MC`** (`CONN-01`). Винт точно спереди. Цена выбора — петля провода перед платой: до короба 10 мм, глубину шкафа проверить на образце. Подборщик предлагал `MCVR` или `MCVW`: без петли, но доступ к винту не подтверждён чертежом. Вернуться к ним, если не хватит глубины. Совместимость `FRONT-MC` с колодками `MCV` [указывает RS](https://uk.rs-online.com/web/p/pcb-terminal-blocks/8042342).
+
+**DEGSON, вариант дешевле.** Колодка [15EDGVC-3.81-08P](https://dip8.ru/shop/popular/razemy_degson/) — 30 ₽, 174 шт. в Москве; на 18 контактов [есть в каталоге](https://xn--e1agecchai.xn--p1ai/plug-in/226/4032.html). Вилка с винтом спереди — 15EDGKC, каталог называет её [аналогом FRONT-MC](https://xn--e1agecchai.xn--p1ai/plug-in/219/3880.html). Брать только парой одного изготовителя. Посадку сверить по чертежу DEGSON.
+
+### Крепление
+
+DRG-04: [Платан](https://platan.ru/cgi-bin/qwery.pl/id=2014986350) 237,46 ₽ от 30 шт., [Радиоэлемент](https://radioelementy.ru/catalog/prochie-radiodetali/C0016422/C0086052/C0085522/drg-04-krepezh-dlya-pechatnykh-plat-na-din-reyku-l122mm-shag-46-5mm) 305–346 ₽, в карточке цены расходятся. Нужно 2 шт. Чертежа и температурного диапазона нет. Купить образец до выпуска файлов платы: отверстия `H9`…`H12` ждут его размеров.
+
+<a id="price12"></a>
+
+### Цены на изменившиеся детали
+
+| Деталь | Предложение в РФ 02.01.2027 | Вывод |
+|---|---|---|
+| C801, `B32522C0106K000` ±10 % | [Ferrite.ru](https://ferrite.ru/catalog/plenochnye-kondensatory/b32522c0106k000.php) 64,95 ₽, 1 на складе; [FedExpert](https://fedexpert.ru/catalog/radiotekhnika/elektronnye_komponenty_radiodetali/kondensatory2/kondensatory_plenochnye/375563/) 120 ₽; [Промэлектроника](https://www.promelec.ru/product/416521/) от 236,51 ₽ | **брать.** Допуск ±10 % [проходит](../hardware/P1_CALC.md#wdt59) |
+| C801, `B32522C0106J000` ±5 % | [Чип и Дип](https://www.chipdip.ru/product/b32522c0106j000-tdk-8070584445) 14 шт. за 9 800 ₽ | не брать без нужды |
+| C801, `R60DN51005030J` ±5 % | [Дельта Электроника](https://radel.ru/catalog/store_145/page/3731/) 1 562,50 ₽, на заказ | резерв |
+| L401, `SRP1038A-4R7M` | [Терраэлектроника](https://www.terraelectronica.ru/product/1638326) 67,50 ₽, 11 шт.; [Электронщик](https://www.electronshik.ru/item/1638326) 60,50 ₽, 19 637 шт. | брать |
+| L302, `SRP1770TA-330M` | [RS](https://ru.rsdelivers.com/product/bourns/srp1770ta-330m/bourns-srp1770ta-shielded-wire-wound-smd-inductor/9054775P) 1 258,95 ₽, временно нет | OPEN, запросить |
+| D509, `BZT52C12-7-F` | [Чип и Дип](https://www.chipdip.ru/product/bzt52c12-7-f) 6 ₽, минимум 25 шт. | брать |
+| Q501, Q502, `STD35P6LLF6` | в РФ не найдено. [ST](https://estore.st.com/en/std35p6llf6-cpn.html) выпускает, 2,38 $ | OPEN. **`STD35P6LLF6-VB` — другой изготовитель, VBsemi: не брать** |
+| C306, `T530D227M010ATE010` | в РФ не найдено. [`10TAE220ML`](https://www.chipdip.ru/product/10tae220ml) 660 ₽ — **25 мОм, не проходит** требование 3…10 мОм | OPEN |
+| R502, R507, C308, C319, R308, R510–R513, C507, C508, кнопки, держатель | не искалось в этой ревизии | OPEN, запросить вместе с P-R-IMP |
 
 ## 1. Уличный T1 и две линии RS-485
 
@@ -319,6 +399,8 @@ R801 — 187 кОм 1 %, 0603. Кандидат [Panasonic ERJ3EKF1873V](https:/
 
 #### Разъёмы и ответные части
 
+**Устарело с рев. 12.** Ниже лежачие колодки и боковые вилки рев. 11. Из таблицы действуют только X702, IDC-26F и держатель BT601. Остальное — [раздел 0](#hw08).
+
 | Место или номинал | Код и источник | Где учтено | Нужно | ₽/шт. | Расход, ₽ | Взять / остаток | Наличие, срок и ограничения |
 |---|---|---|---:|---:|---:|---:|---|
 | <a id="quote-x201"></a>X201 · XP1 | [1757242](https://opttools.ru/catalog/nizkovoltnoe-oborudovanie-i-materialy/klemmy-dlya-pechatnoy-platy-i-shtekernye-soediniteli/razemy-dlya-pechatnykh-plat/otvetnaya-chast-mstba-2-5-2-g-5-08-1757242-phoenix-contact/) | J-ALL ×1 | 1 | 62,17 | 62,17 | ? | И · OPTTOOLS, заказ. MSTBA 2,5/2-G-5,08 |
@@ -483,6 +565,10 @@ R801 — 187 кОм 1 %, 0603. Кандидат [Panasonic ERJ3EKF1873V](https:/
 | `TPS26600PWPR` | `TPS26602` | Не отключает перенапряжение |
 | Пигтейл Wi-Fi | `Microchip RN-UFL-SMA6` | Разъём `RP-SMA` вместо `SMA-F` |
 | `HR911105A` | `PH9085.011NLT` | Силовой трансформатор, не Ethernet |
+| `TRJD4012BENL` | `LPJD4012BHNL` и другие коды `…D4012…` | Отверстия те же, полярность светодиодов может быть обратной. Без чертежа не ставить |
+| `STD35P6LLF6` | `STD35P6LLF6-VB` | VBsemi: другие заряд затвора и пределы, расчёт защиты выполнен для ST |
+| `T530D227M010ATE010` | `10TAE220ML`, `10TPB220M` | ESR 25 и 40 мОм вместо 3…10 мОм |
+| `USB4115-03-C` | `USB4105-GF-A` | Лежачий, другая посадка |
 
 ## 7. Перед оплатой
 

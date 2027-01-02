@@ -7,7 +7,7 @@
   (title_block
     (title "P1 (SGR.CPU) rev A. Общий лист")
     (date "2027-01-02")
-    (rev "A, ввод 5")
+    (rev "A, ввод 6")
     (company "microclimate-iot / P1 (SGR.CPU)")
     (comment 1 "Исполнение Огород. Схема до проверки аудитором, не для изготовления")
     (comment 2 "circuit-engineer")
