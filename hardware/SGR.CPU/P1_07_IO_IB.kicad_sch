@@ -6,8 +6,8 @@
 
   (title_block
     (title "Расширители I2C, дешифратор SPI, стык P2")
-    (date "2027-01-01")
-    (rev "A, ввод 2")
+    (date "2027-01-02")
+    (rev "A, ввод 3")
     (company "microclimate-iot / P1 (SGR.CPU)")
     (comment 1 "Исполнение Огород. Схема до проверки аудитором, не для изготовления")
     (comment 2 "circuit-engineer")
@@ -412,7 +412,7 @@
       )
     )
   )
-  (symbol "Device:LED" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
+  (symbol "SGR.CPU:LED_P1" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
     (property "Reference" "D" (at 0 2.54 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -434,7 +434,7 @@
     (property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*" (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (symbol "LED_0_1"
+    (symbol "LED_P1_0_1"
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -484,7 +484,7 @@
         (fill (type none))
       )
     )
-    (symbol "LED_1_1"
+    (symbol "LED_P1_1_1"
       (pin passive line (at -3.81 0 0) (length 2.54)
         (name "K" (effects (font (size 1.27 1.27))))
         (number "1" (effects (font (size 1.27 1.27))))
@@ -830,7 +830,7 @@
     (property "Value" "TCA4307DGK" (at 0 -8.89 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "Package_SO:VSSOP-8_3.0x3.0mm_P0.65mm" (at 0 0 0)
+    (property "Footprint" "SGR.CPU:VSSOP8_TI_DGK" (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "https://www.ti.com/lit/gpn/tca4307" (at 0 0 0)
@@ -2628,7 +2628,7 @@
       )
     )
   )
-  (symbol (lib_id "Device:LED") (at 360.68 95.25 90) (unit 1)
+  (symbol (lib_id "SGR.CPU:LED_P1") (at 360.68 95.25 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 4ae5cd61-212a-5158-823a-5db2154f4470)
     (property "Reference" "D701" (at 363.58 94.25 90)
@@ -3651,7 +3651,7 @@
     (property "Value" "TCA4307DGKR" (at 254 237.72 0)
       (effects (font (size 1.1 1.1)) (justify left))
     )
-    (property "Footprint" "Package_SO:VSSOP-8_3.0x3.0mm_P0.65mm" (at 264.16 228.6 0)
+    (property "Footprint" "SGR.CPU:VSSOP8_TI_DGK" (at 264.16 228.6 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 264.16 228.6 0)

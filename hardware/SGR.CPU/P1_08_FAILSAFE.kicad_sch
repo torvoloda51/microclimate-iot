@@ -6,8 +6,8 @@
 
   (title_block
     (title "Запрет выходов (Fail-Safe)")
-    (date "2027-01-01")
-    (rev "A, ввод 2")
+    (date "2027-01-02")
+    (rev "A, ввод 3")
     (company "microclimate-iot / P1 (SGR.CPU)")
     (comment 1 "Исполнение Огород. Схема до проверки аудитором, не для изготовления")
     (comment 2 "circuit-engineer")
@@ -1566,6 +1566,9 @@
     (property "Note" "не больше 200 кОм: утечка Rext/Cext до 0,25 мкА" (at 109.22 44.45 0)
       (effects (font (size 1.27 1.27)) hide)
     )
+    (property "MPN" "RC0603FR-07187KL" (at 109.22 44.45 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
     (pin "1" (uuid 8f972376-cb3e-5810-a351-23b87d191c2b))
     (pin "2" (uuid bf930769-f07e-554f-8c2b-9d0313b5760d))
     (instances
@@ -1602,7 +1605,7 @@
     (property "Reference" "C801" (at 120.65 47.7 90)
       (effects (font (size 1.1 1.1)))
     )
-    (property "Value" "10u 50V PET 5%" (at 120.65 53.9 90)
+    (property "Value" "10u 63V PET 5%" (at 120.65 53.9 90)
       (effects (font (size 1.1 1.1)))
     )
     (property "Footprint" "SGR.CPU:C_Rect_PET_P5_P15_P22.5mm" (at 120.65 50.8 0)
@@ -1617,7 +1620,7 @@
     (property "BOM" "НОВАЯ" (at 120.65 50.8 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Note" "только плёнка PET 5 %. Посадка на три шага: 5 (MKS2), 15 (TDK), 22,5 мм (R60DN51005030J)" (at 120.65 50.8 0)
+    (property "Note" "TDK шаг 15 мм, резерв KEMET 22,5 мм или WIMA 50 В 5 мм. Все площадки 2 соединить. 1,4...2,8 с" (at 120.65 50.8 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (pin "1" (uuid 9832b092-afad-5ead-b777-cd9bb19b219a))

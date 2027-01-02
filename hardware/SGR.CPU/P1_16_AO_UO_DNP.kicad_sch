@@ -6,8 +6,8 @@
 
   (title_block
     (title "DNP в Огороде: аналоговые выходы AO1, AO2, UO1")
-    (date "2027-01-01")
-    (rev "A, ввод 2")
+    (date "2027-01-02")
+    (rev "A, ввод 3")
     (company "microclimate-iot / P1 (SGR.CPU)")
     (comment 1 "Исполнение Огород: лист DNP (DEC-059). Не для изготовления")
     (comment 2 "circuit-engineer")
@@ -696,7 +696,7 @@
     (property "Value" "AD5412ARE" (at 0 -21.59 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "Package_SO:TSSOP-24-1EP_4.4x7.8mm_P0.65mm_EP3.2x5mm" (at 0 0 0)
+    (property "Footprint" "SGR.CPU:HTSSOP24_ADI_RE24" (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ad5412_5422.pdf" (at 0 0 0)
@@ -3017,7 +3017,7 @@
     (property "Value" "AD5412AREZ-REEL7" (at 50.8 204.76 0)
       (effects (font (size 1.1 1.1)) (justify left))
     )
-    (property "Footprint" "Package_SO:TSSOP-24-1EP_4.4x7.8mm_P0.65mm_EP3.2x5mm" (at 63.5 182.88 0)
+    (property "Footprint" "SGR.CPU:HTSSOP24_ADI_RE24" (at 63.5 182.88 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "" (at 63.5 182.88 0)

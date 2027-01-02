@@ -6,8 +6,8 @@
 
   (title_block
     (title "Ввод 24 В, eFuse N1")
-    (date "2027-01-01")
-    (rev "A, ввод 2")
+    (date "2027-01-02")
+    (rev "A, ввод 3")
     (company "microclimate-iot / P1 (SGR.CPU)")
     (comment 1 "Исполнение Огород. Схема до проверки аудитором, не для изготовления")
     (comment 2 "circuit-engineer")
@@ -400,7 +400,7 @@
       )
     )
   )
-  (symbol "Device:LED" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
+  (symbol "SGR.CPU:LED_P1" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
     (property "Reference" "D" (at 0 2.54 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -422,7 +422,7 @@
     (property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*" (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (symbol "LED_0_1"
+    (symbol "LED_P1_0_1"
       (polyline
         (pts
           (xy -1.27 -1.27)
@@ -472,7 +472,7 @@
         (fill (type none))
       )
     )
-    (symbol "LED_1_1"
+    (symbol "LED_P1_1_1"
       (pin passive line (at -3.81 0 0) (length 2.54)
         (name "K" (effects (font (size 1.27 1.27))))
         (number "1" (effects (font (size 1.27 1.27))))
@@ -1326,7 +1326,7 @@
       )
     )
   )
-  (symbol (lib_id "Device:LED") (at 269.24 68.58 90) (unit 1)
+  (symbol (lib_id "SGR.CPU:LED_P1") (at 269.24 68.58 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 32a77883-b2d5-5c6e-b7be-cae8b603ddaf)
     (property "Reference" "D202" (at 272.14 67.58 90)
